@@ -21,8 +21,7 @@ O portfólio contém as seguintes seções:
 2. **Currículo** → formação acadêmica, experiências profissionais, certificações e idiomas.  
 3. **Projetos** → descrição e links para projetos acadêmicos e profissionais.  
 4. **Habilidades e Competências** → principais habilidades técnicas e interpessoais.  
-5. **Recomendações e Testemunhos** → feedbacks de professores, colegas ou supervisores.  
-6. **Outros (opcional)** → participações em eventos, publicações ou trabalhos extras.  
+5. **Certificados** → Certificados adquiridos ao longo da minha carreira acadêmica.  
 
 ---
 
