@@ -901,13 +901,13 @@
     scrollTrigger: { trigger: ".about__photo", start: "top 70%" },
   });
 
-  gsap.from(".mini-card", {
-    x: 40,
-    opacity: 0,
-    duration: 1,
-    ease: "expo.out",
-    stagger: 0.1,
-    scrollTrigger: { trigger: ".about__cards", start: "top 85%" },
+  // batch cria a animação só quando o cartão entra na tela e limpa o deslocamento no fim:
+  // assim nenhum refresh do ScrollTrigger deixa o cartão parado fora do lugar
+  ScrollTrigger.batch(".mini-card", {
+    start: "top 90%",
+    once: true,
+    onEnter: (els) =>
+      gsap.from(els, { y: 24, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.1, clearProps: "transform,opacity" }),
   });
 
   /* ---------- contadores ---------- */

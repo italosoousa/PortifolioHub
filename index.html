@@ -18,6 +18,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="images/foto_italo_g4.webp" type="image/webp" fetchpriority="high" />
 </head>
 
 <body class="is-loading">
@@ -139,7 +140,10 @@
       <div class="about__grid">
         <figure class="about__photo tilt">
           <div class="about__photo-frame">
-            <img src="images/foto_italo_g4.jpg" alt="Italo Sousa no evento G4 Valley" loading="lazy" />
+            <picture>
+              <source srcset="images/foto_italo_g4.webp" type="image/webp" />
+              <img src="images/foto_italo_g4.jpg" alt="Italo Sousa no evento G4 Valley" width="900" height="1200" fetchpriority="high" decoding="async" />
+            </picture>
           </div>
           <figcaption>
             <span class="pulse"></span> Italo Madeira Fernandes Sousa
