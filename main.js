@@ -86,7 +86,7 @@
   const space = { warp: 0 };
 
   /* ---------------- céu estrelado ---------------- */
-  const STAR_COLORS = ["255,255,255", "205,215,255", "255,238,214", "214,196,255", "196,246,240"];
+  const STAR_COLORS = ["255,255,255", "205,215,255", "255,238,214", "222,228,240", "200,236,236"];
   const PARALLAX = [0.04, 0.1, 0.22];
   let stars = [];
 
@@ -213,7 +213,7 @@
         for (let j = i + 1; j < near.length; j++) {
           const d = Math.hypot(near[i].sx - near[j].sx, near[i].sy - near[j].sy);
           if (d > 120) continue;
-          sctx.strokeStyle = `rgba(196,181,253,${(0.35 * (1 - d / 120)).toFixed(3)})`;
+          sctx.strokeStyle = `rgba(225,230,240,${(0.3 * (1 - d / 120)).toFixed(3)})`;
           sctx.beginPath();
           sctx.moveTo(near[i].sx, near[i].sy);
           sctx.lineTo(near[j].sx, near[j].sy);
@@ -242,8 +242,8 @@
       const ty = m.y - m.vy * 14;
       const g = sctx.createLinearGradient(m.x, m.y, tx, ty);
       g.addColorStop(0, `rgba(255,255,255,${m.life.toFixed(3)})`);
-      g.addColorStop(0.3, `rgba(216,180,254,${(m.life * 0.5).toFixed(3)})`);
-      g.addColorStop(1, "rgba(216,180,254,0)");
+      g.addColorStop(0.3, `rgba(205,222,255,${(m.life * 0.5).toFixed(3)})`);
+      g.addColorStop(1, "rgba(205,222,255,0)");
       sctx.strokeStyle = g;
       sctx.lineWidth = 1.6;
       sctx.beginPath();
@@ -339,12 +339,12 @@
   }
 
   const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-  const VIOLET = [124, 92, 255];
-  const LAVENDER = [196, 181, 253];
-  const PINK = [240, 171, 252];
-  const CREAM = [255, 228, 240];
+  const VIOLET = [96, 106, 132];
+  const LAVENDER = [200, 206, 220];
+  const PINK = [214, 190, 176];
+  const CREAM = [236, 228, 214];
   const TEAL = [94, 234, 212];
-  const BLUE = [96, 120, 255];
+  const BLUE = [52, 88, 150];
   const AMBER = [255, 196, 120];
   const GREY = [190, 190, 215];
 
@@ -369,7 +369,7 @@
     ball(add, Math.round(N * 0.12), 0.15, 1.05, 0.22, 0.35, () => GREY);       // lua
     for (let i = 0, n = Math.round(N * 0.16); i < n; i++) {
       const a = (i / n) * TAU;
-      add(-0.15 + Math.cos(a) * 1.25, 0.22 * Math.sin(a + 0.6) * 0.3 + 0.1, Math.sin(a) * 1.25, [150, 140, 210], 0, 0, 1, 0);
+      add(-0.15 + Math.cos(a) * 1.25, 0.22 * Math.sin(a + 0.6) * 0.3 + 0.1, Math.sin(a) * 1.25, [130, 136, 160], 0, 0, 1, 0);
     }
   }, 0.2);
 
@@ -384,7 +384,7 @@
       { c: AMBER, r: 0.07 },
     ];
     orbits.forEach((R, i) => {
-      ring(add, Math.round(N * 0.1), R - 0.006, R + 0.006, () => [140, 130, 210], 0, 0.004);
+      ring(add, Math.round(N * 0.1), R - 0.006, R + 0.006, () => [120, 126, 148], 0, 0.004);
       const a = i * 1.9 + 0.6;
       ball(add, Math.round(N * 0.06), planets[i].r, Math.cos(a) * R, 0, Math.sin(a) * R, () => planets[i].c);
     });
@@ -396,7 +396,7 @@
     const per = Math.floor(N / rocks);
     // cada rocha nasce como uma esfera unitária; a posição e o formato irregular vêm em shapeAsteroids()
     for (let k = 0; k < rocks; k++) {
-      const tint = mix(GREY, [k % 3 ? 167 : 120, 139, k % 2 ? 250 : 210], rand(0.1, 0.45));
+      const tint = mix(GREY, [k % 3 ? 150 : 120, 140, k % 2 ? 160 : 135], rand(0.1, 0.45));
       ball(add, per, 1, 0, 0, 0, () => tint);
     }
   });
@@ -412,7 +412,7 @@
         const a = (q / n) * TAU;
         const x = Math.cos(a) * 1;
         const y = Math.sin(a) * 0.32;
-        add(x * Math.cos(tl), y, x * Math.sin(tl), mix(cols[i], [120, 110, 190], 0.5), 0, 0, 1, 0);
+        add(x * Math.cos(tl), y, x * Math.sin(tl), mix(cols[i], [110, 114, 135], 0.55), 0, 0, 1, 0);
       }
       const a = i * 2.3 + 0.4;
       const mx = Math.cos(a);
@@ -425,7 +425,7 @@
   const horizon = makeShape((add) => {
     ball(add, Math.round(N * 0.82), 1, 0, 0, 0, (x, y, z, th) => {
       const b = Math.sin(y * 16 + Math.sin(th * 4) * 0.8) * 0.5 + 0.5;
-      return mix(mix([70, 60, 170], VIOLET, b), TEAL, Math.max(0, y) * 0.35);
+      return mix(mix([44, 52, 70], VIOLET, b), TEAL, Math.max(0, y) * 0.3);
     });
     ball(add, Math.round(N * 0.18), 1.045, 0, 0, 0, () => [160, 230, 255], 0); // brilho da atmosfera
   });
@@ -474,52 +474,33 @@
       s.P[j + 1] = rand(-0.05, 0.05);
       s.P[j + 2] = Math.sin(a) * R;
       s.L[i] = 0;
-      s.C[j] = 150; s.C[j + 1] = 140; s.C[j + 2] = 200;
+      s.C[j] = 140; s.C[j + 1] = 140; s.C[j + 2] = 155;
     }
   })();
 
-  // corpos sólidos (disco com luz e sombra) desenhados por baixo das partículas
-  const body = (rz, x, y, z, r, c, emit = false) => ({
-    x: x * Math.cos(rz) - y * Math.sin(rz),
-    y: x * Math.sin(rz) + y * Math.cos(rz),
-    z,
-    r,
-    c,
-    emit,
-  });
-  const BODIES = [
-    [body(-0.38, 0, 0, 0, 0.67, [92, 64, 200])],
-    [body(0.2, -0.15, 0, 0, 0.65, [40, 90, 200]), body(0.2, 1.05, 0.22, 0.35, 0.145, [150, 150, 175])],
-    [body(0, 0, 0, 0, 0.19, [255, 200, 120], true)].concat(
-      [0.42, 0.66, 0.92, 1.2].map((R, i) => {
-        const a = i * 1.9 + 0.6;
-        return body(0, Math.cos(a) * R, 0, Math.sin(a) * R, [0.06, 0.08, 0.11, 0.07][i] * 0.95, [TEAL, PINK, VIOLET, AMBER][i]);
-      })
-    ),
-    [],
-    [body(0.3, 0, 0, 0, 0.31, [110, 70, 210])].concat(
-      [0, 1.05, 2.1].map((tl, i) => {
-        const a = i * 2.3 + 0.4;
-        const mx = Math.cos(a);
-        return body(0.3, mx * Math.cos(tl), Math.sin(a) * 0.32, mx * Math.sin(tl), 0.066, [TEAL, PINK, LAVENDER][i]);
-      })
-    ),
-    [body(0, 0, 0, 0, 0.99, [60, 46, 150])],
-    [],
-  ];
-
   // forma, posição na tela, escala, inclinação; fit "max" mede pela maior dimensão da tela
   const SHAPES = [
-    { ...ringedPlanet, cx: 0.72, cy: 0.5, scale: 0.3, tilt: 0.32, glow: [167, 139, 250, 0.3, 1.05] },   // hero
-    { ...earthMoon, cx: 0.3, cy: 0.5, scale: 0.3, tilt: 0.28, glow: [94, 200, 255, 0.28, 1.0] },        // sobre
-    { ...solarSystem, cx: 0.8, cy: 0.5, scale: 0.3, tilt: 0.95, glow: [255, 190, 110, 0.4, 0.5] },     // experiência
-    { ...asteroids, cx: 0.5, cy: 0.52, scale: 0.42, tilt: 0.42, glow: [167, 139, 250, 0.08, 1.4] },    // projetos
-    { ...moonSystem, cx: 0.78, cy: 0.42, scale: 0.3, tilt: 0.3, glow: [200, 140, 255, 0.3, 0.6] },     // stack
-    { ...horizon, cx: 0.5, cy: 1.5, scale: 0.62, tilt: 0.18, fit: "max", glow: [94, 234, 212, 0.22, 1.25] }, // formação / certificados
-    { ...galaxy, cx: 0.5, cy: 0.5, scale: 0.46, tilt: 1.08, glow: [255, 214, 170, 0.32, 0.55] },      // contato
+    { ...ringedPlanet, cx: 0.72, cy: 0.5, scale: 0.3, tilt: 0.32, glow: [220, 214, 200, 0.1, 1.05] },   // hero
+    { ...earthMoon, cx: 0.3, cy: 0.5, scale: 0.3, tilt: 0.28, glow: [94, 190, 255, 0.16, 1.0] },        // sobre
+    { ...solarSystem, cx: 0.8, cy: 0.5, scale: 0.3, tilt: 0.95, glow: [255, 190, 110, 0.3, 0.5] },     // experiência
+    { ...asteroids, cx: 0.5, cy: 0.52, scale: 0.42, tilt: 0.42, glow: [200, 205, 220, 0.03, 1.4] },    // projetos
+    { ...moonSystem, cx: 0.78, cy: 0.42, scale: 0.3, tilt: 0.3, glow: [200, 210, 230, 0.1, 0.6] },     // stack
+    { ...horizon, cx: 0.5, cy: 1.5, scale: 0.62, tilt: 0.18, fit: "max", glow: [94, 234, 212, 0.12, 1.25] }, // formação / certificados
+    { ...galaxy, cx: 0.5, cy: 0.5, scale: 0.46, tilt: 1.08, glow: [255, 220, 180, 0.22, 0.55] },      // contato
   ];
 
-  SHAPES.forEach((S, i) => (S.bodies = BODIES[i]));
+  // planetas só de pontos, em branco e cinza: sem discos sólidos, sem brilho colorido
+  SHAPES.forEach((S) => {
+    S.bodies = [];
+    S.glow = [0, 0, 0, 0, 1];
+    for (let j = 0; j < S.C.length; j += 3) {
+      const lum = S.C[j] * 0.3 + S.C[j + 1] * 0.59 + S.C[j + 2] * 0.11;
+      const v = 150 + lum * 0.42;
+      S.C[j] = v;
+      S.C[j + 1] = v;
+      S.C[j + 2] = Math.min(255, v + 6);
+    }
+  });
 
   const sizes = new Float32Array(N);
   for (let i = 0; i < N; i++) sizes[i] = rand(0.9, 2.1);
@@ -647,7 +628,7 @@
       ctx.fill();
       // borda iluminada (atmosfera)
       if (!bd.emit && bd.R > 6) {
-        ctx.strokeStyle = `rgba(${Math.min(255, r0 + 90)},${Math.min(255, g0 + 90)},255,${(bd.alpha * 0.22).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${Math.min(255, r0 + 110)},${Math.min(255, g0 + 110)},${Math.min(255, b0 + 110)},${(bd.alpha * 0.2).toFixed(3)})`;
         ctx.lineWidth = Math.max(1, bd.R * 0.025);
         ctx.beginPath();
         ctx.arc(bd.x, bd.y, bd.R, Math.PI * 0.85, Math.PI * 1.75);
@@ -1198,18 +1179,27 @@
   function setupTerminal() {
     const term = $("[data-terminal]");
     if (!term) return;
-    const script = [
-      ["$ ", "git init startup", "c-acc"],
-      ["", "  repositório criado", "c-dim"],
-      ["$ ", "npm run build --stealth", "c-acc"],
-      ["", "  ████████████ confidencial", "c-dim"],
-      ["$ ", "deploy --quando=estiver-pronto", "c-acc"],
-      ["", "  ✓ carregando o futuro", "c-ok"],
-    ];
+    // texto no idioma atual (lido de novo a cada volta do terminal)
+    const getScript = () => {
+      const [created, secret, deploy, loading] = i18n.dyn("terminal") ||
+        ["repositório criado", "████████████ confidencial", "deploy --quando=estiver-pronto", "✓ carregando o futuro"];
+      return [
+        ["$ ", "git init startup", "c-acc"],
+        ["", `  ${created}`, "c-dim"],
+        ["$ ", "npm run build --stealth", "c-acc"],
+        ["", `  ${secret}`, "c-dim"],
+        ["$ ", deploy, "c-acc"],
+        ["", `  ${loading}`, "c-ok"],
+      ];
+    };
     if (reduced) {
-      term.innerHTML = script
-        .map(([p, txt, cls]) => `<span class="${p ? "" : cls}">${p}${txt}</span>`)
-        .join("\n");
+      const renderStatic = () => {
+        term.innerHTML = getScript()
+          .map(([p, txt, cls]) => `<span class="${p ? "" : cls}">${p}${txt}</span>`)
+          .join("\n");
+      };
+      renderStatic();
+      i18n.onChange(renderStatic);
       return;
     }
     let started = false;
@@ -1217,7 +1207,7 @@
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       for (;;) {
         term.innerHTML = "";
-        for (const [prompt, text, cls] of script) {
+        for (const [prompt, text, cls] of getScript()) {
           const line = document.createElement("span");
           line.className = prompt ? "" : cls;
           term.appendChild(line);
