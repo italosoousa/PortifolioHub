@@ -2136,6 +2136,17 @@ body.is-loading .nav {
   flex: none;
 }
 
+/* logo em texto para quem não tem imagem (ex.: Udemy) */
+.cert__logo--text {
+  display: grid;
+  place-items: center;
+  color: #0a0a0a;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1;
+}
+
 .cert__body {
   flex: 1;
   min-width: 0;
