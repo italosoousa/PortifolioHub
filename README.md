@@ -18,7 +18,7 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 | **Projetos** | Sistemas da B.stories, da BLOQ, o Fit Bloq Jr e projetos pessoais. Os privados aparecem descritos, sem link |
 | **Stack** | Backend, frontend, DevOps, IA no desenvolvimento, automação e idiomas |
 | **Formação** | Engenharia de Software no UniCEUB (2027) e o Elwood College, na Austrália |
-| **Certificados** | Alura e Acknowledge Education |
+| **Certificados** | Alura, Udemy e Acknowledge Education |
 | **Contato** | E-mail, LinkedIn, GitHub, Instagram e currículo em PDF |
 
 ### Animações
