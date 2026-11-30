@@ -95,14 +95,30 @@ em.serif {
   padding-right: 0.08em;
 }
 
-/* ---------- fundo ---------- */
+/* ---------- fundo: espaço ---------- */
+body {
+  background:
+    radial-gradient(120% 80% at 50% -10%, #120f2a 0%, transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, #0a1424 0%, transparent 60%),
+    #04040a;
+  background-attachment: fixed;
+}
+
+#stars,
 #field {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
   pointer-events: none;
+}
+
+#stars {
+  z-index: 0;
+}
+
+#field {
+  z-index: 1;
 }
 
 .grain {
@@ -110,7 +126,7 @@ em.serif {
   inset: -50%;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
 }
@@ -124,49 +140,71 @@ em.serif {
   100% { transform: translate(0, 0); }
 }
 
-.aurora {
+/* nebulosas: nuvens de cor que se movem devagar e reagem ao scroll (--scroll vem do JS) */
+.nebula {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  filter: blur(90px);
-  opacity: 0.55;
+  filter: blur(70px) saturate(140%);
+  opacity: 0.7;
 }
 
-.aurora span {
+.nebula span {
   position: absolute;
   border-radius: 50%;
-  width: 46vmax;
-  height: 46vmax;
   mix-blend-mode: screen;
 }
 
-.aurora span:nth-child(1) {
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.35), transparent 65%);
-  top: -18vmax;
-  left: -10vmax;
-  animation: drift 22s var(--ease) infinite alternate;
+.nebula span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--g);
+  animation: drift 30s var(--ease) infinite alternate;
 }
 
-.aurora span:nth-child(2) {
-  background: radial-gradient(circle, rgba(94, 234, 212, 0.22), transparent 65%);
-  bottom: -20vmax;
-  right: -14vmax;
-  animation: drift 28s var(--ease) infinite alternate-reverse;
+.nebula span:nth-child(1) {
+  width: 60vmax;
+  height: 38vmax;
+  top: -14vmax;
+  left: -18vmax;
+  --g: radial-gradient(closest-side, rgba(124, 92, 255, 0.42), rgba(124, 92, 255, 0.08) 60%, transparent);
+  transform: translate3d(0, calc(var(--scroll, 0) * -0.05px), 0) rotate(-18deg);
 }
 
-.aurora span:nth-child(3) {
-  background: radial-gradient(circle, rgba(240, 171, 252, 0.18), transparent 65%);
-  top: 30%;
-  left: 40%;
-  width: 30vmax;
+.nebula span:nth-child(2) {
+  width: 50vmax;
   height: 30vmax;
-  animation: drift 34s var(--ease) infinite alternate;
+  top: 55vh;
+  right: -20vmax;
+  --g: radial-gradient(closest-side, rgba(45, 212, 191, 0.26), rgba(45, 212, 191, 0.05) 60%, transparent);
+  transform: translate3d(0, calc(var(--scroll, 0) * -0.09px), 0) rotate(22deg);
+}
+
+.nebula span:nth-child(3) {
+  width: 40vmax;
+  height: 26vmax;
+  top: 120vh;
+  left: 10vmax;
+  --g: radial-gradient(closest-side, rgba(240, 171, 252, 0.24), rgba(240, 171, 252, 0.04) 60%, transparent);
+  transform: translate3d(0, calc(var(--scroll, 0) * -0.12px), 0) rotate(-8deg);
+}
+
+/* faixa da Via Láctea atravessando a tela */
+.nebula span:nth-child(4) {
+  width: 160vmax;
+  height: 16vmax;
+  top: 30vh;
+  left: -30vmax;
+  --g: radial-gradient(closest-side, rgba(200, 190, 255, 0.12), rgba(160, 150, 255, 0.04) 55%, transparent);
+  transform: translate3d(0, calc(var(--scroll, 0) * -0.03px), 0) rotate(-24deg);
 }
 
 @keyframes drift {
-  to { transform: translate(8vmax, 6vmax) scale(1.15); }
+  to { transform: translate(6vmax, 4vmax) scale(1.15); }
 }
 
 main,
@@ -181,26 +219,85 @@ main {
   overflow-x: clip;
 }
 
-/* ---------- preloader ---------- */
+/* ---------- preloader: contagem para o lançamento ---------- */
 .preloader {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: var(--bg);
+  background: #04040a;
   display: grid;
   place-items: center;
 }
 
 .preloader__inner {
   display: flex;
-  align-items: baseline;
-  gap: 28px;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
 }
 
-.preloader__mono {
+.preloader__system {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+
+.preloader__planet {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #f5d0fe, #a78bfa 45%, #3b2a8a 80%, #1a1440);
+  box-shadow: 0 0 40px rgba(167, 139, 250, 0.55), inset -8px -6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.preloader__orbit {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  animation: spin 2.4s linear infinite;
+}
+
+.preloader__orbit--2 {
+  inset: 0;
+  border-color: rgba(94, 234, 212, 0.16);
+  animation-duration: 4.2s;
+  animation-direction: reverse;
+}
+
+.preloader__orbit i {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 14px #5eead4;
+}
+
+.preloader__orbit--2 i {
+  width: 7px;
+  height: 7px;
+  top: -3.5px;
+  background: #f0abfc;
+  box-shadow: 0 0 12px #f0abfc;
+}
+
+.preloader__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.preloader__label {
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(64px, 12vw, 140px);
+  font-size: clamp(26px, 4vw, 40px);
   line-height: 1;
   background: var(--grad);
   -webkit-background-clip: text;
@@ -211,8 +308,10 @@ main {
 .preloader__count {
   font-family: var(--mono);
   color: var(--muted);
-  font-size: 14px;
-  min-width: 4ch;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  min-width: 6ch;
+  text-align: center;
 }
 
 .preloader__bar {
@@ -381,6 +480,51 @@ body.is-loading .nav {
 
 .nav__cta:hover i {
   transform: translateX(3px);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- troca de idioma ---------- */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.lang-switch button {
+  position: relative;
+  z-index: 1;
+  min-width: 38px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.3s, background 0.4s var(--ease);
+}
+
+.lang-switch button:hover {
+  color: var(--text);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--text);
+}
+
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .nav__burger {
@@ -1045,6 +1189,35 @@ body.is-loading .nav {
   transform: scaleY(0);
   border-radius: 2px;
   box-shadow: 0 0 18px rgba(167, 139, 250, 0.7);
+}
+
+/* cometa que desce pela linha do tempo junto com o scroll */
+.timeline__comet {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--p, 0) * 100%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.9), 0 0 26px 8px rgba(167, 139, 250, 0.8), 0 0 60px 18px rgba(94, 234, 212, 0.35);
+  opacity: var(--on, 0);
+  transition: opacity 0.4s;
+  z-index: 2;
+}
+
+.timeline__comet::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 4px;
+  height: 120px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.85), rgba(167, 139, 250, 0.4) 40%, transparent);
+  filter: blur(1px);
 }
 
 .job {

@@ -24,16 +24,24 @@
   <!-- ============ PRELOADER ============ -->
   <div class="preloader" aria-hidden="true">
     <div class="preloader__inner">
-      <span class="preloader__mono">IS</span>
-      <span class="preloader__count"><span data-count>0</span>%</span>
+      <div class="preloader__system">
+        <span class="preloader__planet"></span>
+        <span class="preloader__orbit"><i></i></span>
+        <span class="preloader__orbit preloader__orbit--2"><i></i></span>
+      </div>
+      <div class="preloader__text">
+        <span class="preloader__label">Preparando o lançamento</span>
+        <span class="preloader__count">T−<span data-count>100</span></span>
+      </div>
     </div>
     <div class="preloader__bar"><span></span></div>
   </div>
 
-  <!-- ============ FUNDO ANIMADO ============ -->
+  <!-- ============ FUNDO: ESPAÇO ============ -->
+  <div class="nebula" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <!-- cursor -->
   <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
@@ -55,8 +63,14 @@
       <a href="#certificados">Certificados</a>
       <span class="nav__pill" aria-hidden="true"></span>
     </nav>
-    <a href="#contato" class="nav__cta magnetic">Contato <i class="fa-solid fa-arrow-right"></i></a>
-    <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    <div class="nav__actions">
+      <div class="lang-switch" role="group" aria-label="Mudar idioma">
+        <button type="button" data-lang-btn="pt" aria-pressed="true" lang="pt-BR">PT</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a href="#contato" class="nav__cta magnetic">Contato <i class="fa-solid fa-arrow-right"></i></a>
+      <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </header>
 
   <div class="mobile-menu" aria-hidden="true">
@@ -105,6 +119,7 @@
 
       <div class="hero__meta">
         <span><i class="fa-solid fa-location-dot"></i> Brasília, DF</span>
+        <span>15°47′S · 47°52′O</span>
         <span class="hero__clock" data-clock>--:--</span>
         <span>PT · EN</span>
       </div>
@@ -207,7 +222,7 @@
       </div>
 
       <div class="timeline">
-        <div class="timeline__line"><span></span></div>
+        <div class="timeline__line"><span></span><i class="timeline__comet"></i></div>
 
         <!-- Startup (em andamento) -->
         <article class="job job--stealth">
@@ -708,13 +723,14 @@
 
   <footer class="footer">
     <span>© <span data-year></span> Italo Sousa</span>
-    <span>Feito à mão com HTML, CSS, Canvas e GSAP</span>
-    <a href="#top" class="magnetic">Voltar ao topo <i class="fa-solid fa-arrow-up"></i></a>
+    <span>Feito à mão com HTML, CSS, Canvas e GSAP — em algum lugar da Via Láctea</span>
+    <a href="#top" class="magnetic" data-warp>Voltar à órbita inicial <i class="fa-solid fa-rocket"></i></a>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="i18n.js"></script>
   <script src="main.js"></script>
 </body>
 
