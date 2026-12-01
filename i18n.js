@@ -57,10 +57,32 @@
     "Agora": "Now",
     "Em andamento": "In progress",
     "Fundador · Startup de tecnologia": "Founder · Tech startup",
-    "Em modo stealth": "In stealth mode",
-    "Criando uma startup tecnológica": "Building a tech startup",
+    "App de saúde e bem-estar · Fundado com mais dois sócios · Em modo stealth": "Health & wellness app · Founded with two partners · In stealth mode",
+    "Criando um app de saúde e bem-estar": "Building a health & wellness app",
     "Detalhes confidenciais": "Confidential details",
     "Os detalhes ainda são confidenciais. Em breve.": "The details are still confidential. Coming soon.",
+
+    // Infinito Luxo
+    "nov 2026 — atual": "Nov 2026 — present",
+    "Pré-lançamento": "Pre-launch",
+    "Sócio · Tecnologia": "Partner · Technology",
+    "Infinito Luxo — Startup de clube de assinatura · Brasília, DF": "Infinito Luxo — Subscription club startup · Brasília, Brazil",
+    "Startup de tecnologia para clubes de assinatura. O Infinito Luxo é um clube de associados com acesso a viagens, hotéis, restaurantes, bem-estar e experiências de luxo, oferecidos por parceiros e reunidos num app com cartão de membro digital. Sou um dos sócios e cuido de toda a tecnologia, com o lançamento previsto para 2027.":
+      "A tech startup for subscription clubs. Infinito Luxo is a members' club with access to luxury travel, hotels, restaurants, wellness and experiences, provided by partners and brought together in an app with a digital membership card. I'm one of the partners and I run all of the technology, with the launch planned for 2027.",
+    "Criação da plataforma do zero: app e área do associado, cartão de membro digital e benefícios dos parceiros.":
+      "Building the platform from scratch: the members' app and area, the digital membership card and partner benefits.",
+    "Landing pages e lista VIP do pré-lançamento, e as páginas das grandes promoções e eventos do clube.":
+      "Landing pages and the VIP list for the pre-launch, plus the pages for the club's big promotions and events.",
+    "Automações de cadastro, WhatsApp, indicação de associados e campanhas.":
+      "Automations for sign-ups, WhatsApp, member referrals and campaigns.",
+    "Apoio ao marketing com a parte técnica das campanhas, dos eventos e das ações com parceiros.":
+      "Marketing support, handling the technical side of campaigns, events and partner activations.",
+    "Sócio": "Partner",
+    "Produto": "Product",
+    "Plataforma": "Platform",
+    "Landing pages": "Landing pages",
+    "Automações": "Automations",
+    "Marketing": "Marketing",
 
     "ago 2026 — atual": "Aug 2026 — present",
     "De volta": "Back",

@@ -1314,6 +1314,11 @@ body.is-loading .nav {
   object-fit: cover;
 }
 
+/* logo de traço preto em fundo branco (Infinito Luxo): fundo claro no círculo */
+.job__node--light {
+  background: #edeade;
+}
+
 .job__icon {
   font-size: 17px;
   color: var(--accent);
