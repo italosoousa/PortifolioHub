@@ -17,9 +17,9 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 | **Experiência** | Linha do tempo: a startup em andamento, CTO da B.stories, consultoria em automação e IA, estágio na ABR Telecom e técnico de TI |
 | **Projetos** | Sistemas da B.stories, da BLOQ, o Fit Bloq Jr e projetos pessoais. Os privados aparecem descritos, sem link |
 | **Stack** | Backend, frontend, DevOps, IA no desenvolvimento, automação e idiomas |
-| **Formação** | Engenharia de Software no UniCEUB (2027) e o Elwood College, na Austrália |
+| **Formação** | Engenharia de Software no UniCEUB e o Elwood College, na Austrália |
 | **Certificados** | Alura, Udemy e Acknowledge Education |
-| **Contato** | E-mail, LinkedIn, GitHub, Instagram e currículo em PDF |
+| **Contato** | E-mail, LinkedIn, GitHub e Instagram |
 
 ### Animações
 
@@ -51,8 +51,9 @@ index.html   conteúdo do site (em português)
 style.css    visual e layout
 main.js      céu, astros, animações e navegação
 i18n.js      versão em inglês e o botão PT · EN
+planets.js   planetas do carrossel de tecnologias (um por tecnologia)
 images/      foto e logos
-Documents/   currículo em PDF
+Documents/   slides de habilidades em PDF
 CNAME        domínio do GitHub Pages
 ```
 

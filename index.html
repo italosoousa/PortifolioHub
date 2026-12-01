@@ -114,8 +114,6 @@
       <div class="hero__actions reveal-up">
         <a href="#projetos" class="btn btn--primary magnetic"><span>Ver projetos</span><i
             class="fa-solid fa-arrow-down"></i></a>
-        <a href="Documents/Curriculo-Italo.pdf" download="Curriculo_Italo.pdf" class="btn btn--ghost magnetic"><span>Currículo</span><i
-            class="fa-solid fa-file-arrow-down"></i></a>
       </div>
 
       <div class="hero__meta">
@@ -199,22 +197,32 @@
           <span class="stat__label">repositórios entre produtos, robôs e sites</span>
         </div>
         <div class="stat">
-          <span class="stat__num" data-to="3">0</span>
-          <span class="stat__label">empresas atendidas: B.stories, BLOQ e a nova startup</span>
+          <span class="stat__num" data-to="5" data-suffix="+">0</span>
+          <span class="stat__label">empresas atendidas</span>
         </div>
         <div class="stat">
-          <span class="stat__num" data-to="2027">0</span>
-          <span class="stat__label">ano da formatura em Engenharia</span>
+          <span class="stat__num" data-to="6" data-suffix="+">0</span>
+          <span class="stat__label">sistemas rodando dentro de empresas</span>
         </div>
       </div>
     </section>
 
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true">
+      <!-- cada tecnologia é um planeta: o desenho vem do planets.js -->
       <div class="marquee__track">
-        <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Next.js</span><i>✦</i>
-        <span>React</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Redis</span><i>✦</i><span>Docker</span><i>✦</i>
-        <span>Playwright</span><i>✦</i><span>Supabase</span><i>✦</i><span>Astro</span><i>✦</i><span>MCP</span><i>✦</i>
+        <span class="tech" data-planet="python"><span class="tech__name">Python</span></span>
+        <span class="tech" data-planet="fastapi"><span class="tech__name">FastAPI</span></span>
+        <span class="tech" data-planet="typescript"><span class="tech__name">TypeScript</span></span>
+        <span class="tech" data-planet="nextjs"><span class="tech__name">Next.js</span></span>
+        <span class="tech" data-planet="react"><span class="tech__name">React</span></span>
+        <span class="tech" data-planet="postgresql"><span class="tech__name">PostgreSQL</span></span>
+        <span class="tech" data-planet="redis"><span class="tech__name">Redis</span></span>
+        <span class="tech" data-planet="docker"><span class="tech__name">Docker</span></span>
+        <span class="tech" data-planet="playwright"><span class="tech__name">Playwright</span></span>
+        <span class="tech" data-planet="supabase"><span class="tech__name">Supabase</span></span>
+        <span class="tech" data-planet="astro"><span class="tech__name">Astro</span></span>
+        <span class="tech" data-planet="mcp"><span class="tech__name">MCP</span></span>
       </div>
     </div>
 
@@ -647,13 +655,9 @@
         <article class="edu spotlight tilt">
           <img src="images/logo_ceub.jpg" alt="Logo UniCEUB" class="edu__logo" />
           <div>
-            <span class="edu__date">2024 — 2027</span>
+            <span class="edu__date">2024 — atual</span>
             <h3>Engenharia de Software</h3>
             <p class="edu__school">UniCEUB — Centro Universitário de Brasília</p>
-            <div class="edu__progress">
-              <div class="meter"><span style="--v: 70%"></span></div>
-              <span>Formatura em 2027</span>
-            </div>
           </div>
         </article>
         <article class="edu spotlight tilt">
@@ -736,9 +740,7 @@
       <div class="contact__social">
         <a class="magnetic" href="https://www.linkedin.com/in/italo-sousa-ab5510275/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         <a class="magnetic" href="https://github.com/italosoousa" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a class="magnetic" href="https://www.instagram.com/italossousa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a class="magnetic" href="Documents/Curriculo-Italo.pdf" download="Curriculo_Italo.pdf" aria-label="Baixar currículo"><i class="fa-solid fa-file-arrow-down"></i></a>
-      </div>
+        <a class="magnetic" href="https://www.instagram.com/italossousa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>      </div>
     </section>
   </main>
 
@@ -752,6 +754,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="i18n.js"></script>
+  <script src="planets.js"></script>
   <script src="main.js"></script>
 </body>
 

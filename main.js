@@ -969,13 +969,20 @@
     let boost = 0;
     let half = track.scrollWidth / 2;
     let visible = false;
+    // correnteza de estrelas atrás dos planetas (planets.js)
+    const stream = window.PLANETS && window.PLANETS.createStream
+      ? window.PLANETS.createStream($(".marquee"), track)
+      : null;
     window.addEventListener("resize", () => (half = track.scrollWidth / 2));
     ScrollTrigger.create({
       trigger: ".marquee",
       start: "top bottom",
       end: "bottom top",
       onToggle: (self) => (visible = self.isActive),
-      onRefresh: () => (half = track.scrollWidth / 2),
+      onRefresh: () => {
+        half = track.scrollWidth / 2;
+        if (stream) stream.resize();
+      },
       onUpdate: (self) => {
         dir = self.direction === 1 ? -1 : 1;
         boost = Math.min(Math.abs(self.getVelocity()) / 200, 12);
@@ -984,10 +991,12 @@
     gsap.ticker.add(() => {
       if (!visible) return;
       boost *= 0.94;
-      x += dir * (0.8 + boost);
+      const vel = dir * (0.8 + boost);
+      x += vel;
       if (x <= -half) x += half;
       if (x > 0) x -= half;
       gsap.set(track, { x });
+      if (stream) stream.step(vel, x);
     });
   }
 

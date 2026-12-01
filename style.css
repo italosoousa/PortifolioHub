@@ -1155,36 +1155,81 @@ body.is-loading .nav {
   position: relative;
   z-index: 2;
   overflow: hidden;
-  padding: 26px 0;
-  border-block: 1px solid var(--border);
-  background: rgba(7, 7, 11, 0.6);
-  backdrop-filter: blur(6px);
+  /* sem faixa de fundo: os planetas passam dentro de uma correnteza de estrelas (canvas) */
+  padding: clamp(34px, 4vw, 56px) 0;
   transform: rotate(-2deg) scale(1.04);
 }
 
+.marquee__stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .marquee__track {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: clamp(48px, 6.5vw, 104px);
+  /* o espaço depois do último item faz a emenda do loop ter o mesmo espaçamento */
+  padding-right: clamp(48px, 6.5vw, 104px);
   width: max-content;
-  font-size: clamp(32px, 5vw, 64px);
-  font-weight: 500;
-  letter-spacing: -0.04em;
   white-space: nowrap;
 }
 
-.marquee__track span:nth-of-type(even) {
+/* cada tecnologia: um planeta pequeno + o nome */
+.tech {
+  display: inline-flex;
+  /* nome na frente, planeta atrás: o rastro de poeira sai para o espaço vazio, não por cima do nome */
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: clamp(4px, 0.8vw, 10px);
+}
+
+.tech .planet {
+  /* o planeta ocupa 2/3 da caixa; a sobra é para brilho, anéis e luas */
+  width: clamp(66px, 7.4vw, 96px);
+  height: clamp(66px, 7.4vw, 96px);
+  flex: none;
+  overflow: visible;
+}
+
+.tech__name {
+  font-size: clamp(18px, 2.1vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-shadow: 0 0 10px #000, 0 0 18px #000;
+}
+
+.tech:nth-child(even) .tech__name {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.marquee__track i {
-  font-style: normal;
-  font-size: 0.5em;
-  color: var(--accent);
+/* a superfície e as nuvens giram andando uma volta (80 unidades) para o lado */
+.pl-spin {
+  animation: pl-spin 40s linear infinite;
+}
+
+@keyframes pl-spin {
+  to {
+    transform: translateX(80px);
+  }
+}
+
+.marquee.is-off .pl-spin {
+  animation-play-state: paused;
+}
+
+.reduced .pl-spin {
+  animation: none;
 }
 
 /* ---------- experience ---------- */

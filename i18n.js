@@ -32,7 +32,6 @@
     "Construo sistemas que rodam empresas de verdade: plataformas operacionais, integrações com ERP, robôs de automação e produtos digitais — do banco de dados ao deploy.":
       "I build systems that run real businesses: operations platforms, ERP integrations, automation bots and digital products — from the database to the deploy.",
     "Ver projetos": "See projects",
-    "Currículo": "Résumé",
     "15°47′S · 47°52′O": "15°47′S · 47°52′W",
 
     // sobre
@@ -48,8 +47,8 @@
     "Vôlei, videogames e família": "Volleyball, video games and family",
     "anos construindo tecnologia para empresas": "years building technology for businesses",
     "repositórios entre produtos, robôs e sites": "repositories across products, bots and websites",
-    "empresas atendidas: B.stories, BLOQ e a nova startup": "companies served: B.stories, BLOQ and the new startup",
-    "ano da formatura em Engenharia": "graduation year in Engineering",
+    "empresas atendidas": "companies served",
+    "sistemas rodando dentro de empresas": "systems running inside companies",
 
     // experiência
     "02 — Experiência": "02 — Experience",
@@ -218,7 +217,7 @@
     "Logo Elwood College": "Elwood College logo",
     "Engenharia de Software": "Software Engineering",
     "UniCEUB — Centro Universitário de Brasília": "UniCEUB — University Center of Brasília",
-    "Formatura em 2027": "Graduating in 2027",
+    "2024 — atual": "2024 — present",
     "jan 2021 — dez 2021": "Jan 2021 — Dec 2021",
     "Ensino Médio": "High School",
     "Elwood College · Melbourne, Austrália": "Elwood College · Melbourne, Australia",
@@ -247,7 +246,6 @@
     "07 — Contato": "07 — Contact",
     "Vamos construir": "Let's build",
     "algo juntos?": "something together?",
-    "Baixar currículo": "Download résumé",
     "Feito à mão com HTML, CSS, Canvas e GSAP — em algum lugar da Via Láctea":
       "Handcrafted with HTML, CSS, Canvas and GSAP — somewhere in the Milky Way",
     "Voltar à órbita inicial": "Back to the starting orbit",
