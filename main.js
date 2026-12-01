@@ -41,10 +41,16 @@
 
   // divide texto em letras ou palavras, mantendo espaços
   function split(el, mode) {
+    el.querySelector(":scope > .sr-only")?.remove();
     const text = el.dataset.pt ? i18n.t(el.dataset.pt) : el.textContent;
     el.dataset.split = mode;
-    el.setAttribute("aria-label", text);
     el.textContent = "";
+    // leitores de tela ignoram aria-label em <span>/<p>: o texto inteiro vai numa cópia
+    // invisível e as palavras/letras animadas ficam escondidas deles
+    const sr = document.createElement("span");
+    sr.className = "sr-only";
+    sr.textContent = text;
+    el.appendChild(sr);
     const parts = mode === "chars" ? Array.from(text) : text.split(/(\s+)/);
     parts.forEach((p) => {
       if (/^\s+$/.test(p)) {
@@ -111,7 +117,12 @@
     });
   }
 
+  let lastW = 0;
   function resize() {
+    // no celular a barra de endereço some/aparece ao rolar e dispara resize só de altura:
+    // nesse caso não sorteia as estrelas de novo (o céu "pulava")
+    const onlyBarMoved = !finePointer && lastW === window.innerWidth && Math.abs(window.innerHeight - H) < 160;
+    lastW = window.innerWidth;
     W = window.innerWidth;
     H = window.innerHeight;
     [canvas, starCanvas].forEach((c) => {
@@ -120,7 +131,7 @@
     });
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    buildStars();
+    if (!onlyBarMoved) buildStars();
   }
   resize();
 
@@ -707,9 +718,11 @@
     rafId = requestAnimationFrame(loop);
   }
 
+  // sempre cancela antes de agendar: se a página abrir numa aba em segundo plano,
+  // não nascem dois loops (o planeta girava com o dobro da velocidade)
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) cancelAnimationFrame(rafId);
-    else if (!reduced) {
+    cancelAnimationFrame(rafId);
+    if (!document.hidden && !reduced) {
       lastTime = 0;
       rafId = requestAnimationFrame(loop);
     }
@@ -869,6 +882,11 @@
     $$(".split-words, .scrub-text").forEach((el) => split(el, "words"));
     buildTextAnimations();
     ScrollTrigger.refresh();
+    // títulos que já passaram ficam prontos: sem isso o título na tela sumia e entrava de novo
+    textTweens.forEach((tw) => {
+      const st = tw.scrollTrigger;
+      if (st && !st.vars.scrub && window.scrollY >= st.start) tw.progress(1);
+    });
   });
 
   $$(".eyebrow, .section__sub, .sub-title").forEach((el) => {
@@ -882,12 +900,20 @@
   });
 
   /* ---------- sobre ---------- */
-  gsap.to(".about__photo-frame", {
-    clipPath: "inset(0 0 0% 0 round 28px)",
-    duration: 1.6,
-    ease: "expo.inOut",
-    scrollTrigger: { trigger: ".about__photo", start: "top 80%" },
-  });
+  // A foto começa a se abrir assim que a borda dela aparece e já mostra conteúdo no primeiro
+  // quadro (power3.out). Antes era expo.inOut a partir de 80% da tela: a foto ficava ~1,5 s
+  // invisível e depois surgia de uma vez. O recorte inicial é posto aqui, não no CSS, para a
+  // foto não sumir se o JS falhar.
+  gsap.fromTo(
+    ".about__photo-frame",
+    { clipPath: "inset(0 0 100% 0 round 28px)" },
+    {
+      clipPath: "inset(0 0 0% 0 round 28px)",
+      duration: 1.1,
+      ease: "power3.out",
+      scrollTrigger: { trigger: ".about__photo", start: "top 98%", once: true },
+    }
+  );
   gsap.fromTo(
     ".about__photo-frame img",
     { yPercent: -10 },
@@ -941,17 +967,22 @@
     let x = 0;
     let dir = -1;
     let boost = 0;
+    let half = track.scrollWidth / 2;
+    let visible = false;
+    window.addEventListener("resize", () => (half = track.scrollWidth / 2));
     ScrollTrigger.create({
       trigger: ".marquee",
       start: "top bottom",
       end: "bottom top",
+      onToggle: (self) => (visible = self.isActive),
+      onRefresh: () => (half = track.scrollWidth / 2),
       onUpdate: (self) => {
         dir = self.direction === 1 ? -1 : 1;
         boost = Math.min(Math.abs(self.getVelocity()) / 200, 12);
       },
     });
     gsap.ticker.add(() => {
-      const half = track.scrollWidth / 2;
+      if (!visible) return;
       boost *= 0.94;
       x += dir * (0.8 + boost);
       if (x <= -half) x += half;
@@ -979,8 +1010,9 @@
   });
 
   /* ---------- nebulosas acompanham o scroll ---------- */
+  // as nebulosas estão desligadas no CSS (display: none): só gasta o ticker se estiverem à vista
   const nebula = $(".nebula");
-  if (nebula) {
+  if (nebula && getComputedStyle(nebula).display !== "none") {
     gsap.ticker.add(() => nebula.style.setProperty("--scroll", window.scrollY.toFixed(0)));
   }
 
@@ -989,14 +1021,12 @@
     const node = $(".job__node", job);
     const tl = gsap.timeline({ scrollTrigger: { trigger: job, start: "top 82%" } });
     tl.from(node, { scale: 0, duration: 0.8, ease: "back.out(2.5)" })
-      .from(card, { x: 60, opacity: 0, duration: 1.1, ease: "expo.out" }, 0.05)
-      .from($$(".job__list li, .chips li, details", card), {
-        y: 14,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.035,
-        ease: "power2.out",
-      }, 0.35);
+      .from(card, { x: 60, opacity: 0, duration: 1.1, ease: "expo.out" }, 0.05);
+    // o cartão da startup não tem lista: sem este teste o GSAP avisa "target not found"
+    const items = $$(".job__list li, .chips li, details", card);
+    if (items.length) {
+      tl.from(items, { y: 14, opacity: 0, duration: 0.6, stagger: 0.035, ease: "power2.out" }, 0.35);
+    }
   });
 
   /* ---------- startup: barra que nunca termina ---------- */
@@ -1075,17 +1105,21 @@
     });
   });
 
+  // once + clearProps: a animação não reinicia no meio (deixando o cartão meio apagado)
+  // e não sobra transform inline que anule o hover
   ScrollTrigger.batch(".repo", {
     start: "top 90%",
+    once: true,
     onEnter: (els) =>
-      gsap.from(els, { y: 50, opacity: 0, scale: 0.96, duration: 1, ease: "expo.out", stagger: 0.07 }),
+      gsap.from(els, { y: 50, opacity: 0, scale: 0.96, duration: 1, ease: "expo.out", stagger: 0.07, clearProps: "transform,opacity" }),
   });
 
   /* ---------- stack ---------- */
   ScrollTrigger.batch(".bento__item", {
     start: "top 88%",
+    once: true,
     onEnter: (els) =>
-      gsap.from(els, { y: 60, opacity: 0, rotateX: -12, duration: 1.2, ease: "expo.out", stagger: 0.08 }),
+      gsap.from(els, { y: 60, opacity: 0, rotateX: -12, duration: 1.2, ease: "expo.out", stagger: 0.08, clearProps: "transform,opacity" }),
   });
 
   $$(".meter span").forEach((m) => {
@@ -1100,7 +1134,9 @@
   /* ---------- formação / certificados ---------- */
   ScrollTrigger.batch(".edu, .cert", {
     start: "top 90%",
-    onEnter: (els) => gsap.from(els, { y: 50, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.1 }),
+    once: true,
+    onEnter: (els) =>
+      gsap.from(els, { y: 50, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.1, clearProps: "transform,opacity" }),
   });
 
   /* ---------- contato ---------- */
@@ -1171,6 +1207,10 @@
     });
   }
 
+  // os títulos foram criados antes da seção fixa de projetos (pin): ordena pela posição na
+  // página para que os de baixo contem o espaço do pin e animem quando aparecem na tela
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
   window.addEventListener("load", () => ScrollTrigger.refresh());
 
   /* =========================================================
@@ -1203,8 +1243,12 @@
       return;
     }
     let started = false;
-    const run = async () => {
-      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    let gen = 0; // muda quando o idioma muda: o laço antigo para e um novo começa
+    const run = async (myGen) => {
+      const sleep = (ms) =>
+        new Promise((r) => setTimeout(r, ms)).then(() => {
+          if (myGen !== gen) throw new Error("idioma mudou");
+        });
       for (;;) {
         term.innerHTML = "";
         for (const [prompt, text, cls] of getScript()) {
@@ -1240,10 +1284,15 @@
     const io = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && !started) {
         started = true;
-        run();
+        run(gen).catch(() => {});
       }
     });
     io.observe(term);
+    i18n.onChange(() => {
+      if (!started) return;
+      gen++;
+      run(gen).catch(() => {});
+    });
   }
 
   function setupNav(lenisInstance) {
@@ -1272,21 +1321,40 @@
     };
     $$('a[href^="#"]').forEach((a) => a.addEventListener("click", go));
 
-    function closeMenu() {
-      if (!menu) return;
-      menu.classList.remove("is-open");
-      menu.setAttribute("aria-hidden", "true");
-      burger.setAttribute("aria-expanded", "false");
-      if (lenisInstance) lenisInstance.start();
+    const isOpen = () => !!menu && menu.classList.contains("is-open");
+    function setMenu(open) {
+      if (!menu || !burger) return;
+      // não esconde (aria-hidden) um menu com o foco dentro: o link clicado perde o foco antes
+      if (!open && menu.contains(document.activeElement)) document.activeElement.blur();
+      menu.classList.toggle("is-open", open);
+      menu.setAttribute("aria-hidden", String(!open));
+      burger.setAttribute("aria-expanded", String(open));
+      document.documentElement.classList.toggle("menu-open", open);
+      if (lenisInstance) open ? lenisInstance.stop() : lenisInstance.start();
     }
-    if (burger) {
+    function closeMenu() {
+      if (isOpen()) setMenu(false);
+    }
+    if (burger && menu) {
+      burger.setAttribute("aria-controls", "mobile-menu");
+      menu.id = "mobile-menu";
+      menu.setAttribute("data-lenis-prevent", ""); // deixa o menu rolar sozinho quando não cabe
       burger.addEventListener("click", () => {
-        const open = !menu.classList.contains("is-open");
-        menu.classList.toggle("is-open", open);
-        menu.setAttribute("aria-hidden", String(!open));
-        burger.setAttribute("aria-expanded", String(open));
-        if (lenisInstance) open ? lenisInstance.stop() : lenisInstance.start();
+        const open = !isOpen();
+        setMenu(open);
+        if (open) setTimeout(() => $("a", menu)?.focus({ preventScroll: true }), 50);
       });
+      // Esc fecha e devolve o foco ao botão
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isOpen()) {
+          setMenu(false);
+          burger.focus();
+        }
+      });
+      // tela que cresce para o layout de desktop (iPad girando) esconde o botão: fecha o menu
+      const wide = window.matchMedia("(min-width: 1021px)");
+      const onWide = () => wide.matches && closeMenu();
+      wide.addEventListener ? wide.addEventListener("change", onWide) : wide.addListener(onWide);
     }
 
     const movePill = (a) => {
@@ -1310,6 +1378,10 @@
       movePill(current);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    // a pílula depende da largura dos links: recalcula quando a tela ou a fonte mudam
+    window.addEventListener("resize", () => movePill(links.find((l) => l.classList.contains("is-active"))));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
+    i18n.onChange(() => requestAnimationFrame(onScroll));
     onScroll();
   }
 })();

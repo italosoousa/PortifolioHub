@@ -26,9 +26,9 @@
     "Construindo uma startup de tecnologia": "Building a tech startup",
     "Hoje eu sou": "Today I'm",
     "CTO da B.stories": "CTO at B.stories",
-    "Engenheiro de Software": "Software Engineer",
-    "Empreendedor": "Entrepreneur",
-    "Arquiteto de automações": "Automation architect",
+    "Engenheiro de Software": "a Software Engineer",
+    "Empreendedor": "an Entrepreneur",
+    "Arquiteto de automações": "an Automation Architect",
     "Construo sistemas que rodam empresas de verdade: plataformas operacionais, integrações com ERP, robôs de automação e produtos digitais — do banco de dados ao deploy.":
       "I build systems that run real businesses: operations platforms, ERP integrations, automation bots and digital products — from the database to the deploy.",
     "Ver projetos": "See projects",

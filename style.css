@@ -57,7 +57,11 @@ body {
   overflow-x: hidden;
 }
 
-body.is-loading {
+/* trava a rolagem no html: como o html tem overflow-x: clip, o overflow do body não vale
+   para a janela, e teclado/barra de rolagem ainda mexiam a página atrás do preloader e do menu */
+body.is-loading,
+html:has(body.is-loading),
+html.menu-open {
   overflow: hidden;
 }
 
@@ -560,21 +564,28 @@ body.is-loading .nav {
   backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 0 28px;
+  /* "safe": se não couber (celular deitado), começa do topo e rola em vez de cortar */
+  justify-content: safe center;
+  padding: 88px 28px 28px;
   gap: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   clip-path: circle(0% at calc(100% - 40px) 40px);
-  transition: clip-path 0.8s var(--ease);
+  /* fechado também some do teclado (Tab): visibility muda só depois da animação */
+  visibility: hidden;
+  transition: clip-path 0.8s var(--ease), visibility 0s linear 0.8s;
   pointer-events: none;
 }
 
 .mobile-menu.is-open {
   clip-path: circle(150% at calc(100% - 40px) 40px);
+  visibility: visible;
+  transition: clip-path 0.8s var(--ease), visibility 0s;
   pointer-events: auto;
 }
 
 .mobile-menu a {
-  font-size: clamp(36px, 10vw, 56px);
+  font-size: clamp(30px, min(10vw, 9vh), 56px);
   font-family: var(--serif);
   font-style: italic;
   line-height: 1.15;
@@ -700,10 +711,13 @@ body.is-loading .nav {
   transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease);
 }
 
-.chips li:hover {
-  border-color: var(--accent);
-  background: rgba(231, 229, 228, 0.08);
-  transform: translateY(-2px);
+/* só em telas com mouse: no toque o efeito ficava preso depois do tap */
+@media (hover: hover) {
+  .chips li:hover {
+    border-color: var(--accent);
+    background: rgba(231, 229, 228, 0.08);
+    transform: translateY(-2px);
+  }
 }
 
 .chips--sm li {
@@ -753,9 +767,12 @@ body.is-loading .nav {
   pointer-events: none;
 }
 
-.spotlight:hover::before,
-.spotlight:hover::after {
-  opacity: 1;
+/* só em telas com mouse: no toque o efeito ficava preso depois do tap */
+@media (hover: hover) {
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
 }
 
 /* ---------- buttons ---------- */
@@ -791,8 +808,11 @@ body.is-loading .nav {
   transition: transform 0.6s var(--ease);
 }
 
-.btn--primary:hover::before {
-  transform: translateY(0);
+/* só em telas com mouse: no toque o efeito ficava preso depois do tap */
+@media (hover: hover) {
+  .btn--primary:hover::before {
+    transform: translateY(0);
+  }
 }
 
 .btn--ghost {
@@ -968,7 +988,6 @@ body.is-loading .nav {
   overflow: hidden;
   aspect-ratio: 4 / 5;
   border: 1px solid var(--border-2);
-  clip-path: inset(0 0 100% 0 round 28px);
 }
 
 .about__photo-frame picture {
@@ -1952,8 +1971,11 @@ body.is-loading .nav {
   transition: transform 0.5s var(--ease);
 }
 
-.repo:hover {
-  transform: translateY(-4px);
+/* só em telas com mouse: no toque o efeito ficava preso depois do tap */
+@media (hover: hover) {
+  .repo:hover {
+    transform: translateY(-4px);
+  }
 }
 
 .repo__top {
@@ -2233,9 +2255,12 @@ body.is-loading .nav {
   text-overflow: ellipsis;
 }
 
-.contact__mail:hover {
-  background: var(--text);
-  color: var(--bg);
+/* só em telas com mouse: no toque o efeito ficava preso depois do tap */
+@media (hover: hover) {
+  .contact__mail:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
 }
 
 .contact__mail i {
@@ -2461,4 +2486,17 @@ body.is-loading .nav {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* texto só para leitores de tela */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
