@@ -3071,3 +3071,14 @@ body.is-loading .nav {
 .pmodal__gallery--locked figcaption {
   color: var(--dim);
 }
+
+/* galeria de 2 colunas (telas largas com texto miúdo, como a Central de Processos) */
+.pmodal__gallery--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .pmodal__gallery--two {
+    grid-template-columns: 1fr;
+  }
+}

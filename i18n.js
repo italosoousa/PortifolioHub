@@ -463,6 +463,255 @@
       "Explicit consent to data use with the text version stored, separate consent for promotions and a dedicated rule for minors.",
     "Escopo escrito numa especificação revisada com a direção da empresa, entregas pequenas por pull request e deploy automático no Coolify com as migrações rodando a cada publicação.":
       "Scope written as a specification reviewed with the company's leadership, small deliveries through pull requests and automatic deploys on Coolify, with migrations running on every release.",
+    // Central de Processos (cartão e janela de detalhes)
+    "Prints anotados:": "Annotated screenshots:",
+    "Vídeo narrado automático:": "Automatic narrated video:",
+    "Um único ponto de parada:": "A single checkpoint:",
+    "Início da Central de Processos B.stories":
+      "Home page of the B.stories Process Hub",
+    "Central de Processos B.stories":
+      "B.stories Process Hub",
+    "Central de ajuda interna onde a equipe vê como cada processo é feito: passo a passo com prints anotados, vídeo narrado, responsável e sistema. Por trás, um fluxo com IA transforma um processo gravado num POP pronto, com dados de clientes borrados e vídeo gerado sozinho.":
+      "An internal help center where the team sees how each process is done: step by step with annotated screenshots, a narrated video, the owner and the system. Behind it, an AI-driven pipeline turns a recorded process into a ready SOP, with customer data blurred and the video generated automatically.",
+    "processos":
+      "processes",
+    "com vídeo":
+      "with video",
+    "prints anotados":
+      "annotated screenshots",
+    "Central de ajuda interna de uma rede de varejo de perfumaria e beleza. É onde a equipe encontra como cada processo é feito: o passo a passo com prints anotados, o vídeo narrado, quem é o responsável e em qual sistema acontece. Cobre os processos dos ERPs (Linx Microvix e Bling), dos marketplaces e do sistema interno da empresa.":
+      "An internal help center for a fragrance and beauty retail group. It's where the team finds how each process is done: the step-by-step with annotated screenshots, the narrated video, who owns it and which system it happens in. It covers processes in the ERPs (Linx Microvix and Bling), the marketplaces and the company's internal system.",
+    "O site é uma parte do projeto. A outra é o fluxo que produz os POPs (procedimentos operacionais padrão): um processo gravado ou navegado vira, com ajuda de IA, um POP no padrão da empresa, com prints anotados, dados de clientes borrados e um vídeo narrado, pronto para publicar.":
+      "The site is one half of the project. The other is the pipeline that produces the SOPs (standard operating procedures): a recorded or navigated process becomes, with the help of AI, an SOP in the company's standard, with annotated screenshots, customer data blurred and a narrated video, ready to publish.",
+    "No ar desde agosto de 2026 e em uso pela equipe.":
+      "Live since August 2026 and in daily use by the team.",
+    "processos documentados, 28 deles com vídeo narrado":
+      "documented processes, 28 of them with a narrated video",
+    "prints anotados, servidos em WebP (de 27,5 MB para 7,6 MB)":
+      "annotated screenshots, served as WebP (from 27.5 MB to 7.6 MB)",
+    "páginas geradas, com busca instantânea":
+      "generated pages, with instant search",
+    "commits somando o site e o repositório de conteúdo":
+      "commits across the site and the content repository",
+    "Prints do site gerado localmente. Os nomes das pessoas estão ocultos, e o player aparece como prévia (no site real ele toca o vídeo do Drive para contas da empresa).":
+      "Screenshots of the site built locally. People's names are hidden, and the player shows as a preview (on the real site it plays the Drive video for company accounts).",
+    "Busca instantânea":
+      "Instant search",
+    "Passo a passo com prints anotados":
+      "Step by step with annotated screenshots",
+    "Sistema Operação por público":
+      "Operação system by audience",
+    "Mais 4 telas ficam fechadas: têm dados internos da empresa.":
+      "4 more screens stay locked: they show the company's internal data.",
+    "Departamento":
+      "Department",
+    "Processo com vídeo":
+      "Process with video",
+    "Processo do sistema interno":
+      "Internal system process",
+    "Organograma":
+      "Org chart",
+    "Como está organizado":
+      "How it's organized",
+    "Dois repositórios, uma regra":
+      "Two repositories, one rule",
+    "Repositório de conteúdo: a fonte da verdade. Cada POP é um Markdown com frontmatter (departamento, responsável, sistema, frequência, status), com os prints em pasta própria e um índice geral.":
+      "Content repository: the source of truth. Each SOP is a Markdown file with frontmatter (department, owner, system, frequency, status), with screenshots in their own folder and a general index.",
+    "Site gerado a partir do conteúdo: um script copia só os POPs publicados, traduzindo o frontmatter para o schema do site. Ninguém edita o site direto.":
+      "The site is generated from the content: a script copies only published SOPs, mapping the frontmatter to the site's schema. Nobody edits the site directly.",
+    "O site":
+      "The site",
+    "Astro + Starlight, 100% estático, sem banco de dados.":
+      "Astro + Starlight, fully static, no database.",
+    "Content collections tipadas (processos, organograma, institucional e pessoas). Cada página tem um tipo que escolhe o template.":
+      "Typed content collections (processes, org chart, company info and people). Each page has a type that picks its template.",
+    "Responsável calculado: quem responde por um processo é calculado a partir do cadastro das pessoas, então trocar alguém de função atualiza todos os processos.":
+      "Computed owner: who's responsible for a process comes from the people registry, so moving someone to another role updates every process.",
+    "Build que falha de propósito: referência quebrada entre conteúdos ou link de vídeo inválido derruba o build, para nada quebrado chegar ao ar.":
+      "A build that fails on purpose: a broken cross-reference or an invalid video link breaks the build, so nothing broken goes live.",
+    "Passos e vídeos no Markdown: plugins próprios de remark e rehype transformam a lista de passos em etapas numeradas e a diretiva de vídeo num player, sem MDX.":
+      "Steps and videos in Markdown: custom remark and rehype plugins turn the step list into numbered steps and a video directive into a player, without MDX.",
+    "Busca com Pagefind, indexada no build, e uma página que junta os processos do sistema interno por público (loja, escritório, administrador) e por módulo.":
+      "Search with Pagefind, indexed at build time, plus a page that groups the internal system's processes by audience (store, office, admin) and by module.",
+    "Acesso e privacidade":
+      "Access and privacy",
+    "Login único com o sistema interno: no proxy (Traefik), cada acesso passa por um forwardAuth que pergunta à API da Operação se existe sessão válida. Desativar o usuário lá corta o acesso aqui em até um minuto.":
+      "Single sign-on with the internal system: at the proxy (Traefik), every request goes through a forwardAuth that asks the Operação API for a valid session. Disabling the user there cuts access here within a minute.",
+    "Cloudflare na frente, com o servidor aceitando só os IPs da Cloudflare, cache privado e o site fora dos buscadores.":
+      "Cloudflare in front, with the server accepting only Cloudflare IPs, private caching and the site kept out of search engines.",
+    "Vídeos no Google Drive, compartilhados só com contas da empresa. Nada vai para o YouTube nem para o git, porque gravação de tela pode mostrar dado de cliente.":
+      "Videos on Google Drive, shared only with company accounts. Nothing goes to YouTube or git, since screen recordings can show customer data.",
+    "O fluxo que gera os POPs":
+      "The pipeline that builds the SOPs",
+    "Duas skills do Claude Code, escritas para este projeto, fazem o trabalho pesado:":
+      "Two Claude Code skills, written for this project, do the heavy lifting:",
+    "processo gravado ou navegado → passos e prints → anotar e borrar → POP → vídeo narrado → aprovação → publicação":
+      "recorded or navigated process → steps and screenshots → annotate and blur → SOP → narrated video → approval → publishing",
+    "transforma um guia gravado no Scribe num POP completo, com os passos, os prints e o texto no padrão da empresa.":
+      "turns a guide recorded in Scribe into a complete SOP, with the steps, the screenshots and the text in the company's standard.",
+    "navega no sistema real (Bling, marketplaces, Linx) pelo navegador já logado ou, no sistema interno, por Playwright num ambiente com dados de teste, tirando os prints de cada tela.":
+      "navigates the real system (Bling, marketplaces, Linx) through the already logged-in browser or, for the internal system, with Playwright in a test-data environment, capturing every screen.",
+    "um script em Python com Pillow desenha destaques numerados onde clicar e borra os dados de clientes antes de o print entrar no repositório.":
+      "a Python script with Pillow draws numbered highlights where to click and blurs customer data before the screenshot enters the repository.",
+    "a partir dos prints e de um roteiro, o vídeo mostra cada tela com zoom no ponto da fala, legenda e o tópico em destaque, com voz sintética (ou ElevenLabs).":
+      "from the screenshots and a script, the video shows each screen with a zoom on what's being said, captions and the current topic highlighted, with a synthetic voice (or ElevenLabs).",
+    "o responsável confere o POP e o vídeo e aprova. Daí em diante, o upload no Drive, o commit, o pull request e a publicação seguem sozinhos.":
+      "the owner reviews the SOP and the video and approves. From there, the Drive upload, the commit, the pull request and publishing all run on their own.",
+    "Astro 7, Starlight, TypeScript, content collections com schema validado":
+      "Astro 7, Starlight, TypeScript, content collections with a validated schema",
+    "Plugins próprios de remark (vídeo) e rehype (passos numerados)":
+      "Custom remark (video) and rehype (numbered steps) plugins",
+    "Busca":
+      "Search",
+    "Pagefind, indexado no build":
+      "Pagefind, indexed at build time",
+    "Imagens":
+      "Images",
+    "sharp, com conversão dos prints para WebP no build (de 27,5 MB para 7,6 MB)":
+      "sharp, converting screenshots to WebP at build time (from 27.5 MB to 7.6 MB)",
+    "Acesso":
+      "Access",
+    "Traefik forwardAuth contra a API do sistema interno (FastAPI), Cloudflare":
+      "Traefik forwardAuth against the internal system's API (FastAPI), Cloudflare",
+    "Vídeos":
+      "Videos",
+    "Google Drive com compartilhamento restrito, player por iframe":
+      "Google Drive with restricted sharing, iframe player",
+    "Automação dos POPs":
+      "SOP automation",
+    "Skills do Claude Code, Claude in Chrome, Playwright, Python + Pillow (anotação e desfoque), ffmpeg (vídeo), voz sintética, upload no Drive por API":
+      "Claude Code skills, Claude in Chrome, Playwright, Python + Pillow (annotation and blurring), ffmpeg (video), synthetic voice, Drive upload via API",
+    "Build estático com deploy pelo Coolify a cada push, numa VPS":
+      "Static build deployed by Coolify on every push, on a VPS",
+    // Agente de Vendas (cartão e janela de detalhes)
+    "Pedidos do Agente de Vendas B.stories":
+      "Orders screen of the B.stories Sales Agent",
+    "Agente de Vendas B.stories":
+      "B.stories Sales Agent",
+    "Lê os pedidos de marketplace em aberto no Bling, decide de qual dos quatro estoques sai cada item (depósito ou lojas, dividindo quando precisa), avisa cada loja por e-mail e já monta a transferência. Se alguém não acha o produto, toca em \"Não tenho\" e o agente procura em outra origem.":
+      "Reads open marketplace orders in Bling, decides which of four stock locations each item ships from (warehouse or stores, splitting when needed), emails each store and builds the transfer. If someone can't find a product, they tap \"I don't have it\" and the agent looks elsewhere.",
+    "estoques":
+      "stock locations",
+    "Testado com pedidos reais":
+      "Tested with real orders",
+    "Em construção: as primeiras etapas foram construídas e testadas com pedidos reais, mas o agente ainda não faz o ciclo inteiro sozinho e hoje está desligado em produção.":
+      "In progress: the first steps were built and tested with real orders, but the agent doesn't run the whole cycle on its own yet and is currently switched off in production.",
+    "Agente que automatiza o processamento das vendas de marketplace (Mercado Livre, Amazon, TikTok Shop e outros) de um grupo de varejo de perfumaria e beleza que vende tanto de um depósito central quanto do estoque de três lojas físicas.":
+      "An agent that automates marketplace order processing (Mercado Livre, Amazon, TikTok Shop and others) for a fragrance and beauty retail group that sells both from a central warehouse and from the stock of three physical stores.",
+    "Antes, uma pessoa abria cada pedido em aberto no ERP, olhava o saldo de cada loja, decidia de onde o produto ia sair, avisava a loja para separar e montava a transferência à mão. O agente faz a parte de decidir e de avisar: lê os pedidos, escolhe de qual estoque sai cada item, manda cada loja separar e já monta a transferência.":
+      "Before, someone opened each open order in the ERP, checked every store's stock, decided where the product would ship from, told the store to pick it and built the transfer by hand. The agent handles deciding and notifying: it reads the orders, picks the stock source for each item, tells each store to pick and builds the transfer.",
+    "É um aplicativo próprio, aberto em aba separada dentro da Operação B.stories.":
+      "It's a separate app, opened in its own tab inside Operação B.stories.",
+    "estoques possíveis: depósito online e três lojas físicas":
+      "possible stock locations: the online warehouse and three physical stores",
+    "ERPs consultados: Bling e Linx Microvix":
+      "ERPs queried: Bling and Linx Microvix",
+    "canais de venda: Mercado Livre, Amazon, TikTok Shop e outros":
+      "sales channels: Mercado Livre, Amazon, TikTok Shop and others",
+    "specs escritas antes do código":
+      "specs written before code",
+    "Prints de um ambiente local de demonstração, com pedidos fictícios (identificados como DEMO). E-mails estão ocultos.":
+      "Screenshots from a local demo environment, with fictional orders (marked DEMO). Emails are hidden.",
+    "Pedidos do agente":
+      "Agent orders",
+    "Pendências do agente":
+      "Agent issues",
+    "Separação":
+      "Picking",
+    "Mais 2 telas ficam fechadas: têm dados internos da empresa.":
+      "2 more screens stay locked: they show the company's internal data.",
+    "Falta retirar":
+      "Still to pick",
+    "Avisos às lojas":
+      "Store alerts",
+    "Pedidos de vários canais":
+      "Orders from many channels",
+    "(Mercado Livre, Amazon, TikTok Shop e outros) chegam ao Bling e ficam \"Em aberto\" até alguém processar.":
+      "(Mercado Livre, Amazon, TikTok Shop and others) land in Bling and stay \"Open\" until someone processes them.",
+    "Quatro estoques possíveis:":
+      "Four possible stock locations:",
+    "o depósito online (no Bling) e três lojas físicas (no Linx Microvix, outro ERP). Saber se havia saldo exigia consultar dois sistemas.":
+      "the online warehouse (in Bling) and three physical stores (in Linx Microvix, another ERP). Checking stock meant looking in two systems.",
+    "Decisão manual:":
+      "Manual decisions:",
+    "escolher a loja, dividir quando uma só não tem a quantidade, lembrar de avisar a loja e montar a transferência entre lojas (TR).":
+      "choosing the store, splitting when one store doesn't have the full quantity, remembering to tell the store and building the inter-store transfer.",
+    "Erro custa caro:":
+      "Mistakes are costly:",
+    "se a loja não tem o produto, a venda atrasa e o cliente reclama no marketplace.":
+      "if the store doesn't have the product, the sale is delayed and the customer complains on the marketplace.",
+    "Como funciona":
+      "How it works",
+    "1. A rodada":
+      "1. The run",
+    "Em intervalos configuráveis, o agente busca no Bling os pedidos de venda em aberto que ainda não processou.":
+      "At configurable intervals, the agent fetches from Bling the open sales orders it hasn't processed yet.",
+    "Cada pedido é processado uma vez só, e cada execução fica registrada (quando rodou, quantos pedidos leu, quantos deram problema).":
+      "Each order is processed only once, and every run is logged (when it ran, how many orders it read, how many had problems).",
+    "2. A decisão de estoque, item a item":
+      "2. The stock decision, item by item",
+    "Prioridade fixa de origens: primeiro o depósito online, depois a distribuidora e então as lojas, numa ordem definida.":
+      "A fixed priority of sources: first the online warehouse, then the distributor, then the stores, in a set order.",
+    "O saldo do depósito vem do Bling na hora; o das lojas vem do Linx, por uma sincronização que já existia no sistema.":
+      "Warehouse stock comes live from Bling; store stock comes from Linx, through a sync that already existed in the system.",
+    "Se a primeira origem com saldo não tem a quantidade inteira, o agente divide o item entre as próximas. Um mesmo pedido pode sair de lojas diferentes.":
+      "If the first source with stock doesn't have the full quantity, the agent splits the item across the next ones. One order can ship from different stores.",
+    "Na mesma rodada, uma unidade de saldo só é usada uma vez, mesmo que dois pedidos peçam o mesmo produto.":
+      "Within a run, each unit of stock is used only once, even if two orders ask for the same product.",
+    "Sem saldo em lugar nenhum, o item fica como sem estoque; produto fora do cadastro fica como não identificado. O resto do pedido segue normalmente.":
+      "With no stock anywhere, the item is marked out of stock; a product missing from the catalog is marked unidentified. The rest of the order carries on.",
+    "3. Avisos às lojas e TR automática":
+      "3. Store alerts and automatic transfers",
+    "Em horários fixos, combinados com a rota do entregador, o sistema manda um e-mail por loja com produto, código, quantidade e pedido de origem.":
+      "At fixed times, matched to the courier's route, the system emails each store with the product, code, quantity and source order.",
+    "Cria a TR da loja já preenchida, na fila de conferência do escritório.":
+      "It creates the store's transfer already filled in, in the office's checking queue.",
+    "Cada item é avisado uma única vez. Se o pedido é cancelado depois do aviso, a loja recebe um novo e-mail e o item sai da TR que ainda não foi conferida.":
+      "Each item is announced only once. If the order is cancelled after the alert, the store gets a new email and the item is removed from the transfer if it hasn't been checked yet.",
+    "4. Separação com \"Não tenho\"":
+      "4. Picking with \"I don't have it\"",
+    "O depósito central e a distribuidora, que ficam no escritório, separam pela tela de Separação.":
+      "The central warehouse and the distributor, both at the office, pick through the Picking screen.",
+    "Se a pessoa não acha o produto, toca em \"Não tenho\" e o agente realoca o item para a próxima origem com saldo, registrando a recusa.":
+      "If the person can't find the product, they tap \"I don't have it\" and the agent reassigns the item to the next source with stock, logging the refusal.",
+    "5. Acompanhamento":
+      "5. Tracking",
+    "Mostra em que pé está cada pedido: o que falta retirar por origem, o que espera a nota fiscal, o que precisa de uma pessoa (sem estoque, recusa, falha) e o que foi cancelado.":
+      "Shows where each order stands: what's still to be picked per source, what's waiting for the invoice, what needs a person (out of stock, refusal, failure) and what was cancelled.",
+    "Decisões de projeto":
+      "Design decisions",
+    "O agente recomenda; a pessoa emite.":
+      "The agent recommends; a person issues.",
+    "A ideia original era o agente gerar a nota fiscal pendente para alguém conferir. No teste com pedido real descobrimos que, nessa conta do Bling, gerar a nota já a autoriza na Sefaz. Por isso a geração da nota ficou atrás de uma chave desligada, e a emissão continua com a equipe até o agente ter travas para emitir sozinho.":
+      "The original idea was for the agent to create the pending invoice for someone to review. Testing with a real order showed that, on this Bling account, creating the invoice already authorizes it with the tax authority. So invoice creation sits behind a switch that's off, and the team keeps issuing invoices until the agent has safeguards to do it alone.",
+    "Chaves para cada etapa.":
+      "A switch for each step.",
+    "Gerar nota, lançar estoque, data de início dos pedidos e intervalo da rodada são configurações separadas. Cada etapa pode ser ligada aos poucos, sem pegar pedidos antigos e sem baixar estoque duas vezes.":
+      "Creating invoices, posting stock, the order start date and the run interval are separate settings. Each step can be turned on gradually, without picking up old orders or deducting stock twice.",
+    "Reaproveitar o que já existe.":
+      "Reuse what already exists.",
+    "A conferência da TR no escritório e a baixa no Linx (feita por um robô Playwright) já funcionavam e continuam iguais. O agente só alimenta esse fluxo.":
+      "Checking transfers at the office and the write-off in Linx (done by a Playwright bot) already worked and stay the same. The agent just feeds that flow.",
+    "Testado com dados reais sem risco.":
+      "Tested on real data with no risk.",
+    "As rodadas de demonstração usam o Bling real em modo só leitura, um banco de dados separado e e-mails capturados em arquivo, sem enviar nada às lojas.":
+      "Demo runs use the real Bling in read-only mode, a separate database and emails captured to a file, without sending anything to the stores.",
+    "Bling API v3 (pedidos, notas, saldo do depósito), saldo das lojas vindo do Linx Microvix, e-mail (SMTP)":
+      "Bling API v3 (orders, invoices, warehouse stock), store stock from Linx Microvix, email (SMTP)",
+    "Playwright, para a baixa no Linx depois da conferência da TR":
+      "Playwright, for the Linx write-off after the transfer is checked",
+    "Duas specs escritas antes do código (agente de vendas e avisos às lojas), testes automatizados e um vídeo de demonstração narrado, gravado com Playwright sobre um banco de testes":
+      "Two specs written before code (sales agent and store alerts), automated tests and a narrated demo video, recorded with Playwright over a test database",
+    "O que falta":
+      "What's left",
+    "Emitir a nota fiscal sozinho, com travas antes de gerar, já que gerar a nota nessa conta já a autoriza na Sefaz.":
+      "Issue the invoice on its own, with safeguards before creating it, since creating it on this account already authorizes it.",
+    "Lançar o estoque no depósito da loja recomendada quando a nota sai autorizada. A lógica existe, mas a chave está desligada.":
+      "Post stock to the recommended store's warehouse once the invoice is authorized. The logic exists, but the switch is off.",
+    "Etiqueta e DANFE gerados pelo agente.":
+      "Shipping label and invoice PDF generated by the agent.",
+    "Religar em produção: o agente e os avisos às lojas estão desligados hoje, e o processamento voltou a ser feito à mão enquanto as próximas etapas não ficam prontas.":
+      "Turn it back on in production: the agent and store alerts are off today, and orders are processed by hand again until the next steps are ready.",
     // Agente Financeiro (cartão e janela de detalhes)
     "Mais 9 telas ficam fechadas: têm dados internos da empresa.":
       "9 more screens stay locked: they show the company's internal data.",
