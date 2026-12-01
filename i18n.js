@@ -463,6 +463,133 @@
       "Explicit consent to data use with the text version stored, separate consent for promotions and a dedicated rule for minors.",
     "Escopo escrito numa especificação revisada com a direção da empresa, entregas pequenas por pull request e deploy automático no Coolify com as migrações rodando a cada publicação.":
       "Scope written as a specification reviewed with the company's leadership, small deliveries through pull requests and automatic deploys on Coolify, with migrations running on every release.",
+    // Million às Cegas (cartão e janela de detalhes)
+    "Topo da landing page do Desafio Million às Cegas":
+      "Top of the Million Blind Test landing page",
+    "Landing page de um evento na loja: de olhos vendados, o cliente tentava acertar as 7 fragrâncias da linha 1 Million, da Rabanne. Feita em 4 dias, com missões para engajar, ingresso numerado por e-mail, contador de prêmios ao vivo e painel da loja.":
+      "Landing page for an in-store event: blindfolded, customers tried to identify all 7 fragrances in Rabanne's 1 Million line. Built in 4 days, with engagement missions, a numbered ticket by email, a live prize counter and a store dashboard.",
+    "dias para entregar":
+      "days to ship",
+    "inscrições reais":
+      "real sign-ups",
+    "missões":
+      "missions",
+    "Landing page de um evento presencial de uma perfumaria: o Desafio Million às Cegas, uma ação de marketing da linha 1 Million, da Rabanne. De olhos vendados, o cliente tentava identificar as 7 fragrâncias da linha só pelo olfato. Os 3 primeiros a acertar as 7 levavam um 1 Million Black 30 mL, avaliado em R$ 439.":
+      "Landing page for a fragrance store's in-person event: the Million Blind Test, a marketing activation for Rabanne's 1 Million line. Blindfolded, customers tried to identify all 7 fragrances in the line by smell alone. The first 3 to get all 7 right won a 1 Million Black 30 mL, worth R$ 439.",
+    "O evento foi no sábado, 17/10/2026, das 15h às 20h, numa loja de shopping. A página foi feita em 4 dias (13 a 16/10): atraía o cliente com o prêmio, explicava as regras, fazia a inscrição e mostrava no dia quantos perfumes ainda restavam.":
+      "The event was on Saturday, 10/17/2026, from 3pm to 8pm, in a mall store. The page was built in 4 days (10/13 to 10/16): it drew customers in with the prize, explained the rules, handled sign-ups and showed on the day how many bottles were still up for grabs.",
+    "dias do primeiro requisito à página completa no ar":
+      "days from the first requirement to the full page live",
+    "inscrições reais em 4 dias de divulgação":
+      "real sign-ups in 4 days of promotion",
+    "missões para engajar antes do evento":
+      "missions to build engagement before the event",
+    "cópias de backup do banco, uma por hora":
+      "database backups, one per hour",
+    "Prints tirados com a página rodando localmente, já que ela não está mais no ar. As inscrições são de teste, e nomes, e-mails e celulares estão borrados.":
+      "Screenshots taken with the page running locally, since it's no longer live. Sign-ups are test data, and names, emails and phone numbers are blurred.",
+    "Topo: o prêmio e o perfume escondido":
+      "Top: the prize and the hidden bottle",
+    "O prêmio e o placar":
+      "The prize and the scoreboard",
+    "Treino às cegas: memória e quiz":
+      "Blind training: memory and quiz",
+    "Desafio aceito, com ingresso numerado":
+      "Challenge accepted, with a numbered ticket",
+    "Mais 4 telas ficam fechadas.":
+      "4 more screens stay locked.",
+    "Topo no celular":
+      "Top on mobile",
+    "Inscrição":
+      "Sign-up",
+    "Regulamento":
+      "Rules",
+    "Painel da loja":
+      "Store dashboard",
+    "Resultado: inscrições por dia":
+      "Results: sign-ups per day",
+    "Ter 14/10":
+      "Tue 10/14",
+    "1 — página no ar e vídeo da campanha publicado no mesmo dia":
+      "1 — page live and campaign video published the same day",
+    "Qua 15/10":
+      "Wed 10/15",
+    "Qui 16/10":
+      "Thu 10/16",
+    "6 — das 5h10 às 19h38; e-mail de confirmação no ar desde esse dia":
+      "6 — from 5:10am to 7:38pm; confirmation email live from that day",
+    "Sáb 17/10":
+      "Sat 10/17",
+    "2 — às 9h10 e 11h17; nenhuma durante o evento":
+      "2 — at 9:10am and 11:17am; none during the event",
+    "10 inscrições reais, mais 5 testes da equipe fora da conta":
+      "10 real sign-ups, plus 5 team tests not counted",
+    "Nenhuma inscrição durante o horário do evento. O resultado do dia (tentativas, acertos e vencedores) ficou registrado só na loja, fora do sistema.":
+      "No sign-ups during the event itself. The day's results (attempts, correct answers and winners) were recorded only in the store, outside the system.",
+    "O que foi entregue, dia a dia":
+      "What shipped, day by day",
+    "Ter 13/10":
+      "Tue 10/13",
+    "Documentação da campanha e requisitos da página":
+      "Campaign documentation and page requirements",
+    "Página com o prêmio em destaque, animação, regras, formulário de inscrição, contador \"restam X de 3\", painel da loja com senha e exportação da lista, Google Tag Manager e backup do banco de hora em hora":
+      "Page with the prize up front, animation, rules, sign-up form, a \"X of 3 left\" counter, a password-protected store dashboard with list export, Google Tag Manager and an hourly database backup",
+    "Inscrição enviada ao Tag Manager como generate_lead, para medir a conversão dos anúncios":
+      "Sign-ups sent to Tag Manager as generate_lead, to measure ad conversion",
+    "E-mail de confirmação com o número do ingresso, data, local e regras, enviado pelo Google Workspace da loja":
+      "Confirmation email with the ticket number, date, place and rules, sent through the store's Google Workspace",
+    "Destaques do projeto":
+      "Project highlights",
+    "Missões para engajar antes do evento:":
+      "Missions to build engagement before the event:",
+    "espiar o prêmio, treinar a memória dos 7 frascos, fazer o quiz das notas e aceitar o desafio, cada uma marcada no topo da página.":
+      "peek at the prize, train your memory with the 7 bottles, take the notes quiz and accept the challenge, each one ticked at the top of the page.",
+    "Ingresso numerado:":
+      "Numbered ticket:",
+    "a inscrição gera um ingresso com número, mostrado na tela e enviado por e-mail. Quem se inscreve de novo com o mesmo e-mail ou celular recebe o mesmo ingresso.":
+      "signing up generates a numbered ticket, shown on screen and sent by email. Signing up again with the same email or phone returns the same ticket.",
+    "Contador ao vivo:":
+      "Live counter:",
+    "no dia, a loja toca no número certo no painel (\"3 de 3\", \"2 de 3\", \"1 de 3\", \"esgotado\") e a página mostra o novo valor na hora.":
+      "on the day, the store taps the right number in the dashboard (\"3 of 3\", \"2 of 3\", \"1 of 3\", \"sold out\") and the page shows the new value instantly.",
+    "LGPD e regras:":
+      "Privacy and rules:",
+    "confirmação de 18+ e autorização de uso dos dados no formulário, regulamento completo na página. A ação é chamada de \"desafio\", nunca de \"sorteio\", porque ganha quem acerta primeiro.":
+      "18+ confirmation and data-use consent in the form, with the full rules on the page. It's called a \"challenge\", never a \"raffle\", because whoever gets it right first wins.",
+    "com campo armadilha escondido no formulário.":
+      "with a hidden honeypot field in the form.",
+    "E-mail sem senha:":
+      "Passwordless email:",
+    "o envio usa o relay SMTP do Google Workspace, liberado só para o IP do servidor.":
+      "sending goes through Google Workspace's SMTP relay, allowed only for the server's IP.",
+    "O que ficou para a próxima":
+      "Lessons for next time",
+    "Lançar a página com pelo menos uma semana de antecedência: foram 3 dias de divulgação, e 6 das 10 inscrições vieram na véspera.":
+      "Launch the page at least a week ahead: there were 3 days of promotion, and 6 of the 10 sign-ups came the day before.",
+    "Registrar o dia no próprio sistema (tentativas, acertos e prêmio entregue), para o resultado sair junto com as inscrições.":
+      "Log the day in the system itself (attempts, correct answers and prizes given), so the results come out alongside the sign-ups.",
+    "Ligar a inscrição à presença, conferindo na entrada o número do ingresso.":
+      "Tie sign-ups to attendance by checking the ticket number at the door.",
+    "Deixar a inscrição aberta durante o evento, com um QR code na loja para quem chega sem cadastro.":
+      "Keep sign-ups open during the event, with a QR code in the store for walk-ins.",
+    "Exportar tudo (inscritos, tentativas, números do anúncio) antes de desligar a página.":
+      "Export everything (sign-ups, attempts, ad numbers) before taking the page down.",
+    "Ativar o DKIM do domínio antes de mandar e-mail, para a confirmação não cair no spam.":
+      "Turn on the domain's DKIM before sending email, so the confirmation doesn't land in spam.",
+    "Dados":
+      "Data",
+    "SQLite em volume persistente, backup de hora em hora (72 cópias)":
+      "SQLite on a persistent volume, hourly backups (72 copies)",
+    "E-mail":
+      "Email",
+    "nodemailer pelo relay SMTP do Google Workspace":
+      "nodemailer through Google Workspace's SMTP relay",
+    "Medição":
+      "Analytics",
+    "Google Tag Manager, evento generate_lead na inscrição":
+      "Google Tag Manager, generate_lead event on sign-up",
+    "Docker (build standalone) com deploy pelo Coolify numa VPS, HTTPS pelo Traefik, DNS na Cloudflare":
+      "Docker (standalone build) deployed by Coolify on a VPS, HTTPS through Traefik, DNS on Cloudflare",
     // Central de Processos (cartão e janela de detalhes)
     "Prints anotados:": "Annotated screenshots:",
     "Vídeo narrado automático:": "Automatic narrated video:",
@@ -974,8 +1101,6 @@
     "Assistente pessoal alimentado pelo Claude: briefing do dia, tarefas, agenda, e-mails e finanças. Tem um servidor MCP próprio, então a IA lê e atualiza o painel sozinha todas as manhãs.":
       "Personal assistant powered by Claude: daily briefing, tasks, calendar, emails and finances. It has its own MCP server, so the AI reads and updates the dashboard on its own every morning.",
     "Million às Cegas": "Million Blind Test",
-    "Landing page do evento da marca, com inscrição e envio de e-mails, publicada na VPS da empresa em build standalone.":
-      "Landing page for the brand's event, with registration and email delivery, deployed on the company's VPS as a standalone build.",
     "Gestão financeira pessoal com interface Liquid Glass: lançar uma transação em menos de 10 segundos e ver as finanças inteiras na primeira tela.":
       "Personal finance app with a Liquid Glass interface: log a transaction in under 10 seconds and see your entire finances on the first screen.",
     "E tem mais": "There's more",

@@ -3082,3 +3082,10 @@ body.is-loading .nav {
     grid-template-columns: 1fr;
   }
 }
+
+/* miniaturas no mesmo formato (16:10), mostrando o topo da tela; o clique abre a imagem inteira */
+.pmodal__gallery--two img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}

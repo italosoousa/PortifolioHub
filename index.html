@@ -566,16 +566,21 @@
           </article>
           <!-- 9 -->
           <article class="pcard spotlight" style="--hue: 25">
-            <div class="pcard__visual">
-              <div class="viz viz--spot"></div>
+            <div class="pcard__visual pcard__visual--shot">
+              <img src="images/proj_million_topo.webp" alt="Topo da landing page do Desafio Million às Cegas" width="1400" height="875" loading="lazy" decoding="async" />
               <span class="pcard__index">09</span>
             </div>
             <div class="pcard__body">
               <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
               <h3>Million às Cegas</h3>
-              <p>Landing page do evento da marca, com inscrição e envio de e-mails, publicada na VPS da empresa em build
-                standalone.</p>
-              <ul class="chips"><li>Next.js 16</li><li>React 19</li><li>Nodemailer</li><li>Docker</li></ul>
+              <p>Landing page de um evento na loja: de olhos vendados, o cliente tentava acertar as 7 fragrâncias da linha 1 Million, da Rabanne. Feita em 4 dias, com missões para engajar, ingresso numerado por e-mail, contador de prêmios ao vivo e painel da loja.</p>
+              <ul class="pcard__stats">
+                <li><strong>4</strong> dias para entregar</li>
+                <li><strong>10</strong> inscrições reais</li>
+                <li><strong>4</strong> missões</li>
+              </ul>
+              <ul class="chips"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>SQLite</li><li>Nodemailer</li><li>GTM</li><li>Coolify</li></ul>
+              <button type="button" class="pcard__more" data-open-project="million">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
             </div>
           </article>
           <!-- 10 -->
@@ -1488,6 +1493,102 @@
           <dt>Vídeos</dt><dd>Google Drive com compartilhamento restrito, player por iframe</dd>
           <dt>Automação dos POPs</dt><dd>Skills do Claude Code, Claude in Chrome, Playwright, Python + Pillow (anotação e desfoque), ffmpeg (vídeo), voz sintética, upload no Drive por API</dd>
           <dt>Infra</dt><dd>Build estático com deploy pelo Coolify a cada push, numa VPS</dd>
+        </dl>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- ============ DETALHES DO PROJETO: Million às Cegas ============ -->
+  <dialog class="pmodal" id="project-million" aria-labelledby="pm-million-title" data-lenis-prevent>
+    <div class="pmodal__inner">
+      <button type="button" class="pmodal__close" data-close-project aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+
+      <header class="pmodal__head">
+        <div class="pcard__meta"><span class="org" style="--hue: 25">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+        <h2 id="pm-million-title">Million às Cegas</h2>
+        <p class="pmodal__lead">Landing page de um evento presencial de uma perfumaria: o Desafio Million às Cegas, uma ação de marketing da linha 1 Million, da Rabanne. De olhos vendados, o cliente tentava identificar as 7 fragrâncias da linha só pelo olfato. Os 3 primeiros a acertar as 7 levavam um 1 Million Black 30 mL, avaliado em R$ 439.</p>
+        <p>O evento foi no sábado, 17/10/2026, das 15h às 20h, numa loja de shopping. A página foi feita em 4 dias (13 a 16/10): atraía o cliente com o prêmio, explicava as regras, fazia a inscrição e mostrava no dia quantos perfumes ainda restavam.</p>
+      </header>
+
+      <ul class="pmodal__numbers">
+        <li><strong>4</strong><span>dias do primeiro requisito à página completa no ar</span></li>
+        <li><strong>10</strong><span>inscrições reais em 4 dias de divulgação</span></li>
+        <li><strong>4</strong><span>missões para engajar antes do evento</span></li>
+        <li><strong>72</strong><span>cópias de backup do banco, uma por hora</span></li>
+      </ul>
+
+      <section class="pmodal__block">
+        <h3>Telas</h3>
+        <p class="pmodal__note">Prints tirados com a página rodando localmente, já que ela não está mais no ar. As inscrições são de teste, e nomes, e-mails e celulares estão borrados.</p>
+        <div class="pmodal__gallery pmodal__gallery--two">
+          <figure><a href="images/proj_million_topo.webp" target="_blank" rel="noopener"><img src="images/proj_million_topo.webp" alt="Topo: o prêmio e o perfume escondido" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Topo: o prêmio e o perfume escondido</figcaption></figure>
+          <figure><a href="images/proj_million_premio.webp" target="_blank" rel="noopener"><img src="images/proj_million_premio.webp" alt="O prêmio e o placar" width="1400" height="1066" loading="lazy" decoding="async" /></a><figcaption>O prêmio e o placar</figcaption></figure>
+          <figure><a href="images/proj_million_treino.webp" target="_blank" rel="noopener"><img src="images/proj_million_treino.webp" alt="Treino às cegas: memória e quiz" width="1400" height="707" loading="lazy" decoding="async" /></a><figcaption>Treino às cegas: memória e quiz</figcaption></figure>
+          <figure><a href="images/proj_million_desafio-aceito.webp" target="_blank" rel="noopener"><img src="images/proj_million_desafio-aceito.webp" alt="Desafio aceito, com ingresso numerado" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Desafio aceito, com ingresso numerado</figcaption></figure>
+        </div>
+        <p class="pmodal__note pmodal__note--lock"><i class="fa-solid fa-lock"></i> <span>Mais 4 telas ficam fechadas.</span></p>
+        <div class="pmodal__gallery pmodal__gallery--locked">
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_million_locked_celular.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Topo no celular</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_million_locked_inscricao.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Inscrição</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_million_locked_regulamento.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Regulamento</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_million_locked_painel.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Painel da loja</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Resultado: inscrições por dia</h3>
+        <dl class="pmodal__stack">
+          <dt>Ter 14/10</dt><dd>1 — página no ar e vídeo da campanha publicado no mesmo dia</dd>
+          <dt>Qua 15/10</dt><dd>1</dd>
+          <dt>Qui 16/10</dt><dd>6 — das 5h10 às 19h38; e-mail de confirmação no ar desde esse dia</dd>
+          <dt>Sáb 17/10</dt><dd>2 — às 9h10 e 11h17; nenhuma durante o evento</dd>
+          <dt>Total</dt><dd>10 inscrições reais, mais 5 testes da equipe fora da conta</dd>
+        </dl>
+        <p class="pmodal__note">Nenhuma inscrição durante o horário do evento. O resultado do dia (tentativas, acertos e vencedores) ficou registrado só na loja, fora do sistema.</p>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>O que foi entregue, dia a dia</h3>
+        <dl class="pmodal__stack">
+          <dt>Ter 13/10</dt><dd>Documentação da campanha e requisitos da página</dd>
+          <dt>Ter 14/10</dt><dd>Página com o prêmio em destaque, animação, regras, formulário de inscrição, contador "restam X de 3", painel da loja com senha e exportação da lista, Google Tag Manager e backup do banco de hora em hora</dd>
+          <dt>Qua 15/10</dt><dd>Inscrição enviada ao Tag Manager como generate_lead, para medir a conversão dos anúncios</dd>
+          <dt>Qui 16/10</dt><dd>E-mail de confirmação com o número do ingresso, data, local e regras, enviado pelo Google Workspace da loja</dd>
+        </dl>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Destaques do projeto</h3>
+        <ul class="pmodal__highlights">
+          <li><strong>Missões para engajar antes do evento:</strong> espiar o prêmio, treinar a memória dos 7 frascos, fazer o quiz das notas e aceitar o desafio, cada uma marcada no topo da página.</li>
+          <li><strong>Ingresso numerado:</strong> a inscrição gera um ingresso com número, mostrado na tela e enviado por e-mail. Quem se inscreve de novo com o mesmo e-mail ou celular recebe o mesmo ingresso.</li>
+          <li><strong>Contador ao vivo:</strong> no dia, a loja toca no número certo no painel ("3 de 3", "2 de 3", "1 de 3", "esgotado") e a página mostra o novo valor na hora.</li>
+          <li><strong>LGPD e regras:</strong> confirmação de 18+ e autorização de uso dos dados no formulário, regulamento completo na página. A ação é chamada de "desafio", nunca de "sorteio", porque ganha quem acerta primeiro.</li>
+          <li><strong>Anti-spam</strong> com campo armadilha escondido no formulário.</li>
+          <li><strong>E-mail sem senha:</strong> o envio usa o relay SMTP do Google Workspace, liberado só para o IP do servidor.</li>
+        </ul>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>O que ficou para a próxima</h3>
+        <ul class="pmodal__highlights">
+          <li>Lançar a página com pelo menos uma semana de antecedência: foram 3 dias de divulgação, e 6 das 10 inscrições vieram na véspera.</li>
+          <li>Registrar o dia no próprio sistema (tentativas, acertos e prêmio entregue), para o resultado sair junto com as inscrições.</li>
+          <li>Ligar a inscrição à presença, conferindo na entrada o número do ingresso.</li>
+          <li>Deixar a inscrição aberta durante o evento, com um QR code na loja para quem chega sem cadastro.</li>
+          <li>Exportar tudo (inscritos, tentativas, números do anúncio) antes de desligar a página.</li>
+          <li>Ativar o DKIM do domínio antes de mandar e-mail, para a confirmação não cair no spam.</li>
+        </ul>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Stack</h3>
+        <dl class="pmodal__stack">
+          <dt>Front-end</dt><dd>Next.js 16, React 19, TypeScript</dd>
+          <dt>Dados</dt><dd>SQLite em volume persistente, backup de hora em hora (72 cópias)</dd>
+          <dt>E-mail</dt><dd>nodemailer pelo relay SMTP do Google Workspace</dd>
+          <dt>Medição</dt><dd>Google Tag Manager, evento generate_lead na inscrição</dd>
+          <dt>Infra</dt><dd>Docker (build standalone) com deploy pelo Coolify numa VPS, HTTPS pelo Traefik, DNS na Cloudflare</dd>
         </dl>
       </section>
     </div>
