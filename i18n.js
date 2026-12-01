@@ -463,6 +463,133 @@
       "Explicit consent to data use with the text version stored, separate consent for promotions and a dedicated rule for minors.",
     "Escopo escrito numa especificação revisada com a direção da empresa, entregas pequenas por pull request e deploy automático no Coolify com as migrações rodando a cada publicação.":
       "Scope written as a specification reviewed with the company's leadership, small deliveries through pull requests and automatic deploys on Coolify, with migrations running on every release.",
+    // BLOQ Vôlei de Praia (cartão e janela de detalhes)
+    "Início do site da BLOQ Vôlei de Praia":
+      "Home page of the BLOQ Beach Volleyball website",
+    "No ar":
+      "Live",
+    "Site da escola de vôlei de praia em Brasília, que leva o visitante direto para o WhatsApp com o plano montado, e o painel dos professores para as mensalidades das 3 unidades: quem está em dia, quem atrasou, cobrança pronta e histórico de pagamentos.":
+      "Website for a beach volleyball school in Brasília, sending visitors straight to WhatsApp with their plan already built, plus the coaches' dashboard for tuition across 3 locations: who's paid, who's late, ready-made payment reminders and payment history.",
+    "testes":
+      "tests",
+    "unidades":
+      "locations",
+    "no banco":
+      "in the database",
+    "O projeto tem duas partes. A primeira é o site da BLOQ, uma escola de vôlei de praia em Brasília, feito para quem quer começar a treinar: mostra as unidades, os horários, os planos e os professores, e leva a pessoa direto para o WhatsApp para marcar a aula grátis.":
+      "The project has two parts. The first is the website for BLOQ, a beach volleyball school in Brasília, built for people who want to start training: it shows the locations, schedules, plans and coaches, and takes visitors straight to WhatsApp to book a free class.",
+    "A segunda é o painel administrativo, usado pelos professores para controlar as mensalidades dos alunos das 3 unidades. Ele mostra quem está em dia e quem está atrasado, monta a mensagem de cobrança e guarda o histórico de pagamentos, e a cobrança deixa de depender da memória e de controles feitos à mão.":
+      "The second is the admin dashboard the coaches use to manage student tuition across the 3 locations. It shows who's paid and who's late, writes the payment reminder and keeps the payment history, so collecting no longer depends on memory and manual tracking.",
+    "No ar em bloqvp.com.br, na Vercel, com o site e o painel em produção desde outubro de 2026.":
+      "Live at bloqvp.com.br on Vercel, with the website and dashboard in production since October 2026.",
+    "testes automatizados, todos passando":
+      "automated tests, all passing",
+    "Actions no servidor, cada uma com validação e permissão":
+      "server Actions, each with validation and permission checks",
+    "commits e 7 pull requests, de junho a outubro de 2026":
+      "commits and 7 pull requests, from June to October 2026",
+    "unidades: AABB, ARCEF e Parque de Águas Claras":
+      "locations: AABB, ARCEF and Parque de Águas Claras",
+    "Prints em ambiente local, com o painel em modo demonstração e alunos fictícios. Mesmo assim, nomes e telefones foram borrados.":
+      "Screenshots from a local environment, with the dashboard in demo mode and fictional students. Names and phone numbers were blurred anyway.",
+    "Início do site":
+      "Website home",
+    "Monte seu plano":
+      "Build your plan",
+    "Painel: alunos":
+      "Dashboard: students",
+    "Painel: pendências":
+      "Dashboard: overdue",
+    "Cobrança pelo WhatsApp":
+      "WhatsApp reminder",
+    "Registrar pagamento":
+      "Recording a payment",
+    "O site no celular":
+      "Website on mobile",
+    "Login do painel":
+      "Dashboard login",
+    "Ficha e histórico do aluno":
+      "Student profile and history",
+    "O painel no celular":
+      "Dashboard on mobile",
+    "Página inicial com a chamada principal, \"como começar em 3 passos\", motivos para escolher a BLOQ, depoimentos, professores, Instagram e dúvidas frequentes.":
+      "Home page with the main hero, \"get started in 3 steps\", reasons to choose BLOQ, testimonials, coaches, Instagram and FAQs.",
+    "Unidades com endereço, horários e link para o mapa.":
+      "Locations with address, schedule and a map link.",
+    "\"Monte seu plano\": a pessoa escolhe a unidade, se é sócia do clube, os treinos por semana e a duração, e vê o preço por mês na hora, já com o desconto do plano trimestral ou semestral.":
+      "\"Build your plan\": visitors pick the location, whether they're a club member, sessions per week and duration, and see the monthly price instantly, with the quarterly or semiannual discount applied.",
+    "WhatsApp em todo lugar: cada botão abre o WhatsApp com uma mensagem pronta e diferente; o do plano já envia a unidade, a frequência e o valor escolhidos.":
+      "WhatsApp everywhere: every button opens WhatsApp with its own ready-made message; the plan button already sends the chosen location, frequency and price.",
+    "Página de professores e seção do Instagram com capas próprias, sem iframe, para a página não ficar lenta.":
+      "A coaches page and an Instagram section with its own covers, no iframe, so the page stays fast.",
+    "O painel administrativo":
+      "The admin dashboard",
+    "Acesso só para a equipe: não existe cadastro público. O professor recebe um convite por e-mail, cria a senha e entra, com \"esqueci minha senha\".":
+      "Team-only access: there's no public sign-up. Coaches get an email invite, set their password and log in, with password reset.",
+    "Alunos: cards de resumo (ativos, pendentes, em aberto, a receber em 30 dias), busca, filtros por situação e unidade e tabela ordenável, que vira lista de cards no celular.":
+      "Students: summary cards (active, overdue, outstanding, due in 30 days), search, filters by status and location and a sortable table that turns into cards on mobile.",
+    "Situação calculada sozinha: Em dia, Vence em breve, Pendente ou Inativo, com os dias de atraso, as mensalidades em aberto e o valor devido.":
+      "Status computed automatically: Up to date, Due soon, Overdue or Inactive, with days late, open payments and the amount owed.",
+    "Pendências: só quem está atrasado, maior atraso primeiro, com quantos já foram cobrados hoje e há quanto tempo cada um foi cobrado.":
+      "Overdue list: only late students, most overdue first, showing how many were already reminded today and when each was last reminded.",
+    "Cobrança pelo WhatsApp: o painel monta a mensagem, o professor edita se quiser e abre o WhatsApp ou copia o texto. Nada é enviado sozinho, e a cobrança fica registrada.":
+      "WhatsApp reminders: the dashboard writes the message, the coach can edit it and then opens WhatsApp or copies the text. Nothing is sent automatically, and the reminder is logged.",
+    "Registrar pagamento de 1, 2 ou 3 mensalidades de uma vez, trocando plano ou valor, vendo antes o novo vencimento e a situação depois.":
+      "Record payment for 1, 2 or 3 months at once, changing plan or price, with a preview of the new due date and resulting status.",
+    "Ficha do aluno com dados, situação e histórico de pagamentos, onde dá para corrigir ou excluir um pagamento e inativar ou reativar o aluno.":
+      "Student profile with details, status and payment history, where payments can be corrected or deleted and students deactivated or reactivated.",
+    "Segurança em 3 camadas.":
+      "Security in 3 layers.",
+    "O middleware do Astro só deixa entrar em /admin quem é membro ativo da equipe; cada Action confere a permissão de novo e valida a entrada com Zod; e, mesmo com a chave pública, o banco não entrega nada para quem não é da equipe, por causa da RLS no Postgres (Supabase).":
+      "Astro middleware only lets active team members into /admin; each Action checks permission again and validates input with Zod; and even with the public key, the database returns nothing to non-members, thanks to Postgres RLS (Supabase).",
+    "RLS bem amarrada.":
+      "Tightly scoped RLS.",
+    "Todas as tabelas têm RLS ligada, as regras usam uma função is_equipe() como security definer, o acesso anônimo foi revogado, a view usa security_invoker e as gravações passam por funções SQL que conferem a permissão. Um script testa a RLS dentro de uma transação desfeita no final.":
+      "Every table has RLS on, policies use an is_equipe() security-definer function, anonymous access is revoked, the view uses security_invoker and writes go through SQL functions that check permission. A script tests the RLS inside a transaction that's rolled back at the end.",
+    "Autenticação com Supabase Auth.":
+      "Supabase Auth.",
+    "Sessão em cookies, token validado no servidor com getUser() e a chave service_role nunca usada na aplicação.":
+      "Cookie-based sessions, the token validated on the server with getUser(), and the service_role key never used in the app.",
+    "Regras num lugar só.":
+      "Rules in one place.",
+    "Status, atraso, mensalidades em aberto e valor devido saem de uma única função, usada pela lista, pelas pendências e pelos cards, então os números nunca divergem. O status não é gravado no banco.":
+      "Status, days late, open payments and amount owed come from a single function used by the list, the overdue view and the cards, so the numbers never disagree. Status isn't stored in the database.",
+    "Datas sem erro de calendário.":
+      "No calendar bugs.",
+    "O vencimento segue um dia fixo do mês (e cai no último dia quando o mês é mais curto), o \"hoje\" é sempre no fuso de Brasília e os valores ficam em centavos.":
+      "Due dates follow a fixed day of the month (falling back to the last day in shorter months), \"today\" is always in Brasília time and amounts are stored in cents.",
+    "Sem pagamento em dobro.":
+      "No double payments.",
+    "O navegador envia o vencimento que o professor estava vendo; se outro professor registrou um pagamento nesse meio-tempo, o servidor recusa, e a função SQL tem a mesma trava.":
+      "The browser sends the due date the coach was looking at; if another coach recorded a payment in the meantime, the server rejects it, and the SQL function has the same guard.",
+    "Ilhas Preact e saída híbrida na Vercel.":
+      "Preact islands and hybrid output on Vercel.",
+    "O site é HTML estático servido pela CDN; só o \"Monte seu plano\" e as telas do painel carregam JavaScript, e o /admin roda como função serverless.":
+      "The site is static HTML served from the CDN; only \"Build your plan\" and the dashboard screens load JavaScript, and /admin runs as a serverless function.",
+    "SEO e acessibilidade.":
+      "SEO and accessibility.",
+    "Open Graph, URL canônica, JSON-LD de LocalBusiness e FAQPage, sitemap sem o /admin, contraste AA, alvos de toque de 44px, foco visível, modais com <dialog> nativo e respeito a prefers-reduced-motion.":
+      "Open Graph, canonical URLs, LocalBusiness and FAQPage JSON-LD, a sitemap without /admin, AA contrast, 44px touch targets, visible focus, native <dialog> modals and support for prefers-reduced-motion.",
+    "Painel":
+      "Dashboard",
+    "Astro (SSR) com ilhas Preact 10, Astro Actions com validação Zod, date-fns":
+      "Astro (SSR) with Preact 10 islands, Astro Actions with Zod validation, date-fns",
+    "Banco e autenticação":
+      "Database and auth",
+    "Supabase (Postgres com RLS, funções SQL e view), Supabase Auth com @supabase/ssr":
+      "Supabase (Postgres with RLS, SQL functions and a view), Supabase Auth with @supabase/ssr",
+    "Vitest 3 (96 testes), preact-render-to-string, astro check":
+      "Vitest 3 (96 tests), preact-render-to-string, astro check",
+    "Infra e deploy":
+      "Infra and deploy",
+    "Vercel: páginas estáticas na CDN e /admin em função serverless, deploy automático a partir do GitHub":
+      "Vercel: static pages on the CDN and /admin as a serverless function, automatic deploys from GitHub",
+    "Novos preços e tabela de sócio e não sócio na AABB, num pull request ainda não publicado.":
+      "New prices and a member/non-member table for AABB, in a pull request not yet published.",
+    "Decidir o que acontece ao excluir o pagamento de reativação de um aluno.":
+      "Decide what happens when a student's reactivation payment is deleted.",
+    "Fora desta versão, por decisão: pagamento online, envio automático de mensagens e notificações.":
+      "Left out of this version on purpose: online payment, automatic messages and notifications.",
     // Million às Cegas (cartão e janela de detalhes)
     "Topo da landing page do Desafio Million às Cegas":
       "Top of the Million Blind Test landing page",
@@ -1093,8 +1220,6 @@
     "Próximas fases: fluxo de caixa projetado, DRE e plano de contas, e integração direta com a API do banco (hoje a troca é por arquivo).":
       "Next phases: projected cash flow, income statement and chart of accounts, and direct integration with the bank's API (today it's file-based).",
     "BLOQ Vôlei de Praia": "BLOQ Beach Volleyball",
-    "Site da escola de vôlei de praia em Brasília e painel administrativo de mensalidades das 3 unidades: alunos, pendências, cobrança pelo WhatsApp e histórico de pagamentos, com segurança por linha no banco.":
-      "Website for a beach volleyball school in Brasília and an admin panel for tuition across its 3 locations: students, outstanding payments, WhatsApp billing and payment history, with row-level security in the database.",
     "Plataforma dos torneios juniores: cadastro por CPF, formação de duplas, inscrição no torneio, pagamento por Pix com comprovante e painel administrativo completo. Feita com Spec-Driven Development.":
       "Platform for junior tournaments: sign-up by national ID, team pairing, tournament registration, Pix payment with receipt and a full admin panel. Built with Spec-Driven Development.",
     "Painel Pessoal com IA": "AI Personal Dashboard",

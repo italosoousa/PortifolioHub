@@ -523,17 +523,22 @@
             </div>
           </article>
           <!-- 6 -->
-          <article class="pcard spotlight" style="--hue: 28">
-            <div class="pcard__visual">
-              <div class="viz viz--wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <article class="pcard spotlight" style="--hue: 220">
+            <div class="pcard__visual pcard__visual--shot">
+              <img src="images/proj_bloq_site-inicio.webp" alt="Início do site da BLOQ Vôlei de Praia" width="1400" height="875" loading="lazy" decoding="async" />
               <span class="pcard__index">06</span>
             </div>
             <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">BLOQ</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+              <div class="pcard__meta"><span class="org">BLOQ</span><a class="lock lock--open" href="https://bloqvp.com.br" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> No ar</a></div>
               <h3>BLOQ Vôlei de Praia</h3>
-              <p>Site da escola de vôlei de praia em Brasília e painel administrativo de mensalidades das 3 unidades:
-                alunos, pendências, cobrança pelo WhatsApp e histórico de pagamentos, com segurança por linha no banco.</p>
-              <ul class="chips"><li>Astro 6</li><li>Tailwind 4</li><li>Supabase</li><li>Preact</li><li>Vitest</li><li>Vercel</li></ul>
+              <p>Site da escola de vôlei de praia em Brasília, que leva o visitante direto para o WhatsApp com o plano montado, e o painel dos professores para as mensalidades das 3 unidades: quem está em dia, quem atrasou, cobrança pronta e histórico de pagamentos.</p>
+              <ul class="pcard__stats">
+                <li><strong>96</strong> testes</li>
+                <li><strong>3</strong> unidades</li>
+                <li><strong>RLS</strong> no banco</li>
+              </ul>
+              <ul class="chips"><li>Astro 6</li><li>Preact</li><li>Tailwind 4</li><li>Supabase</li><li>Zod</li><li>Vitest</li><li>Vercel</li></ul>
+              <button type="button" class="pcard__more" data-open-project="bloq">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
             </div>
           </article>
           <!-- 7 -->
@@ -1590,6 +1595,110 @@
           <dt>Medição</dt><dd>Google Tag Manager, evento generate_lead na inscrição</dd>
           <dt>Infra</dt><dd>Docker (build standalone) com deploy pelo Coolify numa VPS, HTTPS pelo Traefik, DNS na Cloudflare</dd>
         </dl>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- ============ DETALHES DO PROJETO: BLOQ Vôlei de Praia ============ -->
+  <dialog class="pmodal" id="project-bloq" aria-labelledby="pm-bloq-title" data-lenis-prevent>
+    <div class="pmodal__inner">
+      <button type="button" class="pmodal__close" data-close-project aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+
+      <header class="pmodal__head">
+        <div class="pcard__meta"><span class="org" style="--hue: 220">BLOQ</span><a class="lock lock--open" href="https://bloqvp.com.br" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> bloqvp.com.br</a></div>
+        <h2 id="pm-bloq-title">BLOQ Vôlei de Praia</h2>
+        <p class="pmodal__lead">O projeto tem duas partes. A primeira é o site da BLOQ, uma escola de vôlei de praia em Brasília, feito para quem quer começar a treinar: mostra as unidades, os horários, os planos e os professores, e leva a pessoa direto para o WhatsApp para marcar a aula grátis.</p>
+        <p>A segunda é o painel administrativo, usado pelos professores para controlar as mensalidades dos alunos das 3 unidades. Ele mostra quem está em dia e quem está atrasado, monta a mensagem de cobrança e guarda o histórico de pagamentos, e a cobrança deixa de depender da memória e de controles feitos à mão.</p>
+        <p>No ar em bloqvp.com.br, na Vercel, com o site e o painel em produção desde outubro de 2026.</p>
+      </header>
+
+      <ul class="pmodal__numbers">
+        <li><strong>96</strong><span>testes automatizados, todos passando</span></li>
+        <li><strong>10</strong><span>Actions no servidor, cada uma com validação e permissão</span></li>
+        <li><strong>52</strong><span>commits e 7 pull requests, de junho a outubro de 2026</span></li>
+        <li><strong>3</strong><span>unidades: AABB, ARCEF e Parque de Águas Claras</span></li>
+      </ul>
+
+      <section class="pmodal__block">
+        <h3>Telas</h3>
+        <p class="pmodal__note">Prints em ambiente local, com o painel em modo demonstração e alunos fictícios. Mesmo assim, nomes e telefones foram borrados.</p>
+        <div class="pmodal__gallery pmodal__gallery--two">
+          <figure><a href="images/proj_bloq_site-inicio.webp" target="_blank" rel="noopener"><img src="images/proj_bloq_site-inicio.webp" alt="Início do site" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Início do site</figcaption></figure>
+          <figure><a href="images/proj_bloq_site-planos.webp" target="_blank" rel="noopener"><img src="images/proj_bloq_site-planos.webp" alt="Monte seu plano" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Monte seu plano</figcaption></figure>
+          <figure><a href="images/proj_bloq_painel-alunos.webp" target="_blank" rel="noopener"><img src="images/proj_bloq_painel-alunos.webp" alt="Painel: alunos" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Painel: alunos</figcaption></figure>
+          <figure><a href="images/proj_bloq_painel-pendencias.webp" target="_blank" rel="noopener"><img src="images/proj_bloq_painel-pendencias.webp" alt="Painel: pendências" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Painel: pendências</figcaption></figure>
+          <figure><a href="images/proj_bloq_painel-cobranca-whatsapp.webp" target="_blank" rel="noopener"><img src="images/proj_bloq_painel-cobranca-whatsapp.webp" alt="Cobrança pelo WhatsApp" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Cobrança pelo WhatsApp</figcaption></figure>
+          <figure><a href="images/proj_bloq_painel-registrar-pagamento.webp" target="_blank" rel="noopener"><img src="images/proj_bloq_painel-registrar-pagamento.webp" alt="Registrar pagamento" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Registrar pagamento</figcaption></figure>
+        </div>
+        <p class="pmodal__note pmodal__note--lock"><i class="fa-solid fa-lock"></i> <span>Mais 4 telas ficam fechadas.</span></p>
+        <div class="pmodal__gallery pmodal__gallery--locked">
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_bloq_locked_celular.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>O site no celular</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_bloq_locked_painel-login.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Login do painel</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_bloq_locked_painel-aluno-historico.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Ficha e histórico do aluno</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_bloq_locked_painel-celular.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>O painel no celular</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Como funciona</h3>
+        <div class="pmodal__features">
+          <article>
+            <h4>O site</h4>
+            <ul>
+              <li>Página inicial com a chamada principal, "como começar em 3 passos", motivos para escolher a BLOQ, depoimentos, professores, Instagram e dúvidas frequentes.</li>
+              <li>Unidades com endereço, horários e link para o mapa.</li>
+              <li>"Monte seu plano": a pessoa escolhe a unidade, se é sócia do clube, os treinos por semana e a duração, e vê o preço por mês na hora, já com o desconto do plano trimestral ou semestral.</li>
+              <li>WhatsApp em todo lugar: cada botão abre o WhatsApp com uma mensagem pronta e diferente; o do plano já envia a unidade, a frequência e o valor escolhidos.</li>
+              <li>Página de professores e seção do Instagram com capas próprias, sem iframe, para a página não ficar lenta.</li>
+            </ul>
+          </article>
+          <article>
+            <h4>O painel administrativo</h4>
+            <ul>
+              <li>Acesso só para a equipe: não existe cadastro público. O professor recebe um convite por e-mail, cria a senha e entra, com "esqueci minha senha".</li>
+              <li>Alunos: cards de resumo (ativos, pendentes, em aberto, a receber em 30 dias), busca, filtros por situação e unidade e tabela ordenável, que vira lista de cards no celular.</li>
+              <li>Situação calculada sozinha: Em dia, Vence em breve, Pendente ou Inativo, com os dias de atraso, as mensalidades em aberto e o valor devido.</li>
+              <li>Pendências: só quem está atrasado, maior atraso primeiro, com quantos já foram cobrados hoje e há quanto tempo cada um foi cobrado.</li>
+              <li>Cobrança pelo WhatsApp: o painel monta a mensagem, o professor edita se quiser e abre o WhatsApp ou copia o texto. Nada é enviado sozinho, e a cobrança fica registrada.</li>
+              <li>Registrar pagamento de 1, 2 ou 3 mensalidades de uma vez, trocando plano ou valor, vendo antes o novo vencimento e a situação depois.</li>
+              <li>Ficha do aluno com dados, situação e histórico de pagamentos, onde dá para corrigir ou excluir um pagamento e inativar ou reativar o aluno.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Destaques técnicos</h3>
+        <ul class="pmodal__highlights">
+          <li><strong>Segurança em 3 camadas.</strong> O middleware do Astro só deixa entrar em /admin quem é membro ativo da equipe; cada Action confere a permissão de novo e valida a entrada com Zod; e, mesmo com a chave pública, o banco não entrega nada para quem não é da equipe, por causa da RLS no Postgres (Supabase).</li>
+          <li><strong>RLS bem amarrada.</strong> Todas as tabelas têm RLS ligada, as regras usam uma função is_equipe() como security definer, o acesso anônimo foi revogado, a view usa security_invoker e as gravações passam por funções SQL que conferem a permissão. Um script testa a RLS dentro de uma transação desfeita no final.</li>
+          <li><strong>Autenticação com Supabase Auth.</strong> Sessão em cookies, token validado no servidor com getUser() e a chave service_role nunca usada na aplicação.</li>
+          <li><strong>Regras num lugar só.</strong> Status, atraso, mensalidades em aberto e valor devido saem de uma única função, usada pela lista, pelas pendências e pelos cards, então os números nunca divergem. O status não é gravado no banco.</li>
+          <li><strong>Datas sem erro de calendário.</strong> O vencimento segue um dia fixo do mês (e cai no último dia quando o mês é mais curto), o "hoje" é sempre no fuso de Brasília e os valores ficam em centavos.</li>
+          <li><strong>Sem pagamento em dobro.</strong> O navegador envia o vencimento que o professor estava vendo; se outro professor registrou um pagamento nesse meio-tempo, o servidor recusa, e a função SQL tem a mesma trava.</li>
+          <li><strong>Ilhas Preact e saída híbrida na Vercel.</strong> O site é HTML estático servido pela CDN; só o "Monte seu plano" e as telas do painel carregam JavaScript, e o /admin roda como função serverless.</li>
+          <li><strong>SEO e acessibilidade.</strong> Open Graph, URL canônica, JSON-LD de LocalBusiness e FAQPage, sitemap sem o /admin, contraste AA, alvos de toque de 44px, foco visível, modais com &lt;dialog&gt; nativo e respeito a prefers-reduced-motion.</li>
+        </ul>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Stack</h3>
+        <dl class="pmodal__stack">
+          <dt>Site</dt><dd>Astro 6, TypeScript, Tailwind CSS 4, @astrojs/sitemap, astro:assets</dd>
+          <dt>Painel</dt><dd>Astro (SSR) com ilhas Preact 10, Astro Actions com validação Zod, date-fns</dd>
+          <dt>Banco e autenticação</dt><dd>Supabase (Postgres com RLS, funções SQL e view), Supabase Auth com @supabase/ssr</dd>
+          <dt>Testes</dt><dd>Vitest 3 (96 testes), preact-render-to-string, astro check</dd>
+          <dt>Infra e deploy</dt><dd>Vercel: páginas estáticas na CDN e /admin em função serverless, deploy automático a partir do GitHub</dd>
+        </dl>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>O que falta</h3>
+        <ul class="pmodal__highlights">
+          <li>Novos preços e tabela de sócio e não sócio na AABB, num pull request ainda não publicado.</li>
+          <li>Decidir o que acontece ao excluir o pagamento de reativação de um aluno.</li>
+          <li>Fora desta versão, por decisão: pagamento online, envio automático de mensagens e notificações.</li>
+        </ul>
       </section>
     </div>
   </dialog>
