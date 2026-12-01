@@ -159,15 +159,563 @@
     "Este site": "This site",
     "Ver no GitHub": "View on GitHub",
 
-    "Plataforma Operacional": "Operations Platform",
-    "Controla a retirada de estoque (loja → bipagem → conferência → baixa no Linx), sincroniza o estoque Linx → Bling e faz a conferência de inventário com tratativa de divergências, tudo em tempo real.":
-      "Manages stock withdrawals (store → scanning → check → write-off in Linx), syncs inventory from Linx → Bling and runs inventory counts with discrepancy handling, all in real time.",
-    "Certificado de Autenticidade": "Certificate of Authenticity",
-    "O cliente escaneia o QR da embalagem, o sistema encontra a compra no Bling e valida o CPF. Ele gira a roleta, ganha cupom e entra no programa de benefícios: recompra, cofre de descontos, indique e ganhe e Clube VIP. Nas lojas físicas, o cadastro vai direto para a Linx.":
-      "The customer scans the QR code on the box, the system finds the purchase in Bling and validates their ID. They spin the wheel, win a coupon and join the rewards program: repurchase, discount vault, refer-a-friend and VIP Club. In physical stores, the sign-up goes straight to Linx.",
-    "Robôs de Automação": "Automation Bots",
-    "A equipe dispara um robô pela tela, acompanha o status e recebe o relatório. A mesma fila atende cliques e tarefas agendadas, com uma única lógica de execução.":
-      "The team triggers a bot from the screen, tracks its status and gets the report. The same queue handles clicks and scheduled jobs, with a single execution logic.",
+    // Operação B.stories (cartão e janela de detalhes)
+    "Tela inicial da plataforma Operação B.stories":
+      "Home screen of the Operação B.stories platform",
+    "ERP complementar de uma rede de perfumaria e beleza com quatro empresas, lojas físicas e marketplaces. Junta logística, estoque, marketplaces, SAC, devoluções, ponto, comissões e financeiro numa só aplicação, integrada ao Bling, ao Linx, ao Mercado Livre e ao Mercado Pago, com robôs onde não existe API.":
+      "A complementary ERP for a fragrance and beauty retail group with four companies, physical stores and marketplaces. It brings logistics, inventory, marketplaces, customer service, returns, time tracking, commissions and finance into one app, integrated with Bling, Linx, Mercado Livre and Mercado Pago, with bots wherever there's no API.",
+    "1.000+":
+      "1,000+",
+    "commits":
+      "commits",
+    "telas":
+      "screens",
+    "specs":
+      "specs",
+    "Ver detalhes":
+      "See details",
+    "Fechar":
+      "Close",
+    "Plataforma interna que funciona como um ERP complementar para uma rede de varejo de perfumaria e beleza com quatro empresas e várias lojas físicas, além de venda em marketplaces. Ela junta numa só aplicação a logística entre lojas e depósito, o estoque, os marketplaces, o SAC, as devoluções, o ponto eletrônico, as comissões e o financeiro.":
+      "An internal platform that works as a complementary ERP for a fragrance and beauty retail group with four companies, several physical stores and marketplace sales. It brings together, in a single app, logistics between stores and the warehouse, inventory, marketplaces, customer service, returns, time tracking, commissions and finance.",
+    "O sistema conversa com os ERPs da empresa (Bling e Linx Microvix), com o Mercado Livre e com o Mercado Pago por API. Onde não existe API, usa robôs que operam o sistema como uma pessoa faria. O objetivo é tirar trabalho manual e repetitivo das equipes de loja, operação e financeiro.":
+      "The system talks to the company's ERPs (Bling and Linx Microvix), Mercado Livre and Mercado Pago through their APIs. Where there's no API, it uses bots that operate the system the way a person would. The goal is to take manual, repetitive work off the store, operations and finance teams.",
+    "commits desde maio de 2026":
+      "commits since May 2026",
+    "funcionalidades especificadas antes de implementar":
+      "features specified before being built",
+    "migrações de banco":
+      "database migrations",
+    "arquivos de teste automatizado":
+      "automated test files",
+    "telas, com permissão por tela e por setor":
+      "screens, with per-screen and per-department permissions",
+    "Banco de dados":
+      "Database",
+    "Fila, cache e tempo real":
+      "Queue, cache and real time",
+    "Redis 7 (Pub/Sub para Server-Sent Events, locks, rate limit), arq (fila de jobs)":
+      "Redis 7 (Pub/Sub for Server-Sent Events, locks, rate limiting), arq (job queue)",
+    "Rotinas agendadas":
+      "Scheduled jobs",
+    "Automação (RPA)":
+      "Automation (RPA)",
+    "Playwright com Chromium headless, num serviço worker separado da API":
+      "Playwright with headless Chromium, in a worker service separate from the API",
+    "Testes":
+      "Tests",
+    "Autenticação":
+      "Authentication",
+    "JWT (access token em memória, refresh token em cookie httpOnly), permissões por tela, setor e grupo":
+      "JWT (access token in memory, refresh token in an httpOnly cookie), permissions by screen, department and group",
+    "Integrações":
+      "Integrations",
+    "Bling API v3 (OAuth2), Linx Microvix (web service e robôs), Mercado Livre, Mercado Pago, Gmail, extratos OFX e XLSX, arquivos de pagamento bancário":
+      "Bling API v3 (OAuth2), Linx Microvix (web service and bots), Mercado Livre, Mercado Pago, Gmail, OFX and XLSX bank statements, bank payment files",
+    "Documentos":
+      "Documents",
+    "pandas e openpyxl (planilhas), ReportLab e pypdf (PDF), pyHanko (assinatura digital de PDF), segno (QR code), Pillow e pillow-heif (fotos)":
+      "pandas and openpyxl (spreadsheets), ReportLab and pypdf (PDF), pyHanko (PDF digital signatures), segno (QR codes), Pillow and pillow-heif (photos)",
+    "IA":
+      "AI",
+    "Servidor MCP próprio com OAuth 2.1 e PKCE: o Claude consulta dados do sistema em modo somente leitura":
+      "In-house MCP server with OAuth 2.1 and PKCE: Claude queries system data in read-only mode",
+    "Infraestrutura":
+      "Infrastructure",
+    "VPS com Coolify, Docker Compose, Traefik, Nginx":
+      "VPS with Coolify, Docker Compose, Traefik, Nginx",
+    "Funcionalidades":
+      "Features",
+    "Tarefas":
+      "Tasks",
+    "Kanban de tarefas com arrastar e soltar, tarefas recorrentes por modelo e um BI de produtividade da equipe.":
+      "Drag-and-drop task kanban, recurring tasks from templates and a team productivity dashboard.",
+    "Operação (lojas e depósito)":
+      "Operations (stores and warehouse)",
+    "Transferências das lojas para o depósito: pedido feito pela loja, bipagem dos produtos, conferência no escritório e baixa automática no ERP feita por robô.":
+      "Store-to-warehouse transfers: requested by the store, products scanned, checked at the office and written off in the ERP automatically by a bot.",
+    "Entrada e saída de estoque, também lançadas no ERP por robô.":
+      "Stock in and stock out, also posted to the ERP by a bot.",
+    "Permutas e remanejamento de produtos entre lojas, com fluxo de aprovação e histórico.":
+      "Product swaps and reallocation between stores, with an approval flow and history.",
+    "Painel de supervisão das operações em andamento.":
+      "Supervision dashboard for operations in progress.",
+    "Estoque":
+      "Inventory",
+    "Sincronização de estoque entre os dois ERPs (Linx → Bling).":
+      "Inventory sync between the two ERPs (Linx → Bling).",
+    "Fechamento de vendas por fornecedor, extraído por robô.":
+      "Sales closing per supplier, extracted by a bot.",
+    "Conferência de inventário com tratamento das divergências e acompanhamento das observações.":
+      "Inventory counts with discrepancy handling and follow-up on notes.",
+    "Cadastro único de produto e upload de leitura RFID.":
+      "Single product registry and RFID read uploads.",
+    "Insumos":
+      "Supplies",
+    "Catálogo de insumos, pedidos das lojas e análise ou aprovação desses pedidos.":
+      "Supplies catalog, store requests and review or approval of those requests.",
+    "SAC com fornecedores":
+      "Supplier claims",
+    "Chamados para avaria ou falta de itens no recebimento, com acompanhamento até o desfecho.":
+      "Tickets for damaged or missing items on receipt, tracked until resolved.",
+    "Devoluções de marketplace":
+      "Marketplace returns",
+    "Registro das devoluções, triagem no depósito com foto do pacote e relatórios.":
+      "Return logging, warehouse triage with a photo of the package, and reports.",
+    "Marketplace":
+      "Marketplace",
+    "Painel de pedidos em aberto e de notas fiscais de saída.":
+      "Dashboard of open orders and outgoing invoices.",
+    "Envios para o Mercado Livre Full em sete etapas: planejar o envio, conferir, criar o pedido no Mercado Livre, gerar as etiquetas para impressora térmica (Zebra), colar as etiquetas e transferir o estoque.":
+      "Mercado Livre Full shipments in seven steps: plan the shipment, check it, create the order on Mercado Livre, generate labels for a thermal printer (Zebra), apply the labels and transfer the stock.",
+    "Brindes e provadores":
+      "Gifts and testers",
+    "Entrada por XML da nota fiscal, distribuição para as lojas, pedidos das lojas, recebimento, saída por bipagem, inventário e ajuste de estoque.":
+      "Intake from the invoice XML, distribution to stores, store requests, receiving, scan-out, inventory and stock adjustments.",
+    "Ponto eletrônico":
+      "Time tracking",
+    "Batida de ponto com verificação de local, visão da equipe e administração.":
+      "Clock-in with location check, team view and administration.",
+    "Clientes":
+      "Customers",
+    "Base de clientes com filtros vindos do ERP e controle de fidelização.":
+      "Customer base with filters from the ERP and loyalty tracking.",
+    "Comissões e RH":
+      "Commissions and HR",
+    "Lançamento de vendas e comissões por vendedora, escala e fechamento do mês.":
+      "Sales and commissions per salesperson, shift schedule and month-end closing.",
+    "Painel de desempenho e tela \"Minhas vendas\" para cada vendedora.":
+      "Performance dashboard and a \"My sales\" screen for each salesperson.",
+    "Folha de pagamento da funcionária, com assinatura digital do documento.":
+      "Employee payslips, with the document digitally signed.",
+    "Financeiro (aplicação própria, para as quatro empresas)":
+      "Finance (a separate app, for all four companies)",
+    "Pagamentos: mesa de pagamentos e alertas de risco antes de pagar, incluindo a detecção de boletos falsos.":
+      "Payments: a payment desk and risk alerts before paying, including detection of fake boletos (bank slips).",
+    "Banco: importação de extratos, conciliação automática e manual, baixa automática do contas a pagar a partir do extrato e lançamento de novas contas direto da linha do extrato.":
+      "Bank: statement import, automatic and manual reconciliation, automatic settlement of payables from the statement and new bills created straight from a statement line.",
+    "Boletos: um robô lê os boletos que chegam no e-mail do financeiro, cruza cada um com a conta lançada no ERP, liga boletos às contas e gera o arquivo de pagamento em lote para o banco.":
+      "Boletos: a bot reads the slips that reach the finance inbox, matches each one to the bill in the ERP, links them and generates the batch payment file for the bank.",
+    "Folha: lançamento da folha de pagamento e do 13º salário no ERP por robô.":
+      "Payroll: payroll and the 13th salary posted to the ERP by a bot.",
+    "Cadastros: fornecedores homologados e condições comerciais (prazos e descontos).":
+      "Registries: approved suppliers and commercial terms (payment terms and discounts).",
+    "Integrações: conciliação com o Linx, o Bling, o Mercado Livre e o Mercado Pago, com baixa automática de vendas e de recebíveis de cartão e cancelamento automático de pedidos reembolsados.":
+      "Integrations: reconciliation with Linx, Bling, Mercado Livre and Mercado Pago, with automatic settlement of sales and card receivables and automatic cancellation of refunded orders.",
+    "IA: o Claude se conecta ao Financeiro por um servidor MCP e responde perguntas sobre contas, boletos e alertas.":
+      "AI: Claude connects to Finance through an MCP server and answers questions about bills, slips and alerts.",
+    "Administração e infraestrutura":
+      "Administration and infrastructure",
+    "Usuários, lojas e permissões por tela.":
+      "Users, stores and per-screen permissions.",
+    "Central de notificações, com aviso por e-mail.":
+      "Notification center, with email alerts.",
+    "Painel \"Saúde das rotinas\", que mostra se cada job agendado rodou e se deu erro.":
+      "A \"Job health\" dashboard that shows whether each scheduled job ran and whether it failed.",
+    "Mapeamento entre lojas e marketplaces e configuração da integração com o ERP.":
+      "Mapping between stores and marketplaces, and ERP integration settings.",
+    "Login único com a central de ajuda da empresa (site de procedimentos feito em Astro).":
+      "Single sign-on with the company help center (a procedures site built with Astro).",
+    "Destaques técnicos":
+      "Technical highlights",
+    "Robôs onde não há API.":
+      "Bots where there's no API.",
+    "Parte do ERP só funciona pela interface web. Os robôs Playwright rodam num serviço separado e consomem uma fila no Redis. Assim a API fica leve e cada execução deixa registro, pode ser repetida e tem um modo de teste.":
+      "Part of the ERP only works through its web interface. The Playwright bots run in a separate service and consume a Redis queue, so the API stays light and every run is logged, can be retried and has a test mode.",
+    "Tempo real.":
+      "Real time.",
+    "Telas de execução e notificações recebem atualizações por Server-Sent Events alimentados por Redis Pub/Sub.":
+      "Run screens and notifications get live updates through Server-Sent Events fed by Redis Pub/Sub.",
+    "Conciliação financeira.":
+      "Financial reconciliation.",
+    "O sistema normaliza extratos de bancos diferentes e cruza cada lançamento com as contas dos dois ERPs e dos marketplaces, com regras para juros, transferências entre empresas do grupo e pagamentos em lote.":
+      "The system normalizes statements from different banks and matches each entry against the bills in both ERPs and the marketplaces, with rules for interest, transfers between group companies and batch payments.",
+    "Segurança.":
+      "Security.",
+    "Tokens de curta duração, refresh em cookie httpOnly, rate limit, permissões granulares e conexão com a IA autenticada por OAuth 2.1 com PKCE, em modo somente leitura.":
+      "Short-lived tokens, refresh in an httpOnly cookie, rate limiting, granular permissions and a read-only AI connection authenticated with OAuth 2.1 and PKCE.",
+    "Processo.":
+      "Process.",
+    "Cada funcionalidade nasce de uma especificação escrita (spec, plano e tarefas) antes do código e chega à produção por pull request e deploy automático no Coolify.":
+      "Every feature starts as a written specification (spec, plan and tasks) before any code, and reaches production through a pull request and automatic deploy on Coolify.",
+    // Selo de Autenticidade (cartão e janela de detalhes)
+    "Roleta de prêmios do Selo de Autenticidade B.stories":
+      "Prize wheel from the B.stories Authenticity Seal",
+    "Selo de Autenticidade B.stories":
+      "B.stories Authenticity Seal",
+    "Autenticidade e pós-venda para toda compra, do site, dos marketplaces ou da loja física. O cliente escaneia o QR da etiqueta, o sistema acha a compra no Bling e confere o CPF. Depois vem uma jornada de cupons que sobe de nível e leva de volta ao site. Na loja, o cadastro vai sozinho para a Linx.":
+      "Authenticity and after-sales for every purchase, whether from the website, a marketplace or a physical store. The customer scans the QR code on the label, the system finds the purchase in Bling and checks their tax ID. Then comes a journey of coupons that level up and lead back to the website. In stores, sign-ups flow straight into Linx.",
+    "sistemas integrados":
+      "integrated systems",
+    "pull requests":
+      "pull requests",
+    "No ar desde out 2026":
+      "Live since Oct 2026",
+    "Plataforma de autenticidade e relacionamento pós-venda de uma rede de varejo de perfumaria e beleza. Ela transforma cada compra, feita no site, nos marketplaces (Mercado Livre e outros) ou na loja física, num cliente cadastrado e com motivo para voltar a comprar.":
+      "An authenticity and after-sales relationship platform for a fragrance and beauty retail group. It turns every purchase, whether made on the website, on marketplaces (Mercado Livre and others) or in a physical store, into a registered customer with a reason to buy again.",
+    "Todo pedido sai com a mesma etiqueta: um QR Code com a chamada \"Garanta o seu selo de autenticidade\". O cliente escaneia, informa os dados e o número da nota fiscal. O sistema encontra a compra no ERP e confirma que ela pertence àquele CPF. A partir daí o cliente aprende a conferir o selo de autenticidade do produto e entra numa jornada gamificada de cupons que leva de volta ao site.":
+      "Every order ships with the same label: a QR code that says \"Claim your authenticity seal\". The customer scans it and enters their details and the invoice number. The system finds the purchase in the ERP and confirms it belongs to that tax ID. From there, the customer learns how to check the authenticity seal on the product and enters a gamified coupon journey that leads back to the website.",
+    "Nas lojas físicas, um QR no balcão faz o cadastro do cliente, que depois é levado automaticamente para o ERP das lojas. Está no ar desde outubro de 2026, num subdomínio próprio da empresa.":
+      "In physical stores, a QR code at the counter signs the customer up, and the record is then sent automatically to the stores' ERP. It has been live since October 2026, on the company's own subdomain.",
+    "Roleta de prêmios":
+      "Prize wheel",
+    "Recompra e missões":
+      "Repurchase and missions",
+    "Raspadinha":
+      "Scratch card",
+    "Cofre de descontos":
+      "Discount vault",
+    "commits e 14 pull requests entre outubro e novembro de 2026":
+      "commits and 14 pull requests between October and November 2026",
+    "sistemas integrados: Bling, Linx Microvix e o sistema interno de operação":
+      "integrated systems: Bling, Linx Microvix and the internal operations system",
+    "das lojas do ERP: site, marketplaces e lojas físicas":
+      "of the ERP's stores: website, marketplaces and physical stores",
+    "Aplicação":
+      "Application",
+    "Estilo":
+      "Styling",
+    "PostgreSQL, acessado com postgres (postgres.js) e migrações SQL próprias, aplicadas a cada deploy":
+      "PostgreSQL, accessed with postgres (postgres.js) and hand-written SQL migrations applied on every deploy",
+    "Bling API v3 (OAuth2, só leitura: pedidos, notas fiscais e produtos), API de clientes da Linx Microvix":
+      "Bling API v3 (OAuth2, read-only: orders, invoices and products), Linx Microvix customer API",
+    "Geração de arquivos":
+      "File generation",
+    "qrcode (QR Codes de balcão e etiquetas), ExcelJS (planilha de importação no modelo da Linx)":
+      "qrcode (counter and label QR codes), ExcelJS (import spreadsheet in Linx's template)",
+    "Segurança":
+      "Security",
+    "Sessão em cookie assinado com HMAC, criptografia AES-256-GCM dos tokens do ERP, limite de tentativas por IP, API do robô protegida por token":
+      "HMAC-signed session cookie, AES-256-GCM encryption of the ERP tokens, per-IP attempt limits, token-protected bot API",
+    "Docker (Next.js standalone), VPS com Coolify, DNS e proxy na Cloudflare":
+      "Docker (Next.js standalone), VPS with Coolify, DNS and proxy on Cloudflare",
+    "Selo de autenticidade (pós-venda)":
+      "Authenticity seal (after-sales)",
+    "Um QR Code para todos os pedidos: a expedição não precisa gerar nem imprimir etiqueta por pedido.":
+      "One QR code for every order: shipping doesn't need to generate or print a label per order.",
+    "Cadastro com validação da compra: o cliente informa celular, e-mail, CPF e o número da nota fiscal ou do pedido do site. O sistema busca a nota no Bling, em qualquer loja (site ou marketplace), e só libera se o CPF bater com o da nota.":
+      "Sign-up with purchase validation: the customer enters their phone, email, tax ID and the invoice or website order number. The system looks up the invoice in Bling, in any store (website or marketplace), and only lets them in if the tax ID matches the invoice.",
+    "Compra importada da nota: os produtos comprados entram pelo código do item. As notas de marketplace não trazem celular nem e-mail, e o cadastro completa esses dados.":
+      "Purchase imported from the invoice: products come in by item code. Marketplace invoices don't include phone or email, so the sign-up fills those in.",
+    "Uma compra, um dono: o primeiro cliente que usa a nota fica como dono dela. Quem voltar com a mesma nota vê os prêmios desse dono.":
+      "One purchase, one owner: the first customer to use an invoice owns it. Anyone who comes back with the same invoice sees that owner's rewards.",
+    "Guia do selo: uma tela ensina o cliente a conferir o selo de autenticidade que vem no produto.":
+      "Seal guide: a screen teaches the customer how to check the authenticity seal that comes with the product.",
+    "Recompra e gamificação":
+      "Repurchase and gamification",
+    "Recompra em destaque: cada compra guarda o link da página exata do produto no site. Quando não há correspondência exata no catálogo, o link cai na busca por marca e linha. O botão de recompra fica no topo e numa barra fixa em todas as telas.":
+      "Repurchase up front: each purchase stores the link to the exact product page on the website. When there's no exact match in the catalog, the link falls back to a search by brand and line. The repurchase button sits at the top and in a sticky bar on every screen.",
+    "Roleta de prêmios: o sorteio é feito no servidor, por peso, com um giro por cliente. Toda fatia é um prêmio real, como pede o Código de Defesa do Consumidor.":
+      "Prize wheel: the draw happens on the server, weighted, with one spin per customer. Every slice is a real prize, as Brazil's Consumer Protection Code requires.",
+    "Cupom que sobe de nível: cada cliente tem um único cupom. A roleta define o nível inicial (10%, 12% ou 15%) e cada missão concluída sobe um nível, até 20%.":
+      "A coupon that levels up: each customer has a single coupon. The wheel sets the starting level (10%, 12% or 15%) and each completed mission raises it one level, up to 20%.",
+    "Missões: cofre de descontos, raspadinha, quiz olfativo e indique e ganhe.":
+      "Missions: discount vault, scratch card, fragrance quiz and refer-a-friend.",
+    "Clube VIP, atendimento e redes sociais, na mesma identidade visual da página de links da marca.":
+      "VIP Club, customer service and social media, in the same visual identity as the brand's link page.",
+    "Pós-venda e SAC":
+      "After-sales and support",
+    "\"Algum problema com o produto?\": leva o cliente ao SAC do fornecedor da marca, a partir de uma tabela de contatos por marca importada de planilha.":
+      "\"Any problem with the product?\": takes the customer to the brand supplier's support, using a per-brand contact table imported from a spreadsheet.",
+    "Cadastro na loja física":
+      "In-store sign-up",
+    "QR de balcão por loja, impresso pelo painel administrativo.":
+      "A counter QR code per store, printed from the admin panel.",
+    "Formulário de cadastro: nome, celular, e-mail e CPF, com o aceite obrigatório de uso dos dados (a versão do texto aceito fica guardada) e o aceite opcional de promoções.":
+      "Sign-up form: name, phone, email and tax ID, with mandatory consent to data use (the accepted text version is stored) and optional consent to promotions.",
+    "Cupom de aniversário: quem aceita promoções informa a data de nascimento e ganha 20% no mês do aniversário. Menores de 18 anos ficam sem o aceite de promoções.":
+      "Birthday coupon: customers who opt into promotions enter their birth date and get 20% off in their birthday month. Under-18s can't opt into promotions.",
+    "Base única de clientes: o CPF é a chave do cliente, compartilhada entre o site, os marketplaces e a loja física.":
+      "Single customer base: the tax ID is the customer key, shared across the website, marketplaces and physical stores.",
+    "Integração com o ERP das lojas (Linx)":
+      "Integration with the stores' ERP (Linx)",
+    "Conferência antes de importar: para cada loja, o sistema consulta cada CPF pendente na API da Linx. Cliente novo vai inteiro para a importação. Cliente que já existe só completa os dados que estão vazios lá, sem sobrescrever o nome. Cliente já completo fica de fora.":
+      "Check before importing: for each store, the system looks up every pending tax ID in the Linx API. New customers go into the import in full. Existing customers only get their empty fields filled in, without overwriting the name. Complete customers are skipped.",
+    "Planilha no modelo oficial da Linx: os 66 cabeçalhos do modelo de importação de clientes, com cada linha gerada guardada para auditoria.":
+      "Spreadsheet in Linx's official template: all 66 headers of the customer import template, with every generated row stored for auditing.",
+    "Conferência depois de importar: cada cliente é buscado de novo e marcado como \"gravado\" ou \"falhou\", com o motivo. Há opções para reenviar as falhas ou devolver o lote inteiro para a fila.":
+      "Check after importing: each customer is looked up again and marked \"saved\" or \"failed\", with the reason. Failures can be resent, or the whole batch can go back to the queue.",
+    "API para o robô: endpoints protegidos por token permitem que o robô do sistema interno de operação faça sozinho todo o ciclo (gerar o lote, baixar a planilha, importar na Linx e conferir) e tente de novo no dia seguinte se a Linx falhar.":
+      "API for the bot: token-protected endpoints let the internal operations system's bot run the whole cycle on its own (build the batch, download the spreadsheet, import into Linx and check) and retry the next day if Linx fails.",
+    "Painel administrativo":
+      "Admin panel",
+    "Etiquetas de teste por pedido, QR Codes das lojas, lotes de clientes para a Linx e autorização do app no Bling (OAuth).":
+      "Per-order test labels, store QR codes, customer batches for Linx and the app's Bling authorization (OAuth).",
+    "Segurança contra adivinhação de nota.":
+      "Protection against invoice guessing.",
+    "O número da nota fiscal é sequencial, então a compra só abre com o CPF ou CNPJ que está na nota. A mensagem de erro não revela se a nota existe, e um limitador bloqueia o IP depois de 8 tentativas erradas em 15 minutos. Isso também poupa o limite de chamadas do Bling.":
+      "Invoice numbers are sequential, so a purchase only opens with the tax ID on the invoice. The error message doesn't reveal whether the invoice exists, and a limiter blocks the IP after 8 wrong attempts in 15 minutes, which also saves Bling's rate limit.",
+    "Resiliência na integração.":
+      "Resilient integration.",
+    "As chamadas ao Bling são repetidas quando há limite de requisições ou erro do servidor. Quando a loja virtual bloqueia o acesso do servidor, a busca do produto cai para marca e linha.":
+      "Bling calls are retried on rate limits or server errors. When the online store blocks the server, the product lookup falls back to brand and line.",
+    "Sessão sem login.":
+      "Session without login.",
+    "O cliente não cria senha. A sessão é um cookie assinado com HMAC, um por compra, e os links da jornada só abrem com essa sessão.":
+      "Customers don't create a password. The session is an HMAC-signed cookie, one per purchase, and the journey's links only open with that session.",
+    "Dados sensíveis protegidos.":
+      "Sensitive data protected.",
+    "Os tokens OAuth do ERP ficam criptografados com AES-256-GCM, e o acesso às tabelas é restrito.":
+      "The ERP's OAuth tokens are encrypted with AES-256-GCM, and table access is restricted.",
+    "Privacidade (LGPD).":
+      "Privacy (LGPD).",
+    "Aceite explícito de uso dos dados com a versão do texto guardada, aceite de promoções separado e regra própria para menores de idade.":
+      "Explicit consent to data use with the text version stored, separate consent for promotions and a dedicated rule for minors.",
+    "Escopo escrito numa especificação revisada com a direção da empresa, entregas pequenas por pull request e deploy automático no Coolify com as migrações rodando a cada publicação.":
+      "Scope written as a specification reviewed with the company's leadership, small deliveries through pull requests and automatic deploys on Coolify, with migrations running on every release.",
+    // Agente Financeiro (cartão e janela de detalhes)
+    "Mais 9 telas ficam fechadas: têm dados internos da empresa.":
+      "9 more screens stay locked: they show the company's internal data.",
+    "Visão geral do Agente Financeiro B.stories":
+      "Overview screen of the B.stories Finance Agent",
+    "Em construção":
+      "In progress",
+    "Agente Financeiro B.stories":
+      "B.stories Finance Agent",
+    "Automação financeira de quatro empresas com dois ERPs. Junta Linx, Bling, Mercado Livre, Mercado Pago, banco, boletos do e-mail e folha num só lugar, confere sozinho o que dá, aponta o risco antes de pagar (até boleto falso) e devolve as baixas aos ERPs com robôs.":
+      "Financial automation for four companies running on two ERPs. It brings Linx, Bling, Mercado Livre, Mercado Pago, the bank, emailed boletos and payroll into one place, checks on its own whatever it can, flags risk before paying (fake boletos included) and posts settlements back to the ERPs with bots.",
+    "empresas":
+      "companies",
+    "rotinas automáticas":
+      "scheduled jobs",
+    "Em construção: boa parte já roda em produção todos os dias; algumas etapas ainda estão em modo de teste ou no planejamento.":
+      "In progress: much of it already runs in production every day; some steps are still in test mode or being planned.",
+    "Automação da gestão financeira de um grupo de varejo de perfumaria e beleza com quatro empresas. O dinheiro dessas empresas passa por dois ERPs diferentes (Linx Microvix em três delas e Bling na quarta), pelo Mercado Livre e pelo Mercado Pago, pelas contas no banco, pelos boletos que chegam por e-mail, pela folha de pagamento e pelas guias de impostos.":
+      "Financial management automation for a fragrance and beauty retail group with four companies. Their money flows through two different ERPs (Linx Microvix in three of them and Bling in the fourth), Mercado Livre and Mercado Pago, the bank accounts, boletos arriving by email, payroll and tax slips.",
+    "Antes, cada uma dessas fontes era conferida à mão, em telas separadas. O objetivo é juntar tudo num só lugar, conferir sozinho o que dá para conferir, apontar o risco antes de pagar e devolver para os ERPs as baixas já conferidas, com telas simples, pensadas para quem trabalha no financeiro.":
+      "Before, each of these sources was checked by hand, on separate screens. The goal is to bring everything into one place, check automatically whatever can be checked, flag risk before paying and post the verified settlements back to the ERPs, with simple screens designed for the finance team.",
+    "O Financeiro é um aplicativo próprio, aberto em aba separada dentro da Operação B.stories, com o mesmo login e as mesmas permissões da plataforma, mas com visual, menu e rotinas próprios.":
+      "Finance is a separate app, opened in its own tab inside Operação B.stories, with the same login and permissions as the platform but its own look, menu and jobs.",
+    "Visão geral":
+      "Overview",
+    "empresas com dinheiro passando por dois ERPs":
+      "companies whose money flows through two ERPs",
+    "fontes lidas: Linx, Bling, Mercado Livre, Mercado Pago, banco, Gmail e folha":
+      "sources read: Linx, Bling, Mercado Livre, Mercado Pago, bank, Gmail and payroll",
+    "rotinas automáticas, com painel de saúde":
+      "scheduled jobs, with a health dashboard",
+    "telas pensadas para quem trabalha no financeiro":
+      "screens designed for the finance team",
+    "O problema":
+      "The problem",
+    "Dois ERPs para quatro empresas:":
+      "Two ERPs for four companies:",
+    "as contas a pagar e a receber ficam no Linx (três empresas) e no Bling (uma empresa), com modelos de dados diferentes.":
+      "payables and receivables live in Linx (three companies) and Bling (one company), with different data models.",
+    "as vendas do Mercado Livre entram no Bling, mas o dinheiro cai no Mercado Pago dias depois, já com as taxas descontadas. Alguém precisava cruzar venda por venda para dar baixa.":
+      "Mercado Livre sales land in Bling, but the money arrives in Mercado Pago days later, net of fees. Someone had to match sale by sale to settle them.",
+    "Banco:":
+      "Bank:",
+    "cada saída do extrato precisa ser ligada à conta que ela pagou, nos dois ERPs.":
+      "every outflow on the statement has to be tied to the bill it paid, in both ERPs.",
+    "Boletos por e-mail:":
+      "Boletos by email:",
+    "os fornecedores mandam boletos para a caixa do financeiro, cada um num formato. Também chegam boletos falsos (golpe).":
+      "suppliers send boletos (bank slips) to the finance inbox, each in its own format. Fake ones (scams) arrive too.",
+    "Folha:":
+      "Payroll:",
+    "a contabilidade manda a folha por e-mail e ela precisa ser lançada no Linx, pessoa por pessoa.":
+      "the accountants email the payroll, and it has to be posted to Linx person by person.",
+    "Impostos:":
+      "Taxes:",
+    "DARF, DAS, guias da Sefaz e outras chegam como PDF, sem CNPJ de beneficiário, e precisam ser identificadas e ligadas à conta certa.":
+      "DARF, DAS, state tax slips and others arrive as PDFs with no payee tax ID, and have to be identified and tied to the right bill.",
+    "Transferências entre as empresas do grupo:":
+      "Transfers between group companies:",
+    "uma empresa paga a outra, e as duas pontas precisam bater.":
+      "one company pays another, and both ends have to match.",
+    "Como está arquitetado":
+      "How it's built",
+    "O caminho do dinheiro organiza o sistema e o menu em quatro passos:":
+      "The money's path organizes the system and the menu into four steps:",
+    "chegou → conferir → pagar → bater com o banco":
+      "arrived → check → pay → match with the bank",
+    "1. Conectores que só leem":
+      "1. Read-only connectors",
+    "Linx: API de saída (faturas, movimentos, devoluções, fornecedores), lida aos poucos, por data de alteração.":
+      "Linx: outbound API (invoices, movements, returns, suppliers), read incrementally by change date.",
+    "Bling: API v3, com controle do limite de chamadas.":
+      "Bling: API v3, with rate-limit control.",
+    "Mercado Pago e Mercado Livre: pagamentos, taxas, valor líquido, data de liberação, pedidos e pacotes.":
+      "Mercado Pago and Mercado Livre: payments, fees, net amount, release date, orders and packages.",
+    "Banco: extrato em OFX e em XLSX para os períodos antigos, sem duplicar ao importar os dois. O comprovante em PDF do pagamento em lote separa o débito único em pagamentos individuais.":
+      "Bank: OFX statements, plus XLSX for older periods, with no duplicates when both are imported. The batch payment PDF receipt splits the single debit into individual payments.",
+    "Gmail: lê a caixa do financeiro com uma conta de serviço e segue a cadeia e-mail → PDF → boleto ou guia → conta.":
+      "Gmail: reads the finance inbox with a service account and follows the chain email → PDF → boleto or tax slip → bill.",
+    "Folha: lê o pacote que a contabilidade manda por e-mail (extrato mensal, recibos de VT e VR, PDFs do 13º).":
+      "Payroll: reads the package the accountants email (monthly statement, transport and meal voucher receipts, 13th-salary PDFs).",
+    "2. Um modelo único de conta":
+      "2. A single bill model",
+    "Regras de normalização transformam o que vem de cada fonte numa conta única (empresa, origem, fornecedor ou cliente, valor, vencimento, situação).":
+      "Normalization rules turn whatever each source sends into a single bill (company, origin, supplier or customer, amount, due date, status).",
+    "As telas, o resumo semanal e a conexão com o Claude usam a mesma camada de consulta, então o número é o mesmo em todo lugar.":
+      "The screens, the weekly summary and the Claude connection all use the same query layer, so the numbers match everywhere.",
+    "3. Cruzamentos e regras":
+      "3. Matching and rules",
+    "Boleto × conta a pagar: mesma empresa, mesmo fornecedor (pelo CNPJ ou pela conta bancária), mesmo valor e vencimento próximo.":
+      "Boleto × payable: same company, same supplier (by tax ID or bank account), same amount and a close due date.",
+    "Extrato × contas: cada saída do banco é proposta como baixa da conta que ela pagou, com regras para juros de atraso, pagamentos em lote e transferências entre as empresas do grupo.":
+      "Statement × bills: every bank outflow is proposed as the settlement of the bill it paid, with rules for late interest, batch payments and transfers between group companies.",
+    "Venda × pagamento: venda do Mercado Livre no Bling × dinheiro liberado no Mercado Pago.":
+      "Sale × payment: the Mercado Livre sale in Bling × the money released in Mercado Pago.",
+    "Alertas antes de pagar: falta de nota de entrada, devolução já emitida, possível duplicidade, boleto sem conta, beneficiário diferente, valor diferente, conta já paga, remetente novo, folha parada.":
+      "Alerts before paying: missing purchase invoice, return already issued, possible duplicate, boleto with no bill, different payee, different amount, bill already paid, new sender, stalled payroll.",
+    "Detecção de golpe: vencimento ou valor impresso diferente da linha digitável, banco que o fornecedor não usa ou remetente fora dos domínios conhecidos do fornecedor. O resultado é o alerta \"Possível golpe: não pagar\".":
+      "Scam detection: a printed due date or amount that differs from the barcode line, a bank the supplier doesn't use, or a sender outside the supplier's known domains. The result is a \"Possible scam: do not pay\" alert.",
+    "4. Escritas controladas de volta nos ERPs":
+      "4. Controlled writes back to the ERPs",
+    "Onde há API, ela é usada (Bling). Onde não há, robôs Playwright operam a tela do Linx e do Bling numa fila separada.":
+      "Where there's an API, it's used (Bling). Where there isn't, Playwright bots operate the Linx and Bling screens in a separate queue.",
+    "Antes de gravar, cada robô relê a tela (fatura, valor, conta, data) e confere de novo depois. Se cair no meio, a operação fica marcada como incerta e é verificada antes de qualquer nova tentativa, sem repetir às cegas.":
+      "Before saving, each bot re-reads the screen (invoice, amount, account, date) and checks again afterwards. If it fails midway, the operation is marked uncertain and verified before any retry, never repeated blindly.",
+    "O pagamento continua com uma pessoa: o sistema monta o arquivo de pagamento do banco por empresa e por período, e alguém sobe esse arquivo e aprova no internet banking.":
+      "Payment stays with a person: the system builds the bank payment file per company and period, and someone uploads it and approves it in online banking.",
+    "Impostos":
+      "Taxes",
+    "Identificação: a linha digitável começando com 8 indica guia de arrecadação.":
+      "Identification: a barcode line starting with 8 marks a tax slip.",
+    "Nome do órgão: o sistema lê o texto do PDF e reconhece DAS, DARF, GPS/INSS, DAE do eSocial, FGTS, GNRE, Sefaz de cada estado, prefeituras e concessionárias. Quando não acha, usa o segmento do código de barras.":
+      "Agency name: the system reads the PDF text and recognizes DAS, DARF, GPS/INSS, eSocial DAE, FGTS, GNRE, each state's tax office, city halls and utilities. When it can't, it uses the barcode segment.",
+    "Ligação com a conta: pela empresa, pelo valor exato em aberto e pelo vencimento. Uma conta só é ligada direto; mais de uma, ou nenhuma, vai para conferência.":
+      "Tying it to the bill: by company, exact open amount and due date. A single match is linked directly; several, or none, go to review.",
+    "Rotinas automáticas (horário de Brasília)":
+      "Scheduled jobs (Brasília time)",
+    "A cada 15 min em horário comercial":
+      "Every 15 min during business hours",
+    "Lê as contas do Linx e do Bling":
+      "Reads the bills from Linx and Bling",
+    "A cada 30 min, em dia útil, das 7h às 20h":
+      "Every 30 min on weekdays, 7am to 8pm",
+    "Lê os boletos e as guias que chegaram no e-mail e os e-mails da folha":
+      "Reads the boletos and tax slips that reached the inbox, plus the payroll emails",
+    "A cada hora":
+      "Every hour",
+    "Lê os pagamentos do Mercado Pago":
+      "Reads Mercado Pago payments",
+    "Todo dia, 6h30":
+      "Daily, 6:30am",
+    "Cria no Bling as contas a receber das vendas do Mercado Livre Full, que a integração não cria":
+      "Creates in Bling the receivables for Mercado Livre Full sales, which the integration doesn't create",
+    "Todo dia, 7h30":
+      "Daily, 7:30am",
+    "Põe na fila do robô do Linx as baixas das transferências entre as empresas do grupo":
+      "Queues the settlements of transfers between group companies for the Linx bot",
+    "Dias úteis, a cada 30 min, das 8h às 14h30":
+      "Weekdays, every 30 min, 8am to 2:30pm",
+    "Dá baixa no Bling das vendas cujo dinheiro já foi liberado no Mercado Pago":
+      "Settles in Bling the sales whose money Mercado Pago has already released",
+    "Dias úteis, 8h10":
+      "Weekdays, 8:10am",
+    "Monta as propostas de baixa do extrato × contas a pagar":
+      "Builds the statement × payables settlement proposals",
+    "Dias úteis, 9h10":
+      "Weekdays, 9:10am",
+    "Põe na fila do robô o cancelamento no Bling das vendas reembolsadas":
+      "Queues the cancellation of refunded sales in Bling for the bot",
+    "Dias úteis, 15h":
+      "Weekdays, 3pm",
+    "Lista o que a baixa automática deixou de fora":
+      "Lists what the automatic settlement left out",
+    "Segunda, 8h":
+      "Monday, 8am",
+    "Resumo semanal por e-mail: o que vence nas próximas 4 semanas, o que está vencido e os alertas":
+      "Weekly email summary: what's due in the next 4 weeks, what's overdue and the alerts",
+    "A cada 2 min":
+      "Every 2 min",
+    "Retoma as filas de baixa interrompidas por um deploy":
+      "Resumes settlement queues interrupted by a deploy",
+    "Segurança e controle":
+      "Security and control",
+    "O sistema não paga.":
+      "The system doesn't pay.",
+    "Ele organiza, confere e avisa. A aprovação do pagamento fica com uma pessoa, no banco.":
+      "It organizes, checks and warns. Approving the payment stays with a person, at the bank.",
+    "Modo teste nos robôs.":
+      "Test mode for bots.",
+    "O robô preenche a tela do ERP e clica em \"Cancelar\", sem gravar. Cada robô novo começa assim.":
+      "The bot fills in the ERP screen and clicks \"Cancel\" without saving. Every new bot starts like this.",
+    "Aprovação humana nos pontos sensíveis.":
+      "Human approval at sensitive points.",
+    "Propostas de baixa pelo extrato (valor diferente nunca é aprovado sozinho), lançamento da folha e do 13º no Linx, autorizar um beneficiário novo e subir o arquivo no banco.":
+      "Settlement proposals from the statement (a different amount is never approved automatically), posting payroll and the 13th salary to Linx, authorizing a new payee and uploading the file to the bank.",
+    "Uma baixa por conta.":
+      "One settlement per bill.",
+    "Um índice único no banco de dados impede duas baixas ativas da mesma conta.":
+      "A unique index in the database prevents two active settlements for the same bill.",
+    "Credenciais criptografadas":
+      "Encrypted credentials",
+    "e permissão por tela para cada pessoa.":
+      "and per-screen permissions for each person.",
+    "IA só de leitura.":
+      "Read-only AI.",
+    "O Claude se conecta por um servidor MCP com OAuth 2.1, por pessoa, com as mesmas permissões das telas, numa transação somente leitura. Ele consulta contas, alertas e boletos para explicar e resumir, mas não paga, não baixa e não altera nada. Cada consulta fica registrada.":
+      "Claude connects through an MCP server with per-person OAuth 2.1, with the same permissions as the screens, inside a read-only transaction. It looks up bills, alerts and boletos to explain and summarize, but never pays, settles or changes anything. Every query is logged.",
+    "Telas":
+      "Screens",
+    "Prints de um ambiente local de demonstração. Valores, CNPJs, linhas digitáveis, telefones, e-mails e contas bancárias estão ocultos.":
+      "Screenshots from a local demo environment. Amounts, tax IDs, barcode lines, phone numbers, emails and bank accounts are hidden.",
+    "Mesa de pagamentos":
+      "Payment desk",
+    "Alertas antes de pagar":
+      "Alerts before paying",
+    "Extrato bancário":
+      "Bank statement",
+    "Conciliação manual":
+      "Manual reconciliation",
+    "Folha de pagamento":
+      "Payroll",
+    "Contas a pagar e a receber":
+      "Payables and receivables",
+    "Boletos recebidos":
+      "Boletos received",
+    "Ligar boletos às contas":
+      "Linking boletos to bills",
+    "Guia de boletos":
+      "Boleto guide",
+    "Fornecedores homologados":
+      "Approved suppliers",
+    "Conexões com o Claude":
+      "Claude connections",
+    "Banco e fila":
+      "Database and queue",
+    "PostgreSQL 16, Redis 7 (fila dos robôs com arq)":
+      "PostgreSQL 16, Redis 7 (bot queue with arq)",
+    "Rotinas":
+      "Jobs",
+    "APScheduler e laços assíncronos, com painel de saúde":
+      "APScheduler and async loops, with a health dashboard",
+    "Robôs":
+      "Bots",
+    "Playwright (Chromium headless) num serviço separado":
+      "Playwright (headless Chromium) in a separate service",
+    "Leitura de documentos":
+      "Document parsing",
+    "pypdf (boletos, guias e folha), pandas e openpyxl (planilhas), parser OFX próprio":
+      "pypdf (boletos, tax slips and payroll), pandas and openpyxl (spreadsheets), in-house OFX parser",
+    "Linx Microvix, Bling API v3, Mercado Livre, Mercado Pago, Gmail API, arquivos de pagamento do banco":
+      "Linx Microvix, Bling API v3, Mercado Livre, Mercado Pago, Gmail API, bank payment files",
+    "Servidor MCP próprio com OAuth 2.1 e PKCE, somente leitura":
+      "In-house MCP server with OAuth 2.1 and PKCE, read-only",
+    "Docker, VPS com Coolify":
+      "Docker, VPS with Coolify",
+    "Processo":
+      "Process",
+    "Specs escritas antes do código (fundação, conciliação, boletos, folha, baixas, extrato, 13º, assinatura da folha), PRs pequenos e testes automatizados":
+      "Specs written before code (foundation, reconciliation, boletos, payroll, settlements, statement, 13th salary, payslip signing), small PRs and automated tests",
+    "O que ainda está em construção":
+      "What's still in progress",
+    "Baixas no Linx pelo extrato: o robô roda em modo teste. Falta a primeira baixa real acompanhada e depois o atraso acumulado.":
+      "Linx settlements from the statement: the bot runs in test mode. Next is the first supervised real settlement, then the backlog.",
+    "Cartões (Getnet e Stone): a conciliação dos recebíveis está em andamento e depende da tabela de taxas do contrato.":
+      "Cards (Getnet and Stone): receivables reconciliation is in progress and depends on the contract's fee table.",
+    "Folha e 13º pelo robô: a primeira folha real lançada pelo robô e a criação real das contas do 13º estão previstas para o próximo fechamento.":
+      "Payroll and 13th salary by bot: the first real payroll posted by the bot and the real 13th-salary bills are planned for the next closing.",
+    "Folha assinada pela funcionária: falta a etapa final de testes antes de liberar.":
+      "Payslips signed by employees: the final round of testing is left before release.",
+    "Impostos: o pagamento das guias pelo arquivo do banco ainda não existe, nem a previsão do imposto a pagar contra a guia que chegou e o pacote para a contabilidade.":
+      "Taxes: paying tax slips through the bank file doesn't exist yet, nor the forecast of tax due against the slip received, nor the package for the accountants.",
+    "Próximas fases: fluxo de caixa projetado, DRE e plano de contas, e integração direta com a API do banco (hoje a troca é por arquivo).":
+      "Next phases: projected cash flow, income statement and chart of accounts, and direct integration with the bank's API (today it's file-based).",
     "BLOQ Vôlei de Praia": "BLOQ Beach Volleyball",
     "Site da escola de vôlei de praia em Brasília e painel administrativo de mensalidades das 3 unidades: alunos, pendências, cobrança pelo WhatsApp e histórico de pagamentos, com segurança por linha no banco.":
       "Website for a beach volleyball school in Brasília and an admin panel for tuition across its 3 locations: students, outstanding payments, WhatsApp billing and payment history, with row-level security in the database.",

@@ -423,45 +423,64 @@
         <div class="hscroll__track">
           <!-- 1 -->
           <article class="pcard spotlight" style="--hue: 345">
-            <div class="pcard__visual">
-              <div class="viz viz--flow"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="pcard__visual pcard__visual--shot">
+              <img src="images/proj_operacao.webp" alt="Tela inicial da plataforma Operação B.stories" width="1600" height="854" loading="lazy" decoding="async" />
               <span class="pcard__index">01</span>
             </div>
             <div class="pcard__body">
               <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Plataforma Operacional</h3>
-              <p>Controla a retirada de estoque (loja → bipagem → conferência → baixa no Linx), sincroniza o estoque
-                Linx → Bling e faz a conferência de inventário com tratativa de divergências, tudo em tempo real.</p>
-              <ul class="chips"><li>FastAPI</li><li>SQLAlchemy async</li><li>PostgreSQL</li><li>Redis + SSE</li><li>React</li><li>Playwright</li><li>Coolify</li></ul>
+              <h3>Operação B.stories</h3>
+              <p>ERP complementar de uma rede de perfumaria e beleza com quatro empresas, lojas físicas e marketplaces.
+                Junta logística, estoque, marketplaces, SAC, devoluções, ponto, comissões e financeiro numa só aplicação,
+                integrada ao Bling, ao Linx, ao Mercado Livre e ao Mercado Pago, com robôs onde não existe API.</p>
+              <ul class="pcard__stats">
+                <li><strong>1.000+</strong> commits</li>
+                <li><strong>45+</strong> telas</li>
+                <li><strong>35+</strong> specs</li>
+              </ul>
+              <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Redis + SSE</li><li>React</li><li>Playwright</li><li>MCP</li><li>Coolify</li></ul>
+              <button type="button" class="pcard__more" data-open-project="operacao">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
             </div>
           </article>
           <!-- 2 -->
           <article class="pcard spotlight" style="--hue: 40">
-            <div class="pcard__visual">
-              <div class="viz viz--qr"></div>
+            <div class="pcard__visual pcard__visual--shot">
+              <img src="images/proj_selo_roleta.webp" alt="Roleta de prêmios do Selo de Autenticidade B.stories" width="800" height="1005" loading="lazy" decoding="async" style="object-position: 50% 30%" />
               <span class="pcard__index">02</span>
             </div>
             <div class="pcard__body">
               <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Certificado de Autenticidade</h3>
-              <p>O cliente escaneia o QR da embalagem, o sistema encontra a compra no Bling e valida o CPF. Ele gira a
-                roleta, ganha cupom e entra no programa de benefícios: recompra, cofre de descontos, indique e ganhe e
-                Clube VIP. Nas lojas físicas, o cadastro vai direto para a Linx.</p>
-              <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>API Bling v3</li><li>API Linx</li><li>Docker</li></ul>
+              <h3>Selo de Autenticidade B.stories</h3>
+              <p>Autenticidade e pós-venda para toda compra, do site, dos marketplaces ou da loja física. O cliente escaneia
+                o QR da etiqueta, o sistema acha a compra no Bling e confere o CPF. Depois vem uma jornada de cupons que
+                sobe de nível e leva de volta ao site. Na loja, o cadastro vai sozinho para a Linx.</p>
+              <ul class="pcard__stats">
+                <li><strong>3</strong> sistemas integrados</li>
+                <li><strong>14</strong> pull requests</li>
+                <li>No ar desde out 2026</li>
+              </ul>
+              <ul class="chips"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>PostgreSQL</li><li>API Bling v3</li><li>API Linx</li><li>Coolify</li></ul>
+              <button type="button" class="pcard__more" data-open-project="selo">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
             </div>
           </article>
           <!-- 3 -->
-          <article class="pcard spotlight" style="--hue: 200">
-            <div class="pcard__visual">
-              <div class="viz viz--queue"><i></i><i></i><i></i><i></i></div>
+          <article class="pcard spotlight" style="--hue: 150">
+            <div class="pcard__visual pcard__visual--shot">
+              <img src="images/proj_fin_visao-geral.webp" alt="Visão geral do Agente Financeiro B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 30% 0" />
+              <span class="pcard__badge"><span class="pulse"></span> Em construção</span>
               <span class="pcard__index">03</span>
             </div>
             <div class="pcard__body">
               <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Robôs de Automação</h3>
-              <p>A equipe dispara um robô pela tela, acompanha o status e recebe o relatório. A mesma fila atende cliques e
-                tarefas agendadas, com uma única lógica de execução.</p>
-              <ul class="chips"><li>Python</li><li>FastAPI</li><li>RQ</li><li>Playwright</li><li>SQLAlchemy</li></ul>
+              <h3>Agente Financeiro B.stories</h3>
+              <p>Automação financeira de quatro empresas com dois ERPs. Junta Linx, Bling, Mercado Livre, Mercado Pago, banco, boletos do e-mail e folha num só lugar, confere sozinho o que dá, aponta o risco antes de pagar (até boleto falso) e devolve as baixas aos ERPs com robôs.</p>
+              <ul class="pcard__stats">
+                <li><strong>4</strong> empresas</li>
+                <li><strong>2</strong> ERPs</li>
+                <li><strong>11</strong> rotinas automáticas</li>
+              </ul>
+              <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Redis + arq</li><li>Playwright</li><li>React</li><li>MCP</li><li>Coolify</li></ul>
+              <button type="button" class="pcard__more" data-open-project="financeiro">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
             </div>
           </article>
           <!-- 4 -->
@@ -777,6 +796,440 @@
     <span>Feito à mão com HTML, CSS, Canvas e GSAP — em algum lugar da Via Láctea</span>
     <a href="#top" class="magnetic" data-warp>Voltar à órbita inicial <i class="fa-solid fa-rocket"></i></a>
   </footer>
+
+  <!-- ============ DETALHES DO PROJETO: Operação B.stories ============ -->
+  <dialog class="pmodal" id="project-operacao" aria-labelledby="pm-operacao-title" data-lenis-prevent>
+    <div class="pmodal__inner">
+      <button type="button" class="pmodal__close" data-close-project aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+
+      <header class="pmodal__head">
+        <div class="pcard__meta"><span class="org" style="--hue: 345">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+        <h2 id="pm-operacao-title">Operação B.stories</h2>
+        <p class="pmodal__lead">Plataforma interna que funciona como um ERP complementar para uma rede de varejo de perfumaria e
+          beleza com quatro empresas e várias lojas físicas, além de venda em marketplaces. Ela junta numa só aplicação a
+          logística entre lojas e depósito, o estoque, os marketplaces, o SAC, as devoluções, o ponto eletrônico, as
+          comissões e o financeiro.</p>
+        <p>O sistema conversa com os ERPs da empresa (Bling e Linx Microvix), com o Mercado Livre e com o Mercado Pago por
+          API. Onde não existe API, usa robôs que operam o sistema como uma pessoa faria. O objetivo é tirar trabalho manual
+          e repetitivo das equipes de loja, operação e financeiro.</p>
+      </header>
+
+      <figure class="pmodal__shot">
+        <img src="images/proj_operacao.webp" alt="Tela inicial da plataforma Operação B.stories" width="1600" height="854" loading="lazy" decoding="async" />
+      </figure>
+
+      <ul class="pmodal__numbers">
+        <li><strong>1.000+</strong><span>commits desde maio de 2026</span></li>
+        <li><strong>35+</strong><span>funcionalidades especificadas antes de implementar</span></li>
+        <li><strong>~150</strong><span>migrações de banco</span></li>
+        <li><strong>~195</strong><span>arquivos de teste automatizado</span></li>
+        <li><strong>45+</strong><span>telas, com permissão por tela e por setor</span></li>
+      </ul>
+
+      <section class="pmodal__block">
+        <h3>Stack</h3>
+        <dl class="pmodal__stack">
+          <dt>Backend</dt><dd>Python 3.12, FastAPI, SQLAlchemy 2 (async), Alembic, Pydantic</dd>
+          <dt>Banco de dados</dt><dd>PostgreSQL 16</dd>
+          <dt>Fila, cache e tempo real</dt><dd>Redis 7 (Pub/Sub para Server-Sent Events, locks, rate limit), arq (fila de jobs)</dd>
+          <dt>Rotinas agendadas</dt><dd>APScheduler, croniter</dd>
+          <dt>Automação (RPA)</dt><dd>Playwright com Chromium headless, num serviço worker separado da API</dd>
+          <dt>Frontend</dt><dd>React 18, TypeScript 5, Vite 5, TailwindCSS 3, Zustand, React Router, dnd-kit</dd>
+          <dt>Testes</dt><dd>pytest, Vitest</dd>
+          <dt>Autenticação</dt><dd>JWT (access token em memória, refresh token em cookie httpOnly), permissões por tela, setor e grupo</dd>
+          <dt>Integrações</dt><dd>Bling API v3 (OAuth2), Linx Microvix (web service e robôs), Mercado Livre, Mercado Pago, Gmail, extratos OFX e XLSX, arquivos de pagamento bancário</dd>
+          <dt>Documentos</dt><dd>pandas e openpyxl (planilhas), ReportLab e pypdf (PDF), pyHanko (assinatura digital de PDF), segno (QR code), Pillow e pillow-heif (fotos)</dd>
+          <dt>IA</dt><dd>Servidor MCP próprio com OAuth 2.1 e PKCE: o Claude consulta dados do sistema em modo somente leitura</dd>
+          <dt>Infraestrutura</dt><dd>VPS com Coolify, Docker Compose, Traefik, Nginx</dd>
+        </dl>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Funcionalidades</h3>
+        <div class="pmodal__features">
+          <article>
+            <h4>Tarefas</h4>
+            <ul><li>Kanban de tarefas com arrastar e soltar, tarefas recorrentes por modelo e um BI de produtividade da equipe.</li></ul>
+          </article>
+          <article>
+            <h4>Operação (lojas e depósito)</h4>
+            <ul>
+              <li>Transferências das lojas para o depósito: pedido feito pela loja, bipagem dos produtos, conferência no escritório e baixa automática no ERP feita por robô.</li>
+              <li>Entrada e saída de estoque, também lançadas no ERP por robô.</li>
+              <li>Permutas e remanejamento de produtos entre lojas, com fluxo de aprovação e histórico.</li>
+              <li>Painel de supervisão das operações em andamento.</li>
+            </ul>
+          </article>
+          <article>
+            <h4>Estoque</h4>
+            <ul>
+              <li>Sincronização de estoque entre os dois ERPs (Linx → Bling).</li>
+              <li>Fechamento de vendas por fornecedor, extraído por robô.</li>
+              <li>Conferência de inventário com tratamento das divergências e acompanhamento das observações.</li>
+              <li>Cadastro único de produto e upload de leitura RFID.</li>
+            </ul>
+          </article>
+          <article>
+            <h4>Insumos</h4>
+            <ul><li>Catálogo de insumos, pedidos das lojas e análise ou aprovação desses pedidos.</li></ul>
+          </article>
+          <article>
+            <h4>SAC com fornecedores</h4>
+            <ul><li>Chamados para avaria ou falta de itens no recebimento, com acompanhamento até o desfecho.</li></ul>
+          </article>
+          <article>
+            <h4>Devoluções de marketplace</h4>
+            <ul><li>Registro das devoluções, triagem no depósito com foto do pacote e relatórios.</li></ul>
+          </article>
+          <article>
+            <h4>Marketplace</h4>
+            <ul>
+              <li>Painel de pedidos em aberto e de notas fiscais de saída.</li>
+              <li>Envios para o Mercado Livre Full em sete etapas: planejar o envio, conferir, criar o pedido no Mercado Livre, gerar as etiquetas para impressora térmica (Zebra), colar as etiquetas e transferir o estoque.</li>
+            </ul>
+          </article>
+          <article>
+            <h4>Brindes e provadores</h4>
+            <ul><li>Entrada por XML da nota fiscal, distribuição para as lojas, pedidos das lojas, recebimento, saída por bipagem, inventário e ajuste de estoque.</li></ul>
+          </article>
+          <article>
+            <h4>Ponto eletrônico</h4>
+            <ul><li>Batida de ponto com verificação de local, visão da equipe e administração.</li></ul>
+          </article>
+          <article>
+            <h4>Clientes</h4>
+            <ul><li>Base de clientes com filtros vindos do ERP e controle de fidelização.</li></ul>
+          </article>
+          <article>
+            <h4>Comissões e RH</h4>
+            <ul>
+              <li>Lançamento de vendas e comissões por vendedora, escala e fechamento do mês.</li>
+              <li>Painel de desempenho e tela "Minhas vendas" para cada vendedora.</li>
+              <li>Folha de pagamento da funcionária, com assinatura digital do documento.</li>
+            </ul>
+          </article>
+          <article class="pmodal__wide">
+            <h4>Financeiro (aplicação própria, para as quatro empresas)</h4>
+            <ul>
+              <li>Pagamentos: mesa de pagamentos e alertas de risco antes de pagar, incluindo a detecção de boletos falsos.</li>
+              <li>Banco: importação de extratos, conciliação automática e manual, baixa automática do contas a pagar a partir do extrato e lançamento de novas contas direto da linha do extrato.</li>
+              <li>Boletos: um robô lê os boletos que chegam no e-mail do financeiro, cruza cada um com a conta lançada no ERP, liga boletos às contas e gera o arquivo de pagamento em lote para o banco.</li>
+              <li>Folha: lançamento da folha de pagamento e do 13º salário no ERP por robô.</li>
+              <li>Cadastros: fornecedores homologados e condições comerciais (prazos e descontos).</li>
+              <li>Integrações: conciliação com o Linx, o Bling, o Mercado Livre e o Mercado Pago, com baixa automática de vendas e de recebíveis de cartão e cancelamento automático de pedidos reembolsados.</li>
+              <li>IA: o Claude se conecta ao Financeiro por um servidor MCP e responde perguntas sobre contas, boletos e alertas.</li>
+            </ul>
+          </article>
+          <article class="pmodal__wide">
+            <h4>Administração e infraestrutura</h4>
+            <ul>
+              <li>Usuários, lojas e permissões por tela.</li>
+              <li>Central de notificações, com aviso por e-mail.</li>
+              <li>Painel "Saúde das rotinas", que mostra se cada job agendado rodou e se deu erro.</li>
+              <li>Mapeamento entre lojas e marketplaces e configuração da integração com o ERP.</li>
+              <li>Login único com a central de ajuda da empresa (site de procedimentos feito em Astro).</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Destaques técnicos</h3>
+        <ul class="pmodal__highlights">
+          <li><strong>Robôs onde não há API.</strong> Parte do ERP só funciona pela interface web. Os robôs Playwright rodam num serviço separado e consomem uma fila no Redis. Assim a API fica leve e cada execução deixa registro, pode ser repetida e tem um modo de teste.</li>
+          <li><strong>Tempo real.</strong> Telas de execução e notificações recebem atualizações por Server-Sent Events alimentados por Redis Pub/Sub.</li>
+          <li><strong>Conciliação financeira.</strong> O sistema normaliza extratos de bancos diferentes e cruza cada lançamento com as contas dos dois ERPs e dos marketplaces, com regras para juros, transferências entre empresas do grupo e pagamentos em lote.</li>
+          <li><strong>Segurança.</strong> Tokens de curta duração, refresh em cookie httpOnly, rate limit, permissões granulares e conexão com a IA autenticada por OAuth 2.1 com PKCE, em modo somente leitura.</li>
+          <li><strong>Processo.</strong> Cada funcionalidade nasce de uma especificação escrita (spec, plano e tarefas) antes do código e chega à produção por pull request e deploy automático no Coolify.</li>
+        </ul>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- ============ DETALHES DO PROJETO: Selo de Autenticidade ============ -->
+  <dialog class="pmodal" id="project-selo" aria-labelledby="pm-selo-title" data-lenis-prevent>
+    <div class="pmodal__inner">
+      <button type="button" class="pmodal__close" data-close-project aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+
+      <header class="pmodal__head">
+        <div class="pcard__meta"><span class="org" style="--hue: 40">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+        <h2 id="pm-selo-title">Selo de Autenticidade B.stories</h2>
+        <p class="pmodal__lead">Plataforma de autenticidade e relacionamento pós-venda de uma rede de varejo de perfumaria e beleza.
+          Ela transforma cada compra, feita no site, nos marketplaces (Mercado Livre e outros) ou na loja física, num cliente
+          cadastrado e com motivo para voltar a comprar.</p>
+        <p>Todo pedido sai com a mesma etiqueta: um QR Code com a chamada "Garanta o seu selo de autenticidade". O cliente
+          escaneia, informa os dados e o número da nota fiscal. O sistema encontra a compra no ERP e confirma que ela pertence
+          àquele CPF. A partir daí o cliente aprende a conferir o selo de autenticidade do produto e entra numa jornada
+          gamificada de cupons que leva de volta ao site.</p>
+        <p>Nas lojas físicas, um QR no balcão faz o cadastro do cliente, que depois é levado automaticamente para o ERP das
+          lojas. Está no ar desde outubro de 2026, num subdomínio próprio da empresa.</p>
+      </header>
+
+      <div class="pmodal__gallery">
+        <figure><img src="images/proj_selo_roleta.webp" alt="Roleta de prêmios" width="800" height="1005" loading="lazy" decoding="async" /><figcaption>Roleta de prêmios</figcaption></figure>
+        <figure><img src="images/proj_selo_inicio.webp" alt="Recompra e missões" width="800" height="1005" loading="lazy" decoding="async" /><figcaption>Recompra e missões</figcaption></figure>
+        <figure><img src="images/proj_selo_raspadinha.webp" alt="Raspadinha" width="800" height="1005" loading="lazy" decoding="async" /><figcaption>Raspadinha</figcaption></figure>
+        <figure><img src="images/proj_selo_cofre.webp" alt="Cofre de descontos" width="800" height="1005" loading="lazy" decoding="async" /><figcaption>Cofre de descontos</figcaption></figure>
+      </div>
+
+      <ul class="pmodal__numbers">
+        <li><strong>38</strong><span>commits e 14 pull requests entre outubro e novembro de 2026</span></li>
+        <li><strong>7</strong><span>migrações de banco</span></li>
+        <li><strong>3</strong><span>sistemas integrados: Bling, Linx Microvix e o sistema interno de operação</span></li>
+        <li><strong>100%</strong><span>das lojas do ERP: site, marketplaces e lojas físicas</span></li>
+      </ul>
+
+      <section class="pmodal__block">
+        <h3>Stack</h3>
+        <dl class="pmodal__stack">
+          <dt>Aplicação</dt><dd>Next.js 16 (App Router, Server Components, Route Handlers), React 19, TypeScript 5</dd>
+          <dt>Estilo</dt><dd>Tailwind CSS 4</dd>
+          <dt>Banco de dados</dt><dd>PostgreSQL, acessado com postgres (postgres.js) e migrações SQL próprias, aplicadas a cada deploy</dd>
+          <dt>Integrações</dt><dd>Bling API v3 (OAuth2, só leitura: pedidos, notas fiscais e produtos), API de clientes da Linx Microvix</dd>
+          <dt>Geração de arquivos</dt><dd>qrcode (QR Codes de balcão e etiquetas), ExcelJS (planilha de importação no modelo da Linx)</dd>
+          <dt>Segurança</dt><dd>Sessão em cookie assinado com HMAC, criptografia AES-256-GCM dos tokens do ERP, limite de tentativas por IP, API do robô protegida por token</dd>
+          <dt>Infraestrutura</dt><dd>Docker (Next.js standalone), VPS com Coolify, DNS e proxy na Cloudflare</dd>
+        </dl>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Funcionalidades</h3>
+        <div class="pmodal__features">
+          <article class="pmodal__wide">
+            <h4>Selo de autenticidade (pós-venda)</h4>
+            <ul>
+              <li>Um QR Code para todos os pedidos: a expedição não precisa gerar nem imprimir etiqueta por pedido.</li>
+              <li>Cadastro com validação da compra: o cliente informa celular, e-mail, CPF e o número da nota fiscal ou do pedido do site. O sistema busca a nota no Bling, em qualquer loja (site ou marketplace), e só libera se o CPF bater com o da nota.</li>
+              <li>Compra importada da nota: os produtos comprados entram pelo código do item. As notas de marketplace não trazem celular nem e-mail, e o cadastro completa esses dados.</li>
+              <li>Uma compra, um dono: o primeiro cliente que usa a nota fica como dono dela. Quem voltar com a mesma nota vê os prêmios desse dono.</li>
+              <li>Guia do selo: uma tela ensina o cliente a conferir o selo de autenticidade que vem no produto.</li>
+            </ul>
+          </article>
+          <article class="pmodal__wide">
+            <h4>Recompra e gamificação</h4>
+            <ul>
+              <li>Recompra em destaque: cada compra guarda o link da página exata do produto no site. Quando não há correspondência exata no catálogo, o link cai na busca por marca e linha. O botão de recompra fica no topo e numa barra fixa em todas as telas.</li>
+              <li>Roleta de prêmios: o sorteio é feito no servidor, por peso, com um giro por cliente. Toda fatia é um prêmio real, como pede o Código de Defesa do Consumidor.</li>
+              <li>Cupom que sobe de nível: cada cliente tem um único cupom. A roleta define o nível inicial (10%, 12% ou 15%) e cada missão concluída sobe um nível, até 20%.</li>
+              <li>Missões: cofre de descontos, raspadinha, quiz olfativo e indique e ganhe.</li>
+              <li>Clube VIP, atendimento e redes sociais, na mesma identidade visual da página de links da marca.</li>
+            </ul>
+          </article>
+          <article>
+            <h4>Pós-venda e SAC</h4>
+            <ul><li>"Algum problema com o produto?": leva o cliente ao SAC do fornecedor da marca, a partir de uma tabela de contatos por marca importada de planilha.</li></ul>
+          </article>
+          <article>
+            <h4>Cadastro na loja física</h4>
+            <ul>
+              <li>QR de balcão por loja, impresso pelo painel administrativo.</li>
+              <li>Formulário de cadastro: nome, celular, e-mail e CPF, com o aceite obrigatório de uso dos dados (a versão do texto aceito fica guardada) e o aceite opcional de promoções.</li>
+              <li>Cupom de aniversário: quem aceita promoções informa a data de nascimento e ganha 20% no mês do aniversário. Menores de 18 anos ficam sem o aceite de promoções.</li>
+              <li>Base única de clientes: o CPF é a chave do cliente, compartilhada entre o site, os marketplaces e a loja física.</li>
+            </ul>
+          </article>
+          <article class="pmodal__wide">
+            <h4>Integração com o ERP das lojas (Linx)</h4>
+            <ul>
+              <li>Conferência antes de importar: para cada loja, o sistema consulta cada CPF pendente na API da Linx. Cliente novo vai inteiro para a importação. Cliente que já existe só completa os dados que estão vazios lá, sem sobrescrever o nome. Cliente já completo fica de fora.</li>
+              <li>Planilha no modelo oficial da Linx: os 66 cabeçalhos do modelo de importação de clientes, com cada linha gerada guardada para auditoria.</li>
+              <li>Conferência depois de importar: cada cliente é buscado de novo e marcado como "gravado" ou "falhou", com o motivo. Há opções para reenviar as falhas ou devolver o lote inteiro para a fila.</li>
+              <li>API para o robô: endpoints protegidos por token permitem que o robô do sistema interno de operação faça sozinho todo o ciclo (gerar o lote, baixar a planilha, importar na Linx e conferir) e tente de novo no dia seguinte se a Linx falhar.</li>
+            </ul>
+          </article>
+          <article class="pmodal__wide">
+            <h4>Painel administrativo</h4>
+            <ul><li>Etiquetas de teste por pedido, QR Codes das lojas, lotes de clientes para a Linx e autorização do app no Bling (OAuth).</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Destaques técnicos</h3>
+        <ul class="pmodal__highlights">
+          <li><strong>Segurança contra adivinhação de nota.</strong> O número da nota fiscal é sequencial, então a compra só abre com o CPF ou CNPJ que está na nota. A mensagem de erro não revela se a nota existe, e um limitador bloqueia o IP depois de 8 tentativas erradas em 15 minutos. Isso também poupa o limite de chamadas do Bling.</li>
+          <li><strong>Resiliência na integração.</strong> As chamadas ao Bling são repetidas quando há limite de requisições ou erro do servidor. Quando a loja virtual bloqueia o acesso do servidor, a busca do produto cai para marca e linha.</li>
+          <li><strong>Sessão sem login.</strong> O cliente não cria senha. A sessão é um cookie assinado com HMAC, um por compra, e os links da jornada só abrem com essa sessão.</li>
+          <li><strong>Dados sensíveis protegidos.</strong> Os tokens OAuth do ERP ficam criptografados com AES-256-GCM, e o acesso às tabelas é restrito.</li>
+          <li><strong>Privacidade (LGPD).</strong> Aceite explícito de uso dos dados com a versão do texto guardada, aceite de promoções separado e regra própria para menores de idade.</li>
+          <li><strong>Processo.</strong> Escopo escrito numa especificação revisada com a direção da empresa, entregas pequenas por pull request e deploy automático no Coolify com as migrações rodando a cada publicação.</li>
+        </ul>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- ============ DETALHES DO PROJETO: Agente Financeiro ============ -->
+  <dialog class="pmodal" id="project-financeiro" aria-labelledby="pm-fin-title" data-lenis-prevent>
+    <div class="pmodal__inner">
+      <button type="button" class="pmodal__close" data-close-project aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+
+      <header class="pmodal__head">
+        <div class="pcard__meta"><span class="org" style="--hue: 150">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+        <h2 id="pm-fin-title">Agente Financeiro B.stories</h2>
+        <p class="pmodal__status"><span class="pulse"></span> Em construção: boa parte já roda em produção todos os dias; algumas etapas ainda estão em modo de teste ou no planejamento.</p>
+        <p class="pmodal__lead">Automação da gestão financeira de um grupo de varejo de perfumaria e beleza com quatro empresas. O dinheiro dessas empresas passa por dois ERPs diferentes (Linx Microvix em três delas e Bling na quarta), pelo Mercado Livre e pelo Mercado Pago, pelas contas no banco, pelos boletos que chegam por e-mail, pela folha de pagamento e pelas guias de impostos.</p>
+        <p>Antes, cada uma dessas fontes era conferida à mão, em telas separadas. O objetivo é juntar tudo num só lugar, conferir sozinho o que dá para conferir, apontar o risco antes de pagar e devolver para os ERPs as baixas já conferidas, com telas simples, pensadas para quem trabalha no financeiro.</p>
+        <p>O Financeiro é um aplicativo próprio, aberto em aba separada dentro da Operação B.stories, com o mesmo login e as mesmas permissões da plataforma, mas com visual, menu e rotinas próprios.</p>
+      </header>
+
+      <figure class="pmodal__shot">
+        <img src="images/proj_fin_visao-geral.webp" alt="Visão geral" width="1400" height="875" loading="lazy" decoding="async" />
+      </figure>
+
+      <ul class="pmodal__numbers">
+        <li><strong>4</strong><span>empresas com dinheiro passando por dois ERPs</span></li>
+        <li><strong>7</strong><span>fontes lidas: Linx, Bling, Mercado Livre, Mercado Pago, banco, Gmail e folha</span></li>
+        <li><strong>11</strong><span>rotinas automáticas, com painel de saúde</span></li>
+        <li><strong>15</strong><span>telas pensadas para quem trabalha no financeiro</span></li>
+      </ul>
+
+      <section class="pmodal__block">
+        <h3>O problema</h3>
+        <ul class="pmodal__highlights">
+          <li><strong>Dois ERPs para quatro empresas:</strong> as contas a pagar e a receber ficam no Linx (três empresas) e no Bling (uma empresa), com modelos de dados diferentes.</li>
+          <li><strong>Marketplace:</strong> as vendas do Mercado Livre entram no Bling, mas o dinheiro cai no Mercado Pago dias depois, já com as taxas descontadas. Alguém precisava cruzar venda por venda para dar baixa.</li>
+          <li><strong>Banco:</strong> cada saída do extrato precisa ser ligada à conta que ela pagou, nos dois ERPs.</li>
+          <li><strong>Boletos por e-mail:</strong> os fornecedores mandam boletos para a caixa do financeiro, cada um num formato. Também chegam boletos falsos (golpe).</li>
+          <li><strong>Folha:</strong> a contabilidade manda a folha por e-mail e ela precisa ser lançada no Linx, pessoa por pessoa.</li>
+          <li><strong>Impostos:</strong> DARF, DAS, guias da Sefaz e outras chegam como PDF, sem CNPJ de beneficiário, e precisam ser identificadas e ligadas à conta certa.</li>
+          <li><strong>Transferências entre as empresas do grupo:</strong> uma empresa paga a outra, e as duas pontas precisam bater.</li>
+        </ul>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Como está arquitetado</h3>
+        <p class="pmodal__flow">O caminho do dinheiro organiza o sistema e o menu em quatro passos: <strong>chegou → conferir → pagar → bater com o banco</strong></p>
+        <div class="pmodal__features">
+          <article class="pmodal__wide">
+            <h4>1. Conectores que só leem</h4>
+            <ul>
+              <li>Linx: API de saída (faturas, movimentos, devoluções, fornecedores), lida aos poucos, por data de alteração.</li>
+              <li>Bling: API v3, com controle do limite de chamadas.</li>
+              <li>Mercado Pago e Mercado Livre: pagamentos, taxas, valor líquido, data de liberação, pedidos e pacotes.</li>
+              <li>Banco: extrato em OFX e em XLSX para os períodos antigos, sem duplicar ao importar os dois. O comprovante em PDF do pagamento em lote separa o débito único em pagamentos individuais.</li>
+              <li>Gmail: lê a caixa do financeiro com uma conta de serviço e segue a cadeia e-mail → PDF → boleto ou guia → conta.</li>
+              <li>Folha: lê o pacote que a contabilidade manda por e-mail (extrato mensal, recibos de VT e VR, PDFs do 13º).</li>
+            </ul>
+          </article>
+          <article>
+            <h4>2. Um modelo único de conta</h4>
+            <ul>
+              <li>Regras de normalização transformam o que vem de cada fonte numa conta única (empresa, origem, fornecedor ou cliente, valor, vencimento, situação).</li>
+              <li>As telas, o resumo semanal e a conexão com o Claude usam a mesma camada de consulta, então o número é o mesmo em todo lugar.</li>
+            </ul>
+          </article>
+          <article class="pmodal__wide">
+            <h4>3. Cruzamentos e regras</h4>
+            <ul>
+              <li>Boleto × conta a pagar: mesma empresa, mesmo fornecedor (pelo CNPJ ou pela conta bancária), mesmo valor e vencimento próximo.</li>
+              <li>Extrato × contas: cada saída do banco é proposta como baixa da conta que ela pagou, com regras para juros de atraso, pagamentos em lote e transferências entre as empresas do grupo.</li>
+              <li>Venda × pagamento: venda do Mercado Livre no Bling × dinheiro liberado no Mercado Pago.</li>
+              <li>Alertas antes de pagar: falta de nota de entrada, devolução já emitida, possível duplicidade, boleto sem conta, beneficiário diferente, valor diferente, conta já paga, remetente novo, folha parada.</li>
+              <li>Detecção de golpe: vencimento ou valor impresso diferente da linha digitável, banco que o fornecedor não usa ou remetente fora dos domínios conhecidos do fornecedor. O resultado é o alerta "Possível golpe: não pagar".</li>
+            </ul>
+          </article>
+          <article>
+            <h4>4. Escritas controladas de volta nos ERPs</h4>
+            <ul>
+              <li>Onde há API, ela é usada (Bling). Onde não há, robôs Playwright operam a tela do Linx e do Bling numa fila separada.</li>
+              <li>Antes de gravar, cada robô relê a tela (fatura, valor, conta, data) e confere de novo depois. Se cair no meio, a operação fica marcada como incerta e é verificada antes de qualquer nova tentativa, sem repetir às cegas.</li>
+              <li>O pagamento continua com uma pessoa: o sistema monta o arquivo de pagamento do banco por empresa e por período, e alguém sobe esse arquivo e aprova no internet banking.</li>
+            </ul>
+          </article>
+          <article>
+            <h4>Impostos</h4>
+            <ul>
+              <li>Identificação: a linha digitável começando com 8 indica guia de arrecadação.</li>
+              <li>Nome do órgão: o sistema lê o texto do PDF e reconhece DAS, DARF, GPS/INSS, DAE do eSocial, FGTS, GNRE, Sefaz de cada estado, prefeituras e concessionárias. Quando não acha, usa o segmento do código de barras.</li>
+              <li>Ligação com a conta: pela empresa, pelo valor exato em aberto e pelo vencimento. Uma conta só é ligada direto; mais de uma, ou nenhuma, vai para conferência.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Rotinas automáticas (horário de Brasília)</h3>
+        <dl class="pmodal__stack">
+          <dt>A cada 15 min em horário comercial</dt><dd>Lê as contas do Linx e do Bling</dd>
+          <dt>A cada 30 min, em dia útil, das 7h às 20h</dt><dd>Lê os boletos e as guias que chegaram no e-mail e os e-mails da folha</dd>
+          <dt>A cada hora</dt><dd>Lê os pagamentos do Mercado Pago</dd>
+          <dt>Todo dia, 6h30</dt><dd>Cria no Bling as contas a receber das vendas do Mercado Livre Full, que a integração não cria</dd>
+          <dt>Todo dia, 7h30</dt><dd>Põe na fila do robô do Linx as baixas das transferências entre as empresas do grupo</dd>
+          <dt>Dias úteis, a cada 30 min, das 8h às 14h30</dt><dd>Dá baixa no Bling das vendas cujo dinheiro já foi liberado no Mercado Pago</dd>
+          <dt>Dias úteis, 8h10</dt><dd>Monta as propostas de baixa do extrato × contas a pagar</dd>
+          <dt>Dias úteis, 9h10</dt><dd>Põe na fila do robô o cancelamento no Bling das vendas reembolsadas</dd>
+          <dt>Dias úteis, 15h</dt><dd>Lista o que a baixa automática deixou de fora</dd>
+          <dt>Segunda, 8h</dt><dd>Resumo semanal por e-mail: o que vence nas próximas 4 semanas, o que está vencido e os alertas</dd>
+          <dt>A cada 2 min</dt><dd>Retoma as filas de baixa interrompidas por um deploy</dd>
+        </dl>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Segurança e controle</h3>
+        <ul class="pmodal__highlights">
+          <li><strong>O sistema não paga.</strong> Ele organiza, confere e avisa. A aprovação do pagamento fica com uma pessoa, no banco.</li>
+          <li><strong>Modo teste nos robôs.</strong> O robô preenche a tela do ERP e clica em "Cancelar", sem gravar. Cada robô novo começa assim.</li>
+          <li><strong>Aprovação humana nos pontos sensíveis.</strong> Propostas de baixa pelo extrato (valor diferente nunca é aprovado sozinho), lançamento da folha e do 13º no Linx, autorizar um beneficiário novo e subir o arquivo no banco.</li>
+          <li><strong>Uma baixa por conta.</strong> Um índice único no banco de dados impede duas baixas ativas da mesma conta.</li>
+          <li><strong>Credenciais criptografadas</strong> e permissão por tela para cada pessoa.</li>
+          <li><strong>IA só de leitura.</strong> O Claude se conecta por um servidor MCP com OAuth 2.1, por pessoa, com as mesmas permissões das telas, numa transação somente leitura. Ele consulta contas, alertas e boletos para explicar e resumir, mas não paga, não baixa e não altera nada. Cada consulta fica registrada.</li>
+        </ul>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Telas</h3>
+        <p class="pmodal__note">Prints de um ambiente local de demonstração. Valores, CNPJs, linhas digitáveis, telefones, e-mails e contas bancárias estão ocultos.</p>
+        <div class="pmodal__gallery pmodal__gallery--wide">
+          <figure><a href="images/proj_fin_visao-geral.webp" target="_blank" rel="noopener"><img src="images/proj_fin_visao-geral.webp" alt="Visão geral" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Visão geral</figcaption></figure>
+          <figure><a href="images/proj_fin_mesa-de-pagamentos.webp" target="_blank" rel="noopener"><img src="images/proj_fin_mesa-de-pagamentos.webp" alt="Mesa de pagamentos" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Mesa de pagamentos</figcaption></figure>
+          <figure><a href="images/proj_fin_alertas.webp" target="_blank" rel="noopener"><img src="images/proj_fin_alertas.webp" alt="Alertas antes de pagar" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Alertas antes de pagar</figcaption></figure>
+          <figure><a href="images/proj_fin_conciliacao.webp" target="_blank" rel="noopener"><img src="images/proj_fin_conciliacao.webp" alt="Conciliação manual" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Conciliação manual</figcaption></figure>
+          <figure><a href="images/proj_fin_boletos-recebidos.webp" target="_blank" rel="noopener"><img src="images/proj_fin_boletos-recebidos.webp" alt="Boletos recebidos" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Boletos recebidos</figcaption></figure>
+          <figure><a href="images/proj_fin_claude.webp" target="_blank" rel="noopener"><img src="images/proj_fin_claude.webp" alt="Conexões com o Claude" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Conexões com o Claude</figcaption></figure>
+        </div>
+        <p class="pmodal__note pmodal__note--lock"><i class="fa-solid fa-lock"></i> <span>Mais 9 telas ficam fechadas: têm dados internos da empresa.</span></p>
+        <div class="pmodal__gallery pmodal__gallery--locked">
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_fin_locked_extrato.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Extrato bancário</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_fin_locked_folha.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Folha de pagamento</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_fin_locked_contas.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Contas a pagar e a receber</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_fin_locked_ligar-boletos.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Ligar boletos às contas</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_fin_locked_guia-de-boletos.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Guia de boletos</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_fin_locked_fornecedores.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Fornecedores homologados</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_fin_locked_linx.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Linx</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_fin_locked_bling.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Bling</figcaption></figure>
+          <figure class="is-locked"><div class="pmodal__lockshot"><img src="images/proj_fin_locked_mercado-livre.webp" alt="" width="360" height="225" loading="lazy" decoding="async" /><i class="fa-solid fa-lock" aria-hidden="true"></i></div><figcaption>Mercado Livre</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>Stack</h3>
+        <dl class="pmodal__stack">
+          <dt>Backend</dt><dd>Python 3.12, FastAPI, SQLAlchemy 2 (async), Alembic, Pydantic</dd>
+          <dt>Banco e fila</dt><dd>PostgreSQL 16, Redis 7 (fila dos robôs com arq)</dd>
+          <dt>Rotinas</dt><dd>APScheduler e laços assíncronos, com painel de saúde</dd>
+          <dt>Robôs</dt><dd>Playwright (Chromium headless) num serviço separado</dd>
+          <dt>Leitura de documentos</dt><dd>pypdf (boletos, guias e folha), pandas e openpyxl (planilhas), parser OFX próprio</dd>
+          <dt>Integrações</dt><dd>Linx Microvix, Bling API v3, Mercado Livre, Mercado Pago, Gmail API, arquivos de pagamento do banco</dd>
+          <dt>Frontend</dt><dd>React 18, TypeScript, Vite, TailwindCSS</dd>
+          <dt>IA</dt><dd>Servidor MCP próprio com OAuth 2.1 e PKCE, somente leitura</dd>
+          <dt>Infra</dt><dd>Docker, VPS com Coolify</dd>
+          <dt>Processo</dt><dd>Specs escritas antes do código (fundação, conciliação, boletos, folha, baixas, extrato, 13º, assinatura da folha), PRs pequenos e testes automatizados</dd>
+        </dl>
+      </section>
+
+      <section class="pmodal__block">
+        <h3>O que ainda está em construção</h3>
+        <ul class="pmodal__highlights">
+          <li>Baixas no Linx pelo extrato: o robô roda em modo teste. Falta a primeira baixa real acompanhada e depois o atraso acumulado.</li>
+          <li>Cartões (Getnet e Stone): a conciliação dos recebíveis está em andamento e depende da tabela de taxas do contrato.</li>
+          <li>Folha e 13º pelo robô: a primeira folha real lançada pelo robô e a criação real das contas do 13º estão previstas para o próximo fechamento.</li>
+          <li>Folha assinada pela funcionária: falta a etapa final de testes antes de liberar.</li>
+          <li>Impostos: o pagamento das guias pelo arquivo do banco ainda não existe, nem a previsão do imposto a pagar contra a guia que chegou e o pacote para a contabilidade.</li>
+          <li>Próximas fases: fluxo de caixa projetado, DRE e plano de contas, e integração direta com a API do banco (hoje a troca é por arquivo).</li>
+        </ul>
+      </section>
+    </div>
+  </dialog>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

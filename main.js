@@ -1366,6 +1366,29 @@
       wide.addEventListener ? wide.addEventListener("change", onWide) : wide.addListener(onWide);
     }
 
+    /* ---------- janela de detalhes dos projetos (<dialog>) ---------- */
+    $$("[data-open-project]").forEach((btn) => {
+      const dlg = document.getElementById("project-" + btn.dataset.openProject);
+      if (!dlg || typeof dlg.showModal !== "function") return;
+      btn.addEventListener("click", () => {
+        dlg.showModal();
+        dlg.scrollTop = 0;
+        document.documentElement.classList.add("modal-open");
+        if (lenisInstance) lenisInstance.stop();
+      });
+      // clique no fundo escuro (fora da caixa) fecha
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+      $$("[data-close-project]", dlg).forEach((b) => b.addEventListener("click", () => dlg.close()));
+      // "close" cobre o botão, o Esc e o clique fora
+      dlg.addEventListener("close", () => {
+        document.documentElement.classList.remove("modal-open");
+        if (lenisInstance && !isOpen()) lenisInstance.start();
+        btn.focus({ preventScroll: true });
+      });
+    });
+
     const movePill = (a) => {
       if (!a) { pill.style.opacity = 0; return; }
       pill.style.left = a.offsetLeft + "px";
