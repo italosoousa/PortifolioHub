@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://italomadeira.com.br/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://italomadeira.com.br/?lang=en" />
+  </url>
+  <url>
+    <loc>https://italomadeira.com.br/?lang=en</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://italomadeira.com.br/?lang=en" />
+  </url>
+</urlset>
