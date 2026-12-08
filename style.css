@@ -3331,45 +3331,70 @@ body.is-loading .nav__actions > * {
 }
 
 /* =========================================================
-   Mascote (a logo): pelo preto, rosto branco, o mesmo do app de finanças.
-   Sobre o fundo preto, um contorno claro fino desenha a silhueta.
+   Mascote (a logo): pelo preto com volume, rosto branco.
+   Formas e gradientes vêm do mascote.js; a animação é toda em JS
+   (molas e física), aqui só cores e acabamento.
    ========================================================= */
 .mascote {
-  --mascote-pelo: #0a0a0f;
-  --mascote-cara: #f4f1ea;
-  --mascote-traco: #0a0a0f;
-  --mascote-contorno: rgba(244, 241, 234, 0.34);
+  --mascote-borda: url(#m-borda);
   display: block;
   flex: none;
   overflow: visible;
+  shape-rendering: geometricPrecision;
 }
 
-.mascote__tudo {
-  filter: drop-shadow(1px 0 0 var(--mascote-contorno)) drop-shadow(-1px 0 0 var(--mascote-contorno))
-    drop-shadow(0 1px 0 var(--mascote-contorno)) drop-shadow(0 -1px 0 var(--mascote-contorno));
+.mascote__pelo {
+  fill: url(#m-pelo);
+  stroke: var(--mascote-borda);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
 }
 
-.mascote__pelo { fill: var(--mascote-pelo); }
-.mascote__cara { fill: var(--mascote-cara); }
-.mascote__olho,
-.mascote__cheio { fill: var(--mascote-traco); }
+.mascote__membro,
+.mascote__pe {
+  fill: url(#m-membro);
+  stroke: var(--mascote-borda);
+  stroke-width: 1.4;
+}
 
-.mascote__braco {
+.mascote__contraluz {
   fill: none;
-  stroke: var(--mascote-contorno);
-  stroke-width: 3.5;
+  stroke: url(#m-contraluz);
+  stroke-width: 2.2;
+}
+
+.nav__mono .mascote__contraluz { display: none; }
+
+.mascote__brilho { fill: url(#m-brilho); }
+
+.mascote__musculo {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.13);
+  stroke-width: 2.2;
   stroke-linecap: round;
 }
 
+.mascote__cara {
+  fill: url(#m-cara);
+  stroke: rgba(0, 0, 0, 0.18);
+  stroke-width: 1;
+}
+
+.mascote__reflexo { fill: #fff; }
+.mascote__reflexo--2 { opacity: 0.7; }
+.mascote__boca { fill: #1a0f14; }
+.mascote__dentes { fill: #f6f3ec; }
+
 .mascote__traco {
   fill: none;
-  stroke: var(--mascote-traco);
-  stroke-width: 4.5;
+  stroke: #16161c;
+  stroke-width: 4.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.mascote__bochecha { fill: #fb7185; opacity: 0.45; }
+.mascote__traco--fino { stroke-width: 3.4; }
+.mascote__traco--sobrancelha { stroke-width: 5.6; }
 
 .mascote__zzz {
   font-family: var(--mono);
@@ -3378,80 +3403,20 @@ body.is-loading .nav__actions > * {
   fill: var(--muted);
 }
 
-.mascote__olho,
-.mascote__corpo,
-.mascote__cabelo,
-.mascote__tudo,
-.mascote__zzz text {
-  transform-box: fill-box;
-}
-
-.mascote__olho {
-  transform-origin: center;
-  transition: transform 0.08s ease-in;
-}
-
-.mascote.is-piscando .mascote__olho { transform: scaleY(0.08); }
-
-.mascote__olhos,
-.mascote__rosto { transition: transform 0.35s var(--ease); }
-
-@keyframes mascote-respira {
-  0%, 100% { transform: scale(1, 1); }
-  50% { transform: scale(1.018, 1.03); }
-}
-
-@keyframes mascote-cabelo {
-  0%, 100% { transform: rotate(0deg); }
-  30% { transform: rotate(-3deg); }
-  60% { transform: rotate(2.5deg); }
-}
-
-@keyframes mascote-pulo {
-  0% { transform: translateY(0) scale(1, 1); }
-  18% { transform: translateY(0) scale(1.08, 0.88); }
-  45% { transform: translateY(-22%) scale(0.94, 1.08); }
-  70% { transform: translateY(0) scale(1.06, 0.92); }
-  85% { transform: translateY(-3%) scale(0.98, 1.02); }
-  100% { transform: translateY(0) scale(1, 1); }
-}
-
-@keyframes mascote-saltita {
-  0%, 100% { transform: translateY(0) scale(1.04, 0.94); }
-  50% { transform: translateY(-14%) scale(0.97, 1.04); }
-}
+.mascote__zzz text { transform-box: fill-box; }
 
 @keyframes mascote-zzz {
-  0% { opacity: 0; transform: translate(0, 6px); }
+  0% { opacity: 0; transform: translate(0, 6px) scale(0.8); }
   30% { opacity: 1; }
-  100% { opacity: 0; transform: translate(8px, -14px); }
+  100% { opacity: 0; transform: translate(9px, -16px) scale(1.1); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mascote__corpo {
-    transform-origin: 50% 100%;
-    animation: mascote-respira 3.8s ease-in-out infinite;
-  }
-
-  .mascote__cabelo {
-    transform-origin: 50% 100%;
-    animation: mascote-cabelo 5.5s ease-in-out infinite;
-  }
-
-  .mascote--dormindo .mascote__corpo { animation-duration: 5.5s; }
-
-  .mascote__tudo { transform-origin: 50% 100%; }
-
-  .mascote.is-pulando .mascote__tudo { animation: mascote-pulo 0.7s var(--ease); }
-
-  .mascote__zzz text { animation: mascote-zzz 2.6s ease-out infinite; }
-  .mascote__zzz text + text { animation-delay: 1.3s; }
-
-  /* no preloader ele saltita no centro da órbita */
-  .preloader__planet--mascote .mascote__tudo {
-    animation: mascote-saltita 0.62s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  }
+  .mascote__zzz text { animation: mascote-zzz 2.8s ease-out infinite; }
+  .mascote__zzz text + text { animation-delay: 1.4s; }
 }
+
+.mascote.is-tocavel { cursor: pointer; }
 
 /* Menu: o círculo branco com o bicho preto, como a logo original. */
 .nav__mono[data-mascote] {
@@ -3460,12 +3425,10 @@ body.is-loading .nav__actions > * {
 }
 
 .nav__mono .mascote {
-  --mascote-contorno: transparent;
-  margin-bottom: -3px;
+  --mascote-borda: rgba(255, 255, 255, 0.12);
+  margin-bottom: -4px;
 }
 
-.nav__mono .mascote__cara { fill: #fff; }
-.nav__mono .mascote__braco { stroke: #fff; }
 
 /* Preloader: o mascote no lugar do planeta. */
 .preloader__planet--mascote {
@@ -3527,7 +3490,7 @@ body.is-loading .nav__actions > * {
 .guia__balao {
   position: relative;
   max-width: 230px;
-  margin-bottom: 44px;
+  margin-bottom: 60px;
   padding: 10px 14px;
   border-radius: 16px 16px 4px 16px;
   border: 1px solid var(--border-2);
@@ -3559,52 +3522,16 @@ body.is-loading .nav__actions > * {
 
 @media (max-width: 720px) {
   .guia .mascote {
-    width: 52px;
-    height: 49px;
+    width: 76px;
+    height: 65px;
   }
 
   .guia__balao {
     max-width: 180px;
-    margin-bottom: 34px;
+    margin-bottom: 44px;
     font-size: 12.5px;
   }
 }
 
 .reduced .guia { transition: none; }
 
-/* Aceno: o braço direito sobe do ombro e balança. Fica escondido parado. */
-.mascote__aceno {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 18%;
-}
-
-.mascote__dedos {
-  fill: none;
-  stroke: var(--mascote-contorno);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-@keyframes mascote-aceno {
-  0% { opacity: 1; transform: rotate(0deg); }
-  18% { transform: rotate(-150deg); }
-  30% { transform: rotate(-118deg); }
-  42% { transform: rotate(-150deg); }
-  54% { transform: rotate(-118deg); }
-  66% { transform: rotate(-150deg); }
-  88% { opacity: 1; transform: rotate(0deg); }
-  100% { opacity: 0; transform: rotate(0deg); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mascote.is-acenando .mascote__aceno {
-    animation: mascote-aceno 1.9s var(--ease);
-  }
-
-  /* enquanto acena, o braço direito sai do lugar */
-  .mascote.is-acenando .mascote__braco:last-of-type {
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-}
