@@ -3089,3 +3089,245 @@ body.is-loading .nav {
   object-fit: cover;
   object-position: top;
 }
+
+/* =========================================================
+   Mascote (a logo): pelo preto, rosto branco, o mesmo do app de finanças.
+   Sobre o fundo preto, um contorno claro fino desenha a silhueta.
+   ========================================================= */
+.mascote {
+  --mascote-pelo: #0a0a0f;
+  --mascote-cara: #f4f1ea;
+  --mascote-traco: #0a0a0f;
+  --mascote-contorno: rgba(244, 241, 234, 0.34);
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.mascote__tudo {
+  filter: drop-shadow(1px 0 0 var(--mascote-contorno)) drop-shadow(-1px 0 0 var(--mascote-contorno))
+    drop-shadow(0 1px 0 var(--mascote-contorno)) drop-shadow(0 -1px 0 var(--mascote-contorno));
+}
+
+.mascote__pelo { fill: var(--mascote-pelo); }
+.mascote__cara { fill: var(--mascote-cara); }
+.mascote__olho,
+.mascote__cheio { fill: var(--mascote-traco); }
+
+.mascote__braco {
+  fill: none;
+  stroke: var(--mascote-contorno);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.mascote__traco {
+  fill: none;
+  stroke: var(--mascote-traco);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mascote__bochecha { fill: #fb7185; opacity: 0.45; }
+
+.mascote__zzz {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 22px;
+  fill: var(--muted);
+}
+
+.mascote__olho,
+.mascote__corpo,
+.mascote__cabelo,
+.mascote__tudo,
+.mascote__zzz text {
+  transform-box: fill-box;
+}
+
+.mascote__olho {
+  transform-origin: center;
+  transition: transform 0.08s ease-in;
+}
+
+.mascote.is-piscando .mascote__olho { transform: scaleY(0.08); }
+
+.mascote__olhos,
+.mascote__rosto { transition: transform 0.35s var(--ease); }
+
+@keyframes mascote-respira {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.018, 1.03); }
+}
+
+@keyframes mascote-cabelo {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-3deg); }
+  60% { transform: rotate(2.5deg); }
+}
+
+@keyframes mascote-pulo {
+  0% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(0) scale(1.08, 0.88); }
+  45% { transform: translateY(-22%) scale(0.94, 1.08); }
+  70% { transform: translateY(0) scale(1.06, 0.92); }
+  85% { transform: translateY(-3%) scale(0.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes mascote-saltita {
+  0%, 100% { transform: translateY(0) scale(1.04, 0.94); }
+  50% { transform: translateY(-14%) scale(0.97, 1.04); }
+}
+
+@keyframes mascote-zzz {
+  0% { opacity: 0; transform: translate(0, 6px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(8px, -14px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascote__corpo {
+    transform-origin: 50% 100%;
+    animation: mascote-respira 3.8s ease-in-out infinite;
+  }
+
+  .mascote__cabelo {
+    transform-origin: 50% 100%;
+    animation: mascote-cabelo 5.5s ease-in-out infinite;
+  }
+
+  .mascote--dormindo .mascote__corpo { animation-duration: 5.5s; }
+
+  .mascote__tudo { transform-origin: 50% 100%; }
+
+  .mascote.is-pulando .mascote__tudo { animation: mascote-pulo 0.7s var(--ease); }
+
+  .mascote__zzz text { animation: mascote-zzz 2.6s ease-out infinite; }
+  .mascote__zzz text + text { animation-delay: 1.3s; }
+
+  /* no preloader ele saltita no centro da órbita */
+  .preloader__planet--mascote .mascote__tudo {
+    animation: mascote-saltita 0.62s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+/* Menu: o círculo branco com o bicho preto, como a logo original. */
+.nav__mono[data-mascote] {
+  overflow: hidden;
+  align-items: end;
+}
+
+.nav__mono .mascote {
+  --mascote-contorno: transparent;
+  margin-bottom: -3px;
+}
+
+.nav__mono .mascote__cara { fill: #fff; }
+.nav__mono .mascote__braco { stroke: #fff; }
+
+/* Preloader: o mascote no lugar do planeta. */
+.preloader__planet--mascote {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Contato: o mascote contente em cima do título. */
+.contact__mascote {
+  margin-top: 28px;
+  cursor: pointer;
+}
+
+/* Rodapé: dormindo ao lado do "voltar ao topo". */
+.footer__topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer__mascote { margin: -10px 0 -6px; }
+
+.footer__topo:hover .mascote__zzz { opacity: 0; }
+
+/* =========================================================
+   Guia: o mascote no canto da tela, comentando cada seção.
+   Clique leva de volta ao topo.
+   ========================================================= */
+.guia {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 32px);
+  bottom: clamp(14px, 2.4vw, 28px);
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transform: translateY(140%);
+  transition: transform 0.9s var(--ease), opacity 0.5s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.guia.is-visivel { transform: none; }
+
+.guia.is-visivel.is-escondido {
+  transform: translateY(140%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.guia__balao {
+  position: relative;
+  max-width: 230px;
+  margin-bottom: 44px;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px 16px;
+  border: 1px solid var(--border-2);
+  background: rgba(12, 12, 18, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transform-origin: bottom right;
+  transition: opacity 0.35s var(--ease), transform 0.5s var(--ease);
+  pointer-events: none;
+}
+
+.guia.is-falando .guia__balao,
+.guia:hover .guia__balao,
+.guia:focus-visible .guia__balao {
+  opacity: 1;
+  transform: none;
+}
+
+.guia:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+@media (max-width: 720px) {
+  .guia .mascote {
+    width: 52px;
+    height: 49px;
+  }
+
+  .guia__balao {
+    max-width: 180px;
+    margin-bottom: 34px;
+    font-size: 12.5px;
+  }
+}
+
+.reduced .guia { transition: none; }

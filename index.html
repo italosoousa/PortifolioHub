@@ -18,6 +18,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="images/mascote.svg" type="image/svg+xml" />
   <link rel="preload" as="image" href="images/foto_italo_g4.webp" type="image/webp" fetchpriority="high" />
 </head>
 
@@ -26,7 +27,7 @@
   <div class="preloader" aria-hidden="true">
     <div class="preloader__inner">
       <div class="preloader__system">
-        <span class="preloader__planet"></span>
+        <span class="preloader__planet preloader__planet--mascote" data-mascote="feliz" data-tamanho="58"></span>
         <span class="preloader__orbit"><i></i></span>
         <span class="preloader__orbit preloader__orbit--2"><i></i></span>
       </div>
@@ -53,7 +54,7 @@
   <!-- ============ NAV ============ -->
   <header class="nav">
     <a href="#top" class="nav__logo magnetic" aria-label="Início">
-      <span class="nav__mono">IS</span>
+      <span class="nav__mono" data-mascote="feliz" data-tamanho="34" data-segue data-pula></span>
     </a>
     <nav class="nav__links" aria-label="Seções">
       <a href="#sobre">Sobre</a>
@@ -825,6 +826,7 @@
     <!-- ============ CONTATO ============ -->
     <section class="contact" id="contato" data-shape="6">
       <span class="eyebrow">07 — Contato</span>
+      <div class="contact__mascote" data-mascote="contente" data-tamanho="140" data-segue data-pula></div>
       <h2 class="contact__title">
         <span class="line"><span class="split-words">Vamos construir</span></span>
         <span class="line"><em class="serif">algo juntos?</em></span>
@@ -843,7 +845,7 @@
   <footer class="footer">
     <span>© <span data-year></span> Italo Sousa</span>
     <span>Feito à mão com HTML, CSS, Canvas e GSAP — em algum lugar da Via Láctea</span>
-    <a href="#top" class="magnetic" data-warp>Voltar à órbita inicial <i class="fa-solid fa-rocket"></i></a>
+    <a href="#top" class="magnetic footer__topo" data-warp><span class="footer__mascote" data-mascote="dormindo" data-tamanho="34"></span>Voltar à órbita inicial <i class="fa-solid fa-rocket"></i></a>
   </footer>
 
   <!-- ============ DETALHES DO PROJETO: Operação B.stories ============ -->
@@ -1707,6 +1709,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="i18n.js"></script>
+  <script src="mascote.js"></script>
   <script src="planets.js"></script>
   <script src="main.js"></script>
 </body>
