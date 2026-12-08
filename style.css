@@ -395,6 +395,12 @@ main {
 }
 
 /* ---------- nav ---------- */
+@property --nav-ang {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .nav {
   position: fixed;
   top: 18px;
@@ -410,9 +416,17 @@ main {
   border-radius: 999px;
   background: rgba(13, 13, 20, 0.55);
   border: 1px solid var(--border);
+  box-shadow: 0 10px 40px -18px rgba(94, 234, 212, 0);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  transition: transform 0.9s var(--ease);
+  transition: transform 0.9s var(--ease), top 0.6s var(--ease), background 0.6s, box-shadow 0.6s;
+}
+
+/* rolou a página: encosta mais no topo, fica mais escuro e ganha um brilho embaixo */
+.nav.is-scrolled {
+  top: 10px;
+  background: rgba(8, 8, 13, 0.78);
+  box-shadow: 0 14px 50px -20px rgba(94, 234, 212, 0.35);
 }
 
 .nav.is-hidden,
@@ -420,7 +434,111 @@ body.is-loading .nav {
   transform: translate(-50%, -160%);
 }
 
+/* um cometa de luz dando a volta na borda */
+.nav__orbit {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--nav-ang),
+      transparent 0deg 250deg,
+      rgba(94, 234, 212, 0.15) 290deg,
+      #5eead4 335deg,
+      #fff 350deg,
+      transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: nav-orbit 7s linear infinite;
+}
+
+@keyframes nav-orbit {
+  to { --nav-ang: 360deg; }
+}
+
+/* luz que segue o mouse por dentro da barra */
+.nav__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(94, 234, 212, 0.12), transparent 70%);
+  transition: opacity 0.4s;
+}
+
+.nav:hover .nav__glow {
+  opacity: 1;
+}
+
+.nav__logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: -4px 0 -4px -4px;
+  flex: none;
+}
+
+/* anel em volta do mascote: enche conforme a página rola */
+.nav__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.nav__ring circle {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.nav__ring-track {
+  stroke: var(--border-2);
+}
+
+.nav__ring-fill {
+  stroke: var(--accent-2);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--sp, 0) * 100);
+  filter: drop-shadow(0 0 3px rgba(94, 234, 212, 0.8));
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+/* satélite em órbita do mascote */
+.nav__sat {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: nav-sat 5s linear infinite;
+}
+
+.nav__sat i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgba(94, 234, 212, 0.9);
+}
+
+@keyframes nav-sat {
+  to { transform: rotate(360deg); }
+}
+
 .nav__mono {
+  position: relative;
   display: grid;
   place-items: center;
   width: 40px;
@@ -437,16 +555,43 @@ body.is-loading .nav {
   position: relative;
   display: flex;
   gap: 2px;
+  counter-reset: nav;
 }
 
 .nav__links a {
   position: relative;
   z-index: 1;
-  padding: 8px 14px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 8px 13px;
   font-size: 14px;
+  line-height: 21px;
   color: var(--muted);
   border-radius: 999px;
+  overflow: hidden;
+  counter-increment: nav;
   transition: color 0.3s;
+}
+
+/* número da seção, como nos títulos da página */
+.nav__links a::before {
+  content: counter(nav, decimal-leading-zero);
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  transition: color 0.3s;
+}
+
+/* o texto "rola" para cima no hover e entra a cópia clara por baixo */
+.nav__links a span {
+  display: inline-block;
+  text-shadow: 0 30px 0 var(--text);
+  transition: transform 0.5s var(--ease);
+}
+
+.nav__links a:hover span {
+  transform: translateY(-30px);
 }
 
 .nav__links a:hover,
@@ -454,18 +599,70 @@ body.is-loading .nav {
   color: var(--text);
 }
 
+.nav__links a:hover::before,
+.nav__links a.is-active::before {
+  color: var(--accent-2);
+}
+
+/* entrada: os links descem um por um quando o lançamento termina */
+.nav__links a,
+.nav__actions > * {
+  animation: nav-in 0.9s var(--ease) backwards;
+  animation-delay: calc(0.35s + var(--i, 0) * 70ms);
+}
+
+body.is-loading .nav__links a,
+body.is-loading .nav__actions > * {
+  animation: none;
+  opacity: 0;
+}
+
+.nav__links a:nth-child(2) { --i: 1; }
+.nav__links a:nth-child(3) { --i: 2; }
+.nav__links a:nth-child(4) { --i: 3; }
+.nav__links a:nth-child(5) { --i: 4; }
+.nav__links a:nth-child(6) { --i: 5; }
+.nav__actions > * { --i: 6; }
+.nav__actions > :nth-child(2) { --i: 7; }
+.nav__actions > :nth-child(3) { --i: 8; }
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+    filter: blur(6px);
+  }
+}
+
 .nav__pill {
   position: absolute;
   top: 0;
   height: 100%;
   border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(94, 234, 212, 0.06));
+  border: 1px solid var(--border-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 24px -6px rgba(94, 234, 212, 0.35);
   opacity: 0;
-  transition: left 0.5s var(--ease), width 0.5s var(--ease), opacity 0.3s;
+  transition: left 0.6s cubic-bezier(0.34, 1.4, 0.5, 1), width 0.6s cubic-bezier(0.34, 1.4, 0.5, 1), opacity 0.3s;
+}
+
+/* ponto de luz embaixo da seção ativa */
+.nav__pill::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 14px;
+  height: 2px;
+  margin-left: -7px;
+  border-radius: 2px;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px 2px rgba(94, 234, 212, 0.7);
 }
 
 .nav__cta {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -475,6 +672,39 @@ body.is-loading .nav {
   color: var(--bg);
   font-size: 14px;
   font-weight: 500;
+  isolation: isolate;
+}
+
+/* brilho que atravessa o botão de tempos em tempos */
+.nav__cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(94, 234, 212, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: nav-sheen 5s var(--ease) 2s infinite;
+}
+
+/* no hover, o botão enche de turquesa vindo de baixo */
+.nav__cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--accent-2);
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease);
+}
+
+.nav__cta:hover::after {
+  transform: none;
+}
+
+@keyframes nav-sheen {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
 }
 
 .nav__cta i {
@@ -483,7 +713,17 @@ body.is-loading .nav {
 }
 
 .nav__cta:hover i {
-  transform: translateX(3px);
+  transform: translateX(3px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__orbit,
+  .nav__sat,
+  .nav__cta::before,
+  .nav__links a,
+  .nav__actions > * {
+    animation: none;
+  }
 }
 
 .nav__actions {

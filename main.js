@@ -1400,7 +1400,13 @@
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      if (nav) nav.classList.toggle("is-hidden", y > last && y > 400);
+      if (nav) {
+        nav.classList.toggle("is-hidden", y > last && y > 400);
+        nav.classList.toggle("is-scrolled", y > 40);
+        // anel em volta do mascote: quanto da página já foi lida
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        nav.style.setProperty("--sp", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      }
       last = y;
       let current = null;
       sections.forEach((s, i) => {
@@ -1410,6 +1416,16 @@
       movePill(current);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    // luz que segue o mouse dentro da barra
+    if (nav) {
+      nav.addEventListener("pointermove", (e) => {
+        const r = nav.getBoundingClientRect();
+        nav.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        nav.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    }
+
     // a pílula depende da largura dos links: recalcula quando a tela ou a fonte mudam
     window.addEventListener("resize", () => movePill(links.find((l) => l.classList.contains("is-active"))));
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
