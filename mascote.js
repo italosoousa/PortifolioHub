@@ -66,6 +66,10 @@
       <path class="mascote__braco" d="M164 128 C162 148 166 162 186 170"/>
       <g class="mascote__rosto"><path class="mascote__cara" d="${CARA}"/>
         <g class="mascote__olhos">${olhos(humor)}</g>${boca(humor)}${bochechas}</g>
+      <g transform="translate(186 112)"><g class="mascote__aceno">
+        <path class="mascote__pelo" d="M-12 0 L-12 42 Q-12 52 0 52 Q12 52 12 42 L12 0 Q12 -12 0 -12 Q-12 -12 -12 0 Z"/>
+        <path class="mascote__dedos" d="M-5 44 L-5 50 M3 45 L3 51"/>
+      </g></g>
     </g>${zzz}</g>`;
   }
 
@@ -92,6 +96,12 @@
         svg.setAttribute("class", `mascote mascote--${humor}${pula ? " is-tocavel" : ""}`);
         svg.innerHTML = desenho(humor);
       },
+      acenar() {
+        if (reduced) return;
+        svg.classList.remove("is-acenando");
+        void svg.getBoundingClientRect();
+        svg.classList.add("is-acenando");
+      },
       pular() {
         if (reduced) return;
         svg.classList.remove("is-pulando");
@@ -101,7 +111,10 @@
     };
     const pula = opcoes.pula ?? alvo.hasAttribute("data-pula");
     m.mudar(opcoes.humor || alvo.dataset.mascote || "feliz");
-    svg.addEventListener("animationend", (e) => e.animationName === "mascote-pulo" && svg.classList.remove("is-pulando"));
+    svg.addEventListener("animationend", (e) => {
+      if (e.animationName === "mascote-pulo") svg.classList.remove("is-pulando");
+      if (e.animationName === "mascote-aceno") svg.classList.remove("is-acenando");
+    });
     if (pula) {
       svg.addEventListener("pointerenter", m.pular);
       svg.addEventListener("pointerdown", m.pular);
@@ -160,7 +173,18 @@
     passear();
   }
 
-  document.querySelectorAll("[data-mascote]").forEach((el) => criar(el));
+  const naTela = new IntersectionObserver(
+    (entradas) => entradas.forEach((e) => e.isIntersecting && e.target._mascote?.acenar()),
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll("[data-mascote]").forEach((el) => {
+    const m = criar(el);
+    if (el.hasAttribute("data-acena")) {
+      el._mascote = m;
+      naTela.observe(el);
+      el.addEventListener("click", () => m.acenar());
+    }
+  });
 
   /* ---------- guia flutuante: comenta a seção que está na tela ---------- */
   const FALAS = {
@@ -205,7 +229,8 @@
     bicho.mudar(fala[0]);
     balao.textContent = fala[1];
     guia.classList.add("is-falando");
-    bicho.pular();
+    if (secao === "top") bicho.acenar();
+    else bicho.pular();
     clearTimeout(calarBalao);
     calarBalao = setTimeout(() => guia.classList.remove("is-falando"), 4200);
   }
@@ -245,6 +270,13 @@
     const warp = document.querySelector("a[data-warp]");
     if (warp) warp.click();
     else scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+
+  let acenouAgora = 0;
+  guia.addEventListener("pointerenter", () => {
+    if (Date.now() - acenouAgora < 2500) return;
+    acenouAgora = Date.now();
+    bicho.acenar();
   });
 
   i18n.onChange(() => falar(secaoAtual, true));

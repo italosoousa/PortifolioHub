@@ -3331,3 +3331,40 @@ body.is-loading .nav {
 }
 
 .reduced .guia { transition: none; }
+
+/* Aceno: o braço direito sobe do ombro e balança. Fica escondido parado. */
+.mascote__aceno {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 18%;
+}
+
+.mascote__dedos {
+  fill: none;
+  stroke: var(--mascote-contorno);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+@keyframes mascote-aceno {
+  0% { opacity: 1; transform: rotate(0deg); }
+  18% { transform: rotate(-150deg); }
+  30% { transform: rotate(-118deg); }
+  42% { transform: rotate(-150deg); }
+  54% { transform: rotate(-118deg); }
+  66% { transform: rotate(-150deg); }
+  88% { opacity: 1; transform: rotate(0deg); }
+  100% { opacity: 0; transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascote.is-acenando .mascote__aceno {
+    animation: mascote-aceno 1.9s var(--ease);
+  }
+
+  /* enquanto acena, o braço direito sai do lugar */
+  .mascote.is-acenando .mascote__braco:last-of-type {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+}
