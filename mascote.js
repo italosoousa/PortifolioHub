@@ -7,6 +7,7 @@
 
    Uso no HTML: <span data-mascote="feliz" data-tamanho="64" data-segue data-pula></span>
    data-saltita: fica pulando sem parar (preloader).
+   data-acena: acena com o braço direito ao aparecer na tela e ao clique.
    Humores: feliz, contente, preocupado, surpreso, dormindo.
    Também cria o guia flutuante que comenta cada seção.
    ========================================================= */
@@ -145,6 +146,7 @@
     s.x += s.v * dt;
   };
   const GRAVIDADE = 1500;
+  const ACENO_DURA = 1.9;
   const BASE_Y = 190;
 
   const instancias = new Set();
@@ -178,6 +180,7 @@
       pulo: { y: 0, v: 0, antes: 0, forca: 0 },
       squash: { x: 0, v: 0 },
       topete: { x: 0, v: 0 },
+      aceno: { t: -1 },
       piscar: { t: -1, proximo: 1.5 + Math.random() * 3, duplo: false },
       mudar(humor) {
         if (humor === m.humor) return;
@@ -189,6 +192,10 @@
         m.partes.tudo = svg.querySelector(".mascote__tudo");
         m.olhosAbertos = [...svg.querySelectorAll(".mascote__olho")];
         if (reduced) desenharQuadro(m, 0, 0);
+      },
+      acenar() {
+        if (reduced) return;
+        if (m.aceno.t < 0 || m.aceno.t > 1.4) m.aceno.t = 0;
       },
       pular(forca = 1) {
         if (reduced) return;
@@ -242,7 +249,16 @@
     const ar = Math.min(1, p.y / 26);
     const balanco = Math.sin(t * 1.75 + m.fase - 0.6) * 2.5;
     transforma(P["braco-esq"], `rotate(${(balanco + ar * 28 - q * 30 + lx * 3).toFixed(2)} 48 104)`);
-    transforma(P["braco-dir"], `rotate(${(-balanco - ar * 28 + q * 30 + lx * 3).toFixed(2)} 182 104)`);
+    let anguloDir = -balanco - ar * 28 + q * 30 + lx * 3;
+    const a = m.aceno.t;
+    if (a >= 0) {
+      const sobe = Math.min(1, a / 0.32);
+      const desce = Math.max(0, Math.min(1, (a - ACENO_DURA + 0.42) / 0.42));
+      const e = 1 - Math.pow(1 - sobe, 3) - (desce * desce * (3 - 2 * desce));
+      const vaiVem = Math.sin((a - 0.32) * 13) * 17 * Math.min(1, Math.max(0, (a - 0.2) / 0.2));
+      anguloDir = anguloDir * (1 - e) + e * (-148 + vaiVem);
+    }
+    transforma(P["braco-dir"], `rotate(${anguloDir.toFixed(2)} 182 104)`);
 
     // pés: no ar ficam um pouco abertos
     transforma(P["pe-esq"], `rotate(${(ar * 8).toFixed(2)} 95 187)`);
@@ -301,6 +317,9 @@
       m.pular(0.72);
       p.antes = 0.05;
     }
+
+    // aceno
+    if (m.aceno.t >= 0 && (m.aceno.t += dt) > ACENO_DURA) m.aceno.t = -1;
 
     // piscar (só quem está de olho aberto), às vezes duas vezes
     const b = m.piscar;
@@ -372,7 +391,19 @@
     passear();
   }
 
-  document.querySelectorAll("[data-mascote]").forEach((el) => criar(el));
+  const observaAceno =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target._mascote?.acenar()), { threshold: 0.6 })
+      : null;
+  document.querySelectorAll("[data-mascote]").forEach((el) => {
+    const m = criar(el);
+    if (el.hasAttribute("data-acena")) {
+      el._mascote = m;
+      observaAceno?.observe(el);
+      el.addEventListener("click", () => m.acenar());
+      el.style.cursor = "pointer";
+    }
+  });
 
   /* ---------- guia flutuante: comenta a seção que está na tela ---------- */
   const FALAS = {
@@ -417,7 +448,8 @@
     bicho.mudar(fala[0]);
     balao.textContent = fala[1];
     guia.classList.add("is-falando");
-    bicho.pular();
+    if (secao === "top") bicho.acenar();
+    else bicho.pular();
     clearTimeout(calarBalao);
     calarBalao = setTimeout(() => guia.classList.remove("is-falando"), 4200);
   }
@@ -457,6 +489,13 @@
     const warp = document.querySelector("a[data-warp]");
     if (warp) warp.click();
     else scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+
+  let acenouAgora = 0;
+  guia.addEventListener("pointerenter", () => {
+    if (Date.now() - acenouAgora < 2500) return;
+    acenouAgora = Date.now();
+    bicho.acenar();
   });
 
   i18n.onChange(() => falar(secaoAtual, true));
