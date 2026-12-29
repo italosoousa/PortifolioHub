@@ -158,6 +158,9 @@
     "Faculdade": "University",
     "Este site": "This site",
     "Ver no GitHub": "View on GitHub",
+    "Abrir o site": "Open the site",
+    "Loja fictícia de materiais elétricos com uma casa em 3D: ligue os disjuntores e veja os fios correrem até cada lâmpada e tomada. Catálogo com produtos em 3D, carrinho e animações guiadas pela rolagem.":
+      "A fictional electrical supplies store with a 3D house: flip the breakers and watch the wires run to every lamp and outlet. Catalog with 3D products, a cart and scroll-driven animations.",
 
     // cartões enxutos do carrossel e filtro da lista
     "O ERP complementar da rede: logística, estoque, marketplaces, SAC e financeiro numa só aplicação.":
