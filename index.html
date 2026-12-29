@@ -443,272 +443,287 @@
           que cada um faz e como foi feito.</p>
       </div>
 
+      <!-- destaques: só os projetos com print e janela de detalhes; o texto longo fica na janela -->
       <div class="hscroll">
-        <div class="hscroll__track">
-          <!-- 1 -->
-          <article class="pcard spotlight" style="--hue: 345">
-            <div class="pcard__visual pcard__visual--shot">
-              <img src="images/proj_operacao.webp" alt="Tela inicial da plataforma Operação B.stories" width="1600" height="854" loading="lazy" decoding="async" />
-              <span class="pcard__index">01</span>
+        <div class="hscroll__view">
+          <div class="hscroll__track">
+            <!-- 1 -->
+            <article class="pcard spotlight" style="--hue: 345">
+              <div class="pcard__visual pcard__visual--shot">
+                <img src="images/proj_operacao.webp" alt="Tela inicial da plataforma Operação B.stories" width="1600" height="854" loading="lazy" decoding="async" />
+                <span class="pcard__index">01</span>
+              </div>
+              <div class="pcard__body">
+                <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+                <h3>Operação B.stories</h3>
+                <p>O ERP complementar da rede: logística, estoque, marketplaces, SAC e financeiro numa só aplicação.</p>
+                <ul class="pcard__stats">
+                  <li><strong>1.000+</strong> commits</li>
+                  <li><strong>45+</strong> telas</li>
+                  <li><strong>35+</strong> specs</li>
+                </ul>
+                <div class="pcard__foot">
+                  <ul class="chips chips--sm"><li>FastAPI</li><li>PostgreSQL</li><li>React</li><li class="chips__more">+4</li></ul>
+                  <button type="button" class="pcard__more" data-open-project="operacao">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </article>
+            <!-- 2 -->
+            <article class="pcard spotlight" style="--hue: 40">
+              <div class="pcard__visual pcard__visual--shot">
+                <img src="images/proj_selo_roleta.webp" alt="Roleta de prêmios do Selo de Autenticidade B.stories" width="800" height="1005" loading="lazy" decoding="async" style="object-position: 50% 30%" />
+                <span class="pcard__index">02</span>
+              </div>
+              <div class="pcard__body">
+                <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+                <h3>Selo de Autenticidade B.stories</h3>
+                <p>O cliente escaneia o QR da etiqueta, confirma a compra e entra numa jornada de cupons que leva de volta ao site.</p>
+                <ul class="pcard__stats">
+                  <li><strong>3</strong> sistemas integrados</li>
+                  <li><strong>14</strong> pull requests</li>
+                  <li>No ar desde out 2026</li>
+                </ul>
+                <div class="pcard__foot">
+                  <ul class="chips chips--sm"><li>Next.js 16</li><li>TypeScript</li><li>PostgreSQL</li><li class="chips__more">+4</li></ul>
+                  <button type="button" class="pcard__more" data-open-project="selo">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </article>
+            <!-- 3 -->
+            <article class="pcard spotlight" style="--hue: 150">
+              <div class="pcard__visual pcard__visual--shot">
+                <img src="images/proj_fin_visao-geral.webp" alt="Visão geral do Agente Financeiro B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 30% 0" />
+                <span class="pcard__badge"><span class="pulse"></span> Em construção</span>
+                <span class="pcard__index">03</span>
+              </div>
+              <div class="pcard__body">
+                <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+                <h3>Agente Financeiro B.stories</h3>
+                <p>Junta dois ERPs, banco e boletos de quatro empresas, confere sozinho e aponta o risco antes de pagar.</p>
+                <ul class="pcard__stats">
+                  <li><strong>4</strong> empresas</li>
+                  <li><strong>2</strong> ERPs</li>
+                  <li><strong>11</strong> rotinas automáticas</li>
+                </ul>
+                <div class="pcard__foot">
+                  <ul class="chips chips--sm"><li>FastAPI</li><li>Playwright</li><li>MCP</li><li class="chips__more">+4</li></ul>
+                  <button type="button" class="pcard__more" data-open-project="financeiro">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </article>
+            <!-- 4 -->
+            <article class="pcard spotlight" style="--hue: 265">
+              <div class="pcard__visual pcard__visual--shot">
+                <img src="images/proj_vendas_pedidos.webp" alt="Pedidos do Agente de Vendas B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 30% 0" />
+                <span class="pcard__badge"><span class="pulse"></span> Em construção</span>
+                <span class="pcard__index">04</span>
+              </div>
+              <div class="pcard__body">
+                <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+                <h3>Agente de Vendas B.stories</h3>
+                <p>Lê os pedidos dos marketplaces, decide de qual estoque sai cada item e avisa a loja.</p>
+                <ul class="pcard__stats">
+                  <li><strong>4</strong> estoques</li>
+                  <li><strong>2</strong> ERPs</li>
+                  <li>Testado com pedidos reais</li>
+                </ul>
+                <div class="pcard__foot">
+                  <ul class="chips chips--sm"><li>FastAPI</li><li>PostgreSQL</li><li>React</li><li class="chips__more">+3</li></ul>
+                  <button type="button" class="pcard__more" data-open-project="vendas">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </article>
+            <!-- 5 -->
+            <article class="pcard spotlight" style="--hue: 350">
+              <div class="pcard__visual pcard__visual--shot">
+                <img src="images/proj_central_inicio.webp" alt="Início da Central de Processos B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 50% 15%" />
+                <span class="pcard__index">05</span>
+              </div>
+              <div class="pcard__body">
+                <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+                <h3>Central de Processos B.stories</h3>
+                <p>Central de ajuda interna: cada processo com passo a passo, prints anotados e vídeo narrado.</p>
+                <ul class="pcard__stats">
+                  <li><strong>35</strong> processos</li>
+                  <li><strong>28</strong> com vídeo</li>
+                  <li><strong>170+</strong> prints anotados</li>
+                </ul>
+                <div class="pcard__foot">
+                  <ul class="chips chips--sm"><li>Astro</li><li>Starlight</li><li>Claude Code</li><li class="chips__more">+4</li></ul>
+                  <button type="button" class="pcard__more" data-open-project="central">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </article>
+            <!-- 6 -->
+            <article class="pcard spotlight" style="--hue: 220">
+              <div class="pcard__visual pcard__visual--shot">
+                <img src="images/proj_bloq_site-inicio.webp" alt="Início do site da BLOQ Vôlei de Praia" width="1400" height="875" loading="lazy" decoding="async" />
+                <span class="pcard__index">06</span>
+              </div>
+              <div class="pcard__body">
+                <div class="pcard__meta"><span class="org">BLOQ</span><a class="lock lock--open" href="https://bloqvp.com.br" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> No ar</a></div>
+                <h3>BLOQ Vôlei de Praia</h3>
+                <p>Site da escola de vôlei de praia e painel dos professores para as mensalidades das 3 unidades.</p>
+                <ul class="pcard__stats">
+                  <li><strong>96</strong> testes</li>
+                  <li><strong>3</strong> unidades</li>
+                  <li><strong>RLS</strong> no banco</li>
+                </ul>
+                <div class="pcard__foot">
+                  <ul class="chips chips--sm"><li>Astro 6</li><li>Preact</li><li>Supabase</li><li class="chips__more">+4</li></ul>
+                  <button type="button" class="pcard__more" data-open-project="bloq">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </article>
+            <!-- 7 -->
+            <article class="pcard spotlight" style="--hue: 25">
+              <div class="pcard__visual pcard__visual--shot">
+                <img src="images/proj_million_topo.webp" alt="Topo da landing page do Desafio Million às Cegas" width="1400" height="875" loading="lazy" decoding="async" />
+                <span class="pcard__index">07</span>
+              </div>
+              <div class="pcard__body">
+                <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
+                <h3>Million às Cegas</h3>
+                <p>Landing page de um evento na loja, feita em 4 dias: missões, ingresso numerado e prêmios ao vivo.</p>
+                <ul class="pcard__stats">
+                  <li><strong>4</strong> dias para entregar</li>
+                  <li><strong>10</strong> inscrições reais</li>
+                  <li><strong>4</strong> missões</li>
+                </ul>
+                <div class="pcard__foot">
+                  <ul class="chips chips--sm"><li>Next.js 16</li><li>TypeScript</li><li>SQLite</li><li class="chips__more">+4</li></ul>
+                  <button type="button" class="pcard__more" data-open-project="million">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </article>
+            <div class="hscroll__end">
+              <span class="hscroll__bicho" data-mascote="feliz" data-tamanho="96" data-segue data-pula></span>
+              <span>E tem mais</span>
+              <i class="fa-solid fa-arrow-down"></i>
             </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Operação B.stories</h3>
-              <p>ERP complementar de uma rede de perfumaria e beleza com quatro empresas, lojas físicas e marketplaces.
-                Junta logística, estoque, marketplaces, SAC, devoluções, ponto, comissões e financeiro numa só aplicação,
-                integrada ao Bling, ao Linx, ao Mercado Livre e ao Mercado Pago, com robôs onde não existe API.</p>
-              <ul class="pcard__stats">
-                <li><strong>1.000+</strong> commits</li>
-                <li><strong>45+</strong> telas</li>
-                <li><strong>35+</strong> specs</li>
-              </ul>
-              <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Redis + SSE</li><li>React</li><li>Playwright</li><li>MCP</li><li>Coolify</li></ul>
-              <button type="button" class="pcard__more" data-open-project="operacao">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </article>
-          <!-- 2 -->
-          <article class="pcard spotlight" style="--hue: 40">
-            <div class="pcard__visual pcard__visual--shot">
-              <img src="images/proj_selo_roleta.webp" alt="Roleta de prêmios do Selo de Autenticidade B.stories" width="800" height="1005" loading="lazy" decoding="async" style="object-position: 50% 30%" />
-              <span class="pcard__index">02</span>
-            </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Selo de Autenticidade B.stories</h3>
-              <p>Autenticidade e pós-venda para toda compra, do site, dos marketplaces ou da loja física. O cliente escaneia
-                o QR da etiqueta, o sistema acha a compra no Bling e confere o CPF. Depois vem uma jornada de cupons que
-                sobe de nível e leva de volta ao site. Na loja, o cadastro vai sozinho para a Linx.</p>
-              <ul class="pcard__stats">
-                <li><strong>3</strong> sistemas integrados</li>
-                <li><strong>14</strong> pull requests</li>
-                <li>No ar desde out 2026</li>
-              </ul>
-              <ul class="chips"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>PostgreSQL</li><li>API Bling v3</li><li>API Linx</li><li>Coolify</li></ul>
-              <button type="button" class="pcard__more" data-open-project="selo">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </article>
-          <!-- 3 -->
-          <article class="pcard spotlight" style="--hue: 150">
-            <div class="pcard__visual pcard__visual--shot">
-              <img src="images/proj_fin_visao-geral.webp" alt="Visão geral do Agente Financeiro B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 30% 0" />
-              <span class="pcard__badge"><span class="pulse"></span> Em construção</span>
-              <span class="pcard__index">03</span>
-            </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Agente Financeiro B.stories</h3>
-              <p>Automação financeira de quatro empresas com dois ERPs. Junta Linx, Bling, Mercado Livre, Mercado Pago, banco, boletos do e-mail e folha num só lugar, confere sozinho o que dá, aponta o risco antes de pagar (até boleto falso) e devolve as baixas aos ERPs com robôs.</p>
-              <ul class="pcard__stats">
-                <li><strong>4</strong> empresas</li>
-                <li><strong>2</strong> ERPs</li>
-                <li><strong>11</strong> rotinas automáticas</li>
-              </ul>
-              <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Redis + arq</li><li>Playwright</li><li>React</li><li>MCP</li><li>Coolify</li></ul>
-              <button type="button" class="pcard__more" data-open-project="financeiro">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </article>
-          <!-- 4 -->
-          <article class="pcard spotlight" style="--hue: 265">
-            <div class="pcard__visual pcard__visual--shot">
-              <img src="images/proj_vendas_pedidos.webp" alt="Pedidos do Agente de Vendas B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 30% 0" />
-              <span class="pcard__badge"><span class="pulse"></span> Em construção</span>
-              <span class="pcard__index">04</span>
-            </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Agente de Vendas B.stories</h3>
-              <p>Lê os pedidos de marketplace em aberto no Bling, decide de qual dos quatro estoques sai cada item (depósito ou lojas, dividindo quando precisa), avisa cada loja por e-mail e já monta a transferência. Se alguém não acha o produto, toca em "Não tenho" e o agente procura em outra origem.</p>
-              <ul class="pcard__stats">
-                <li><strong>4</strong> estoques</li>
-                <li><strong>2</strong> ERPs</li>
-                <li>Testado com pedidos reais</li>
-              </ul>
-              <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>API Bling v3</li><li>Playwright</li><li>React</li></ul>
-              <button type="button" class="pcard__more" data-open-project="vendas">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </article>
-          <!-- 5 -->
-          <article class="pcard spotlight" style="--hue: 350">
-            <div class="pcard__visual pcard__visual--shot">
-              <img src="images/proj_central_inicio.webp" alt="Início da Central de Processos B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 50% 15%" />
-              <span class="pcard__index">05</span>
-            </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Central de Processos B.stories</h3>
-              <p>Central de ajuda interna onde a equipe vê como cada processo é feito: passo a passo com prints anotados, vídeo narrado, responsável e sistema. Por trás, um fluxo com IA transforma um processo gravado num POP pronto, com dados de clientes borrados e vídeo gerado sozinho.</p>
-              <ul class="pcard__stats">
-                <li><strong>35</strong> processos</li>
-                <li><strong>28</strong> com vídeo</li>
-                <li><strong>170+</strong> prints anotados</li>
-              </ul>
-              <ul class="chips"><li>Astro</li><li>Starlight</li><li>TypeScript</li><li>Pagefind</li><li>Claude Code</li><li>Playwright</li><li>Coolify</li></ul>
-              <button type="button" class="pcard__more" data-open-project="central">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </article>
-          <!-- 6 -->
-          <article class="pcard spotlight" style="--hue: 220">
-            <div class="pcard__visual pcard__visual--shot">
-              <img src="images/proj_bloq_site-inicio.webp" alt="Início do site da BLOQ Vôlei de Praia" width="1400" height="875" loading="lazy" decoding="async" />
-              <span class="pcard__index">06</span>
-            </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">BLOQ</span><a class="lock lock--open" href="https://bloqvp.com.br" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> No ar</a></div>
-              <h3>BLOQ Vôlei de Praia</h3>
-              <p>Site da escola de vôlei de praia em Brasília, que leva o visitante direto para o WhatsApp com o plano montado, e o painel dos professores para as mensalidades das 3 unidades: quem está em dia, quem atrasou, cobrança pronta e histórico de pagamentos.</p>
-              <ul class="pcard__stats">
-                <li><strong>96</strong> testes</li>
-                <li><strong>3</strong> unidades</li>
-                <li><strong>RLS</strong> no banco</li>
-              </ul>
-              <ul class="chips"><li>Astro 6</li><li>Preact</li><li>Tailwind 4</li><li>Supabase</li><li>Zod</li><li>Vitest</li><li>Vercel</li></ul>
-              <button type="button" class="pcard__more" data-open-project="bloq">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </article>
-          <!-- 7 -->
-          <article class="pcard spotlight" style="--hue: 140">
-            <div class="pcard__visual">
-              <div class="viz viz--bracket"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <span class="pcard__index">07</span>
-            </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">BLOQ</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Fit Bloq Jr</h3>
-              <p>Plataforma dos torneios juniores: cadastro por CPF, formação de duplas, inscrição no torneio, pagamento
-                por Pix com comprovante e painel administrativo completo. Feita com Spec-Driven Development.</p>
-              <ul class="chips"><li>Next.js 16</li><li>React 19</li><li>Supabase</li><li>shadcn/ui</li><li>Zod</li><li>Vitest</li></ul>
-            </div>
-          </article>
-          <!-- 8 -->
-          <article class="pcard spotlight" style="--hue: 190">
-            <div class="pcard__visual">
-              <div class="viz viz--chat"><i></i><i></i><i></i></div>
-              <span class="pcard__index">08</span>
-            </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">Pessoal</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Painel Pessoal com IA</h3>
-              <p>Assistente pessoal alimentado pelo Claude: briefing do dia, tarefas, agenda, e-mails e finanças. Tem um
-                servidor MCP próprio, então a IA lê e atualiza o painel sozinha todas as manhãs.</p>
-              <ul class="chips"><li>Next.js 16</li><li>Drizzle</li><li>PostgreSQL</li><li>MCP</li><li>Claude API</li><li>Web Push</li></ul>
-            </div>
-          </article>
-          <!-- 9 -->
-          <article class="pcard spotlight" style="--hue: 25">
-            <div class="pcard__visual pcard__visual--shot">
-              <img src="images/proj_million_topo.webp" alt="Topo da landing page do Desafio Million às Cegas" width="1400" height="875" loading="lazy" decoding="async" />
-              <span class="pcard__index">09</span>
-            </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">B.stories</span><span class="lock"><i class="fa-solid fa-lock"></i> Privado</span></div>
-              <h3>Million às Cegas</h3>
-              <p>Landing page de um evento na loja: de olhos vendados, o cliente tentava acertar as 7 fragrâncias da linha 1 Million, da Rabanne. Feita em 4 dias, com missões para engajar, ingresso numerado por e-mail, contador de prêmios ao vivo e painel da loja.</p>
-              <ul class="pcard__stats">
-                <li><strong>4</strong> dias para entregar</li>
-                <li><strong>10</strong> inscrições reais</li>
-                <li><strong>4</strong> missões</li>
-              </ul>
-              <ul class="chips"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>SQLite</li><li>Nodemailer</li><li>GTM</li><li>Coolify</li></ul>
-              <button type="button" class="pcard__more" data-open-project="million">Ver detalhes <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </article>
-          <!-- 10 -->
-          <article class="pcard spotlight" style="--hue: 170">
-            <div class="pcard__visual">
-              <div class="viz viz--bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <span class="pcard__index">10</span>
-            </div>
-            <div class="pcard__body">
-              <div class="pcard__meta"><span class="org">Pessoal</span><a class="lock lock--open" href="https://github.com/italosoousa/cash-maker" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Público</a></div>
-              <h3>Cash Maker</h3>
-              <p>Gestão financeira pessoal com interface Liquid Glass: lançar uma transação em menos de 10 segundos e ver
-                as finanças inteiras na primeira tela.</p>
-              <ul class="chips"><li>Next.js 15</li><li>Prisma</li><li>PostgreSQL</li><li>Tailwind 4</li></ul>
-            </div>
-          </article>
-          <div class="hscroll__end">
-            <span>E tem mais</span>
-            <i class="fa-solid fa-arrow-down"></i>
           </div>
+        </div>
+        <!-- em qual cartão está e quanto falta -->
+        <div class="hscroll__hud" aria-hidden="true">
+          <span class="hscroll__now" data-hud-now>01</span>
+          <span class="hscroll__bar"><i data-hud-bar></i></span>
+          <span data-hud-total>07</span>
         </div>
       </div>
 
-      <div class="section">
-        <h3 class="sub-title">Outros projetos</h3>
-        <div class="repo-grid">
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">B.stories</span><i class="fa-solid fa-lock"></i></div>
-            <h4>Central de Processos</h4>
-            <p>Central de ajuda interna (ajuda.bstories.com.br) com busca, organograma e responsáveis calculados a partir das pessoas.</p>
-            <ul class="chips chips--sm"><li>Astro</li><li>Starlight</li><li>Pagefind</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">B.stories</span><i class="fa-solid fa-lock"></i></div>
+      <div class="section projects__more">
+        <div class="plist__head">
+          <h3 class="sub-title">Outros projetos</h3>
+          <div class="pfilter" role="group" aria-label="Filtrar projetos">
+            <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+            <button type="button" data-filter="empresas" aria-pressed="false">Empresas</button>
+            <button type="button" data-filter="pessoais" aria-pressed="false">Pessoais</button>
+            <button type="button" data-filter="faculdade" aria-pressed="false">Faculdade</button>
+          </div>
+        </div>
+        <ul class="plist">
+          <li class="prow" data-group="empresas">
+            <span class="org">BLOQ</span>
+            <h4>Fit Bloq Jr</h4>
+            <p>Plataforma dos torneios juniores: cadastro por CPF, formação de duplas, inscrição no torneio, pagamento
+              por Pix com comprovante e painel administrativo completo. Feita com Spec-Driven Development.</p>
+            <ul class="chips chips--sm"><li>Next.js 16</li><li>Supabase</li><li>shadcn/ui</li></ul>
+            <span class="prow__link"><i class="fa-solid fa-lock"></i></span>
+          </li>
+          <li class="prow" data-group="empresas">
+            <span class="org">B.stories</span>
             <h4>Memória de Processos</h4>
             <p>Base de conhecimento versionada em git, usada como vault do Obsidian e pensada para alimentar uma IA interna.</p>
             <ul class="chips chips--sm"><li>Markdown</li><li>Obsidian</li><li>Claude Code</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">B.stories</span><i class="fa-solid fa-lock"></i></div>
+            <span class="prow__link"><i class="fa-solid fa-lock"></i></span>
+          </li>
+          <li class="prow" data-group="empresas">
+            <span class="org">B.stories</span>
             <h4>Linktree B.stories</h4>
             <p>Página de links da marca, gerada a partir de um JSON, sem framework e sem dependências.</p>
             <ul class="chips chips--sm"><li>Node</li><li>HTML/CSS</li><li>Coolify</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">B.stories</span><i class="fa-solid fa-lock"></i></div>
+            <span class="prow__link"><i class="fa-solid fa-lock"></i></span>
+          </li>
+          <li class="prow" data-group="empresas">
+            <span class="org">B.stories</span>
             <h4>Sistema de Sorteios</h4>
             <p>Backend do sistema de sorteios da loja, conectado a um frontend em React.</p>
             <ul class="chips chips--sm"><li>Java</li><li>Spring Boot</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">B.stories</span><a href="https://github.com/italosoousa/Automacoes-Microvix-Bstories" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a></div>
+            <span class="prow__link"><i class="fa-solid fa-lock"></i></span>
+          </li>
+          <li class="prow" data-group="empresas">
+            <span class="org">B.stories</span>
             <h4>Automações Microvix</h4>
             <p>Automações com Selenium e interface em CustomTkinter para tarefas do sistema da loja.</p>
             <ul class="chips chips--sm"><li>Python</li><li>Selenium</li><li>CustomTkinter</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">BLOQ</span><a href="https://github.com/Bloqvp/bloqvp.github.io" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a></div>
+            <a class="prow__link" href="https://github.com/italosoousa/Automacoes-Microvix-Bstories" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
+          </li>
+          <li class="prow" data-group="empresas">
+            <span class="org">BLOQ</span>
             <h4>BLOQ Bio Links</h4>
             <p>Alternativa gratuita ao Linktree, configurada por um único arquivo.</p>
             <ul class="chips chips--sm"><li>React 19</li><li>Vite</li><li>Framer Motion</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">Sebrae</span><i class="fa-solid fa-lock"></i></div>
+            <a class="prow__link" href="https://github.com/Bloqvp/bloqvp.github.io" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
+          </li>
+          <li class="prow" data-group="empresas">
+            <span class="org">Sebrae</span>
             <h4>Bazar Sebrae</h4>
             <p>Sistema do bazar interno, com API em Python e frontend separado.</p>
             <ul class="chips chips--sm"><li>FastAPI</li><li>JavaScript</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">Pessoal</span><a href="https://github.com/italosoousa/automacao-relatorio" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a></div>
+            <span class="prow__link"><i class="fa-solid fa-lock"></i></span>
+          </li>
+          <li class="prow" data-group="pessoais">
+            <span class="org">Pessoal</span>
+            <h4>Painel Pessoal com IA</h4>
+            <p>Assistente pessoal alimentado pelo Claude: briefing do dia, tarefas, agenda, e-mails e finanças. Tem um
+              servidor MCP próprio, então a IA lê e atualiza o painel sozinha todas as manhãs.</p>
+            <ul class="chips chips--sm"><li>Next.js 16</li><li>MCP</li><li>Claude API</li></ul>
+            <span class="prow__link"><i class="fa-solid fa-lock"></i></span>
+          </li>
+          <li class="prow" data-group="pessoais">
+            <span class="org">Pessoal</span>
+            <h4>Cash Maker</h4>
+            <p>Gestão financeira pessoal com interface Liquid Glass: lançar uma transação em menos de 10 segundos e ver
+              as finanças inteiras na primeira tela.</p>
+            <ul class="chips chips--sm"><li>Next.js 15</li><li>Prisma</li><li>Tailwind 4</li></ul>
+            <a class="prow__link" href="https://github.com/italosoousa/cash-maker" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
+          </li>
+          <li class="prow" data-group="pessoais">
+            <span class="org">Pessoal</span>
             <h4>Analisador de Planilhas</h4>
             <p>Lê planilhas de vendas e produtos, calcula o lucro bruto e mostra tudo num dashboard.</p>
             <ul class="chips chips--sm"><li>FastAPI</li><li>React</li><li>TypeScript</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">Faculdade</span><a href="https://github.com/italosoousa/universidade-URGEN" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a></div>
+            <a class="prow__link" href="https://github.com/italosoousa/automacao-relatorio" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
+          </li>
+          <li class="prow" data-group="pessoais">
+            <span class="org">Este site</span>
+            <h4>PortfolioHUB</h4>
+            <p>Começou no Bootcamp I em 2025. Esta é a versão 2, com canvas, GSAP e animações guiadas pelo scroll.</p>
+            <ul class="chips chips--sm"><li>HTML</li><li>CSS</li><li>GSAP</li></ul>
+            <a class="prow__link" href="https://github.com/italosoousa/portifolioHUB" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
+          </li>
+          <li class="prow" data-group="faculdade">
+            <span class="org">Faculdade</span>
             <h4>URGEN</h4>
             <p>Gestão da evolução de carreira de servidores, com painéis para professor, RH, chefia e reitoria.</p>
             <ul class="chips chips--sm"><li>React</li><li>TypeScript</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">Faculdade</span><a href="https://github.com/italosoousa/fintrack" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a></div>
+            <a class="prow__link" href="https://github.com/italosoousa/universidade-URGEN" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
+          </li>
+          <li class="prow" data-group="faculdade">
+            <span class="org">Faculdade</span>
             <h4>FinTrack</h4>
             <p>Controle financeiro com interface de linha de comando e web, gráficos e CI no GitHub Actions.</p>
             <ul class="chips chips--sm"><li>Node.js</li><li>JavaScript</li><li>CI</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">Faculdade</span><a href="https://github.com/italosoousa/gestao-de-cursos-ceub" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a></div>
+            <a class="prow__link" href="https://github.com/italosoousa/fintrack" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
+          </li>
+          <li class="prow" data-group="faculdade">
+            <span class="org">Faculdade</span>
             <h4>Gestão de Cursos</h4>
             <p>Sistema acadêmico feito com dois colegas: inscrição de alunos, turmas e perfis.</p>
             <ul class="chips chips--sm"><li>Python</li><li>MySQL</li><li>Tkinter</li></ul>
-          </article>
-          <article class="repo spotlight">
-            <div class="repo__top"><span class="org">Este site</span><a href="https://github.com/italosoousa/portifolioHUB" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a></div>
-            <h4>PortfolioHUB</h4>
-            <p>Começou no Bootcamp I em 2025. Esta é a versão 2, com canvas, GSAP e animações guiadas pelo scroll.</p>
-            <ul class="chips chips--sm"><li>HTML</li><li>CSS</li><li>GSAP</li><li>Canvas</li></ul>
-          </article>
-        </div>
+            <a class="prow__link" href="https://github.com/italosoousa/gestao-de-cursos-ceub" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub"><i class="fa-brands fa-github"></i></a>
+          </li>
+        </ul>
       </div>
     </section>
 

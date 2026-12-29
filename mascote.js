@@ -1,9 +1,14 @@
 /* =========================================================
    Mascote (a logo do Italo): bicho peludo preto de rosto branco.
-   Desenho vetorial com volume (gradientes compartilhados, brilho no pelo,
-   olhos com reflexo) e animação com física: molas para o olhar, a
-   respiração e o "squash & stretch" do pulo; topete e braços com
-   movimento secundário. Um só requestAnimationFrame para todos.
+   Desenho vetorial iluminado como um boneco 3D: luz principal de cima à
+   esquerda, contraluz verde-água à direita, luz rebatida por baixo, brilho
+   especular, sombra dos braços e do rosto no corpo, rosto com espessura e
+   sombra no chão. Ao olhar para os lados as camadas andam em velocidades
+   diferentes (o brilho fica parado, o rosto vira, o olho de fora afina),
+   o que dá a sensação de volume girando.
+   Animação com física: molas para o olhar, a respiração e o "squash &
+   stretch" do pulo; topete e braços com movimento secundário; o corpo
+   reage à velocidade do scroll. Um só requestAnimationFrame para todos.
 
    Uso no HTML: <span data-mascote="feliz" data-tamanho="64" data-segue data-pula></span>
    data-saltita: fica pulando sem parar (preloader).
@@ -47,38 +52,75 @@
       .map(([k, b]) => `<clipPath id="m-boca-${k}"><path d="${b.d}"/></clipPath>`)
       .join("");
     defs.innerHTML = `<defs>
-      <radialGradient id="m-pelo" cx=".34" cy=".22" r=".9">
-        <stop offset="0" stop-color="#34343f"/><stop offset=".38" stop-color="#16161d"/><stop offset="1" stop-color="#050507"/>
+      <radialGradient id="m-pelo" cx=".38" cy=".24" r=".86" fx=".3" fy=".13">
+        <stop offset="0" stop-color="#5b5b70"/><stop offset=".2" stop-color="#33333f"/><stop offset=".52" stop-color="#15151b"/><stop offset="1" stop-color="#030304"/>
       </radialGradient>
-      <radialGradient id="m-membro" cx=".4" cy=".2" r="1">
-        <stop offset="0" stop-color="#2a2a33"/><stop offset=".6" stop-color="#101016"/><stop offset="1" stop-color="#050507"/>
+      <radialGradient id="m-topete" cx=".3" cy=".3" r=".95">
+        <stop offset="0" stop-color="#4a4a5c"/><stop offset=".45" stop-color="#1c1c24"/><stop offset="1" stop-color="#060608"/>
+      </radialGradient>
+      <radialGradient id="m-membro" cx=".36" cy=".2" r=".95" fx=".3" fy=".12">
+        <stop offset="0" stop-color="#474757"/><stop offset=".4" stop-color="#1b1b23"/><stop offset="1" stop-color="#040405"/>
       </radialGradient>
       <linearGradient id="m-borda" x1="0" y1="0" x2=".35" y2="1">
-        <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/>
+        <stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
       </linearGradient>
-      <radialGradient id="m-cara" cx=".42" cy=".3" r=".8">
-        <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6f3ec"/><stop offset="1" stop-color="#d9d3c6"/>
+      <radialGradient id="m-contraluz" cx=".24" cy=".42" r=".8">
+        <stop offset=".78" stop-color="#5eead4" stop-opacity="0"/><stop offset=".92" stop-color="#5eead4" stop-opacity=".3"/><stop offset="1" stop-color="#a7f3e6" stop-opacity=".75"/>
       </radialGradient>
-      <linearGradient id="m-contraluz" x1="0" y1="0" x2="1" y2=".3">
-        <stop offset=".55" stop-color="#5eead4" stop-opacity="0"/><stop offset="1" stop-color="#5eead4" stop-opacity=".3"/>
-      </linearGradient>
+      <radialGradient id="m-rebote" cx=".5" cy=".1" r=".95">
+        <stop offset=".82" stop-color="#818cf8" stop-opacity="0"/><stop offset="1" stop-color="#818cf8" stop-opacity=".42"/>
+      </radialGradient>
       <radialGradient id="m-brilho" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
       </radialGradient>
-      <radialGradient id="m-olho" cx=".4" cy=".3" r=".75">
-        <stop offset="0" stop-color="#2c2c38"/><stop offset="1" stop-color="#0b0b10"/>
+      <radialGradient id="m-brilho-vivo" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".55" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="m-oclusao" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset=".6" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="m-cara" cx=".36" cy=".26" r=".9">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7f4ee"/><stop offset=".85" stop-color="#ddd6c8"/><stop offset="1" stop-color="#c4bcab"/>
+      </radialGradient>
+      <linearGradient id="m-cara-borda" x1="0" y1="0" x2="0" y2="1">
+        <stop offset=".4" stop-color="#b3ab9b"/><stop offset="1" stop-color="#7d766a"/>
+      </linearGradient>
+      <linearGradient id="m-cara-sombra" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1b1b2e" stop-opacity=".42"/><stop offset=".55" stop-color="#1b1b2e" stop-opacity=".1"/><stop offset="1" stop-color="#1b1b2e" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="m-bochecha" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ff8fa3" stop-opacity=".5"/><stop offset="1" stop-color="#ff8fa3" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="m-olho" cx=".4" cy=".3" r=".8">
+        <stop offset="0" stop-color="#3d3d52"/><stop offset=".5" stop-color="#12121a"/><stop offset="1" stop-color="#000"/>
+      </radialGradient>
+      <radialGradient id="m-poca" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#5eead4" stop-opacity=".3"/><stop offset=".5" stop-color="#5eead4" stop-opacity=".1"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="m-sombra" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".6" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="m-clip-corpo"><path d="${CORPO}"/></clipPath>
+      <clipPath id="m-clip-cara"><path d="${CARA}"/></clipPath>
+      <radialGradient id="m-contraluz-braco" cx=".1" cy=".4" r=".95">
+        <stop offset=".7" stop-color="#5eead4" stop-opacity="0"/><stop offset=".9" stop-color="#5eead4" stop-opacity=".32"/><stop offset="1" stop-color="#a7f3e6" stop-opacity=".7"/>
       </radialGradient>
       ${clips}
     </defs>`;
     document.body.prepend(defs);
   }
 
+  // olho como uma esfera polida: sombra da órbita, reflexo da luz principal (em cima, à esquerda),
+  // reflexo menor do outro lado e a luz verde-água rebatida na parte de baixo
   function olhoAberto(lado, rx, ry) {
     const [cx, cy] = OLHO[lado];
-    return `<g class="mascote__olho" data-cx="${cx}" data-cy="${cy}">
+    const n = (v) => v.toFixed(2);
+    return `<g class="mascote__olho" data-cx="${cx}" data-cy="${cy}" data-lado="${lado === "esq" ? -1 : 1}">
+      <ellipse class="mascote__orbita" cx="${cx}" cy="${cy + 1.8}" rx="${rx + 1.3}" ry="${ry + 1.3}"/>
       <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#m-olho)"/>
-      <circle class="mascote__reflexo" cx="${cx + rx * 0.32}" cy="${cy - ry * 0.38}" r="${(rx * 0.34).toFixed(2)}"/>
-      <circle class="mascote__reflexo mascote__reflexo--2" cx="${cx - rx * 0.3}" cy="${cy + ry * 0.42}" r="${(rx * 0.16).toFixed(2)}"/>
+      <path class="mascote__iris" d="M${n(cx - rx * 0.6)} ${n(cy + ry * 0.42)} Q${cx} ${n(cy + ry * 1.02)} ${n(cx + rx * 0.6)} ${n(cy + ry * 0.42)}"/>
+      <ellipse class="mascote__reflexo" cx="${n(cx - rx * 0.3)}" cy="${n(cy - ry * 0.38)}" rx="${n(rx * 0.36)}" ry="${n(ry * 0.3)}" transform="rotate(-20 ${n(cx - rx * 0.3)} ${n(cy - ry * 0.38)})"/>
+      <circle class="mascote__reflexo mascote__reflexo--2" cx="${n(cx + rx * 0.36)}" cy="${n(cy + ry * 0.3)}" r="${n(rx * 0.14)}"/>
     </g>`;
   }
 
@@ -107,7 +149,8 @@
   function boca(humor) {
     const b = BOCAS[humor];
     if (b) {
-      return `<path class="mascote__boca" d="${b.d}"/><rect class="mascote__dentes" clip-path="url(#m-boca-${humor})" x="94" y="98" width="44" height="15"/>`;
+      const lingua = humor === "feliz" ? 'cx="114" cy="120.5" rx="10" ry="5.5"' : 'cx="115" cy="126" rx="11" ry="6.5"';
+      return `<path class="mascote__boca" d="${b.d}"/><ellipse class="mascote__lingua" clip-path="url(#m-boca-${humor})" ${lingua}/><rect class="mascote__dentes" clip-path="url(#m-boca-${humor})" x="94" y="98" width="44" height="15"/>`;
     }
     switch (humor) {
       case "preocupado":
@@ -119,21 +162,57 @@
     }
   }
 
+  const MUSCULO = "M78 136 Q96 148 113 139 M117 139 Q134 148 152 136 M115 150 L115 172";
+
   function desenho(humor) {
     const zzz = humor === "dormindo" ? '<g class="mascote__zzz"><text x="176" y="58">z</text><text x="190" y="40">z</text></g>' : "";
-    return `<g class="mascote__tudo">
-      <ellipse class="mascote__pe" data-p="pe-esq" cx="95" cy="187" rx="21" ry="11"/>
-      <ellipse class="mascote__pe" data-p="pe-dir" cx="135" cy="187" rx="21" ry="11"/>
+    return `<g class="mascote__chao">
+        <ellipse class="mascote__poca" cx="115" cy="194" rx="96" ry="10"/>
+        <ellipse class="mascote__sombra" data-p="sombra" cx="115" cy="194.5" rx="64" ry="6.5"/>
+      </g>
+      <g class="mascote__tudo">
+      <g data-p="pe-esq"><ellipse class="mascote__pe" cx="95" cy="187" rx="21" ry="11"/><ellipse class="mascote__pe-luz" cx="88" cy="181.5" rx="10" ry="3"/></g>
+      <g data-p="pe-dir"><ellipse class="mascote__pe" cx="135" cy="187" rx="21" ry="11"/><ellipse class="mascote__pe-luz" cx="128" cy="181.5" rx="10" ry="3"/></g>
       <g class="mascote__corpo" data-p="corpo">
-        <path class="mascote__pelo" data-p="topete" d="${TOPETE}"/>
+        <g data-p="topete">
+          <path class="mascote__pelo mascote__pelo--topete" d="${TOPETE}"/>
+          <path class="mascote__fio" d="M52 47 C60 42 71 41 80 46 M86 45 C84 35 89 26 97 19 M117 38 C120 28 128 21 138 18 M144 43 C151 37 160 35 169 36"/>
+        </g>
         <path class="mascote__pelo mascote__pelo--corpo" d="${CORPO}"/>
-        <path class="mascote__contraluz" d="${CORPO}"/>
-        <ellipse class="mascote__brilho" cx="82" cy="72" rx="26" ry="12" transform="rotate(-28 82 72)"/>
-        <path class="mascote__musculo" d="M78 136 Q96 148 113 139 M117 139 Q134 148 152 136 M115 150 L115 172"/>
-        <g data-p="braco-esq"><path class="mascote__membro" d="${BRACO_ESQ}"/><path class="mascote__musculo" d="M22 144 Q33 137 46 143"/></g>
-        <g data-p="braco-dir"><path class="mascote__membro" d="${BRACO_DIR}"/><path class="mascote__musculo" d="M208 144 Q197 137 184 143"/></g>
+        <g clip-path="url(#m-clip-corpo)">
+          <path class="mascote__rebote" d="${CORPO}"/>
+          <path class="mascote__contraluz" d="${CORPO}"/>
+          <ellipse class="mascote__oclusao" cx="117" cy="126" rx="64" ry="27"/>
+          <g data-p="luz">
+            <ellipse class="mascote__brilho" cx="54" cy="80" rx="19" ry="34" transform="rotate(24 54 80)"/>
+            <ellipse class="mascote__brilho mascote__brilho--vivo" cx="47" cy="76" rx="4.6" ry="12" transform="rotate(24 47 76)"/>
+            <ellipse class="mascote__brilho" cx="150" cy="52" rx="30" ry="7" transform="rotate(12 150 52)"/>
+          </g>
+          <path class="mascote__sombra-braco" data-p="sombra-esq" d="${BRACO_ESQ}"/>
+          <path class="mascote__sombra-braco" data-p="sombra-dir" d="${BRACO_DIR}"/>
+        </g>
+        <path class="mascote__musculo mascote__musculo--sombra" d="${MUSCULO}"/>
+        <path class="mascote__musculo" d="${MUSCULO}" transform="translate(0 1.8)"/>
+        <g data-p="braco-esq">
+          <path class="mascote__membro" d="${BRACO_ESQ}"/>
+          <path class="mascote__rebote" d="${BRACO_ESQ}"/>
+          <path class="mascote__fio mascote__fio--braco" d="M40 100 C27 104 18.5 117 18.5 131 C18.5 142 22 151 24.5 160"/>
+          <path class="mascote__musculo" d="M22 144 Q33 137 46 143"/>
+        </g>
+        <g data-p="braco-dir">
+          <path class="mascote__membro" d="${BRACO_DIR}"/>
+          <path class="mascote__rebote" d="${BRACO_DIR}"/>
+          <path class="mascote__contraluz mascote__contraluz--braco" d="${BRACO_DIR}"/>
+          <path class="mascote__musculo" d="M208 144 Q197 137 184 143"/>
+        </g>
         <g data-p="rosto">
+          <path class="mascote__cara-borda" d="${CARA}" transform="translate(0 3)"/>
           <path class="mascote__cara" d="${CARA}"/>
+          <g clip-path="url(#m-clip-cara)">
+            <rect class="mascote__cara-sombra" x="60" y="52" width="110" height="46"/>
+            <ellipse class="mascote__bochecha" cx="80" cy="106" rx="13" ry="8"/>
+            <ellipse class="mascote__bochecha" cx="150" cy="106" rx="13" ry="8"/>
+          </g>
           <g data-p="olhos">${sobrancelhas(humor)}${olhos(humor)}</g>
           ${boca(humor)}
         </g>
@@ -146,6 +225,7 @@
     s.x += s.v * dt;
   };
   const GRAVIDADE = 1500;
+  let vento = 0; // velocidade do scroll, de -1 (subindo) a 1 (descendo)
   const ACENO_DURA = 1.9;
   const BASE_Y = 190;
 
@@ -181,9 +261,12 @@
       squash: { x: 0, v: 0 },
       topete: { x: 0, v: 0 },
       aceno: { t: -1 },
+      vento: { x: 0, v: 0 },
+      ocio: 5 + Math.random() * 6,
       piscar: { t: -1, proximo: 1.5 + Math.random() * 3, duplo: false },
       mudar(humor) {
         if (humor === m.humor) return;
+        if (m.humor && !reduced) m.squash.v += 2.2; // troca de humor: um "pop"
         m.humor = humor;
         svg.setAttribute("class", `mascote mascote--${humor}${pula ? " is-tocavel" : ""}`);
         svg.innerHTML = desenho(humor);
@@ -225,31 +308,42 @@
     const ly = m.olhar.y.x;
     const respira = Math.sin(t * 1.75 + m.fase) * (m.humor === "dormindo" ? 1.4 : 1);
     const p = m.pulo;
-    const q = m.squash.x;
+    const w = Math.max(-1, Math.min(1, m.vento.x)); // scroll: + descendo, - subindo
+    const q = m.squash.x + w * 0.035;
 
     // corpo inteiro: pulo + squash & stretch, com o pé como pivô
     const sy = 1 + q;
     const sx = 1 - q * 0.55;
     transforma(P.tudo, `translate(0 ${(-p.y).toFixed(2)}) translate(115 ${BASE_Y}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-115 -${BASE_Y})`);
 
+    // sombra no chão: encolhe e clareia quando ele sobe
+    const alto = Math.min(1, p.y / 70);
+    transforma(P.sombra, `translate(115 194.5) scale(${(1 - alto * 0.45 - q * 0.5).toFixed(3)} ${(1 - alto * 0.3).toFixed(3)}) translate(-115 -194.5)`);
+    if (P.sombra) P.sombra.setAttribute("opacity", (1 - alto * 0.6).toFixed(3));
+
     // respiração e inclinação na direção do olhar
     const rsy = 1 + respira * 0.018;
     const rsx = 1 - respira * 0.009;
-    transforma(P.corpo, `translate(115 186) rotate(${(lx * 2.2).toFixed(3)}) scale(${rsx.toFixed(4)} ${rsy.toFixed(4)}) translate(-115 -186)`);
+    transforma(P.corpo, `translate(115 186) rotate(${(lx * 2.4).toFixed(3)}) scale(${rsx.toFixed(4)} ${rsy.toFixed(4)}) translate(-115 -186)`);
 
-    // rosto e olhos seguem o olhar (paralaxe: olhos andam mais que o rosto)
-    transforma(P.rosto, `translate(${(lx * 4.2).toFixed(2)} ${(ly * 3.2 + respira * 0.5).toFixed(2)})`);
-    transforma(P.olhos, `translate(${(lx * 2.6).toFixed(2)} ${(ly * 2).toFixed(2)})`);
+    // volume: o brilho fica preso à luz, então anda ao contrário do rosto
+    transforma(P.luz, `translate(${(-lx * 7).toFixed(2)} ${(-ly * 4).toFixed(2)})`);
 
-    // topete: atrasa em relação ao corpo (movimento secundário)
+    // rosto gira sobre o corpo: anda mais que ele e estreita um pouco na borda
+    const vira = 1 - Math.abs(lx) * 0.05;
+    transforma(P.rosto, `translate(${(lx * 5.6).toFixed(2)} ${(ly * 3.4 + respira * 0.5).toFixed(2)}) translate(115 95) scale(${vira.toFixed(4)} 1) translate(-115 -95)`);
+    transforma(P.olhos, `translate(${(lx * 3).toFixed(2)} ${(ly * 2.2 + w * 1.2).toFixed(2)})`);
+
+    // topete: atrasa em relação ao corpo (movimento secundário) e estica com o vento
     const ondula = Math.sin(t * 1.3 + m.fase) * 1.6;
-    transforma(P.topete, `translate(115 62) rotate(${(ondula - lx * 3 + m.topete.x).toFixed(3)}) scale(1 ${(1 - m.topete.x * 0.012).toFixed(4)}) translate(-115 -62)`);
+    transforma(P.topete, `translate(${(lx * 2.4).toFixed(2)} 0) translate(115 62) rotate(${(ondula - lx * 3 + m.topete.x).toFixed(3)}) scale(1 ${(1 - m.topete.x * 0.012 + w * 0.16).toFixed(4)}) translate(-115 -62)`);
 
-    // braços balançam em contrafase; no ar, sobem
+    // braços balançam em contrafase; no ar (e no vento do scroll) sobem
     const ar = Math.min(1, p.y / 26);
+    const sopro = Math.max(0, w) * 34 + Math.min(0, w) * 6;
     const balanco = Math.sin(t * 1.75 + m.fase - 0.6) * 2.5;
-    transforma(P["braco-esq"], `rotate(${(balanco + ar * 28 - q * 30 + lx * 3).toFixed(2)} 48 104)`);
-    let anguloDir = -balanco - ar * 28 + q * 30 + lx * 3;
+    const anguloEsq = balanco + ar * 28 - m.squash.x * 30 + lx * 3 + sopro;
+    let anguloDir = -balanco - ar * 28 + m.squash.x * 30 + lx * 3 - sopro;
     const a = m.aceno.t;
     if (a >= 0) {
       const sobe = Math.min(1, a / 0.32);
@@ -258,7 +352,14 @@
       const vaiVem = Math.sin((a - 0.32) * 13) * 17 * Math.min(1, Math.max(0, (a - 0.2) / 0.2));
       anguloDir = anguloDir * (1 - e) + e * (-148 + vaiVem);
     }
-    transforma(P["braco-dir"], `rotate(${anguloDir.toFixed(2)} 182 104)`);
+    // o braço do lado para onde ele vira fica um pouco menor (mais longe)
+    const giroEsq = `translate(48 104) rotate(${anguloEsq.toFixed(2)}) scale(${(1 + lx * 0.045).toFixed(4)}) translate(-48 -104)`;
+    const giroDir = `translate(182 104) rotate(${anguloDir.toFixed(2)}) scale(${(1 - lx * 0.045).toFixed(4)}) translate(-182 -104)`;
+    transforma(P["braco-esq"], giroEsq);
+    transforma(P["braco-dir"], giroDir);
+    // sombra de cada braço no corpo: mesma pose, deslocada para longe da luz
+    transforma(P["sombra-esq"], `translate(6 5) ${giroEsq}`);
+    transforma(P["sombra-dir"], `translate(-3 6) ${giroDir}`);
 
     // pés: no ar ficam um pouco abertos
     transforma(P["pe-esq"], `rotate(${(ar * 8).toFixed(2)} 95 187)`);
@@ -271,11 +372,13 @@
       fecha = k < 0.4 ? k / 0.4 : 1 - (k - 0.4) / 0.6;
       fecha = Math.max(0, Math.min(1, fecha));
     }
-    const olhoSy = 1 - fecha * 0.92 + (p.y > 2 ? 0.06 : 0);
+    const olhoSy = 1 - fecha * 0.92 + (p.y > 2 ? 0.06 : 0) + Math.abs(w) * 0.08;
     m.olhosAbertos.forEach((o) => {
       const cx = o.dataset.cx;
       const cy = o.dataset.cy;
-      transforma(o, `translate(${cx} ${cy}) scale(1 ${olhoSy.toFixed(3)}) translate(-${cx} -${cy})`);
+      // o olho do lado para onde ele olha chega perto da borda e afina
+      const olhoSx = 1 - 0.16 * Math.max(0, Number(o.dataset.lado) * lx);
+      transforma(o, `translate(${cx} ${cy}) scale(${olhoSx.toFixed(3)} ${olhoSy.toFixed(3)}) translate(-${cx} -${cy})`);
     });
   }
 
@@ -321,6 +424,23 @@
     // aceno
     if (m.aceno.t >= 0 && (m.aceno.t += dt) > ACENO_DURA) m.aceno.t = -1;
 
+    // vento do scroll: o corpo segue com atraso e o topete leva um tranco
+    const antesVento = m.vento.x;
+    mola(m.vento, vento, 120, 14, dt);
+    m.topete.v += (m.vento.x - antesVento) * 420;
+
+    // parado há um tempo: se mexe sozinho (pulinho, aceno ou uma olhada)
+    if (m.segue && !m.saltita && (m.ocio -= dt) <= 0) {
+      m.ocio = 7 + Math.random() * 9;
+      const sorte = Math.random();
+      if (sorte < 0.4) m.pular(0.6);
+      else if (sorte < 0.7) m.acenar();
+      else {
+        m.olhar.ax = Math.random() < 0.5 ? -1 : 1;
+        m.olhar.ay = -0.3;
+      }
+    }
+
     // piscar (só quem está de olho aberto), às vezes duas vezes
     const b = m.piscar;
     if (m.olhosAbertos.length) {
@@ -347,6 +467,7 @@
       const dt = Math.min(1 / 30, (agora - antes) / 1000);
       antes = agora;
       const t = agora / 1000;
+      vento *= Math.pow(0.02, dt); // sem scroll, o vento morre em menos de um segundo
       if (!document.hidden)
         instancias.forEach((m) => {
           if (!m.svg.isConnected) return instancias.delete(m);
@@ -356,6 +477,23 @@
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+
+    // velocidade do scroll (px/s), normalizada
+    let ultimoY = scrollY;
+    let ultimoT = performance.now();
+    addEventListener(
+      "scroll",
+      () => {
+        const agora = performance.now();
+        const dt = Math.max(8, agora - ultimoT);
+        const v = ((scrollY - ultimoY) / dt) * 1000;
+        ultimoY = scrollY;
+        ultimoT = agora;
+        const alvo = Math.max(-1, Math.min(1, v / 2600));
+        if (Math.abs(alvo) > Math.abs(vento)) vento = alvo;
+      },
+      { passive: true },
+    );
 
     // um só ouvinte para todos que seguem o ponteiro; parados, olham em volta
     let ocioso;

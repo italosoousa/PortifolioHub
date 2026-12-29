@@ -15,7 +15,7 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 | **Início** | Nome, frases que se alternam (CTO, engenheiro, empreendedor…) e um planeta com anéis feito de partículas |
 | **Sobre** | Foto, trajetória e números da carreira |
 | **Experiência** | Linha do tempo: a startup em andamento, CTO da B.stories, consultoria em automação e IA, estágio na ABR Telecom e técnico de TI |
-| **Projetos** | Sistemas da B.stories, da BLOQ, o Fit Bloq Jr e projetos pessoais. Os privados aparecem descritos, sem link |
+| **Projetos** | Sete destaques em carrossel (com prints e janela de detalhes) e uma lista com filtro para os outros: empresas, pessoais e faculdade. Os privados aparecem descritos, sem link |
 | **Stack** | Backend, frontend, DevOps, IA no desenvolvimento, automação e idiomas |
 | **Formação** | Engenharia de Software no UniCEUB e o Elwood College, na Austrália |
 | **Certificados** | Alura, Udemy e Acknowledge Education |
@@ -27,7 +27,8 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 - **Um astro por seção**, feito de partículas com luz e sombra: planeta com anéis, planeta com lua, sistema solar, cinturão de asteroides, luas em órbita, horizonte de um planeta gigante e uma galáxia. Ele se transforma no próximo conforme você rola.
 - **Salto no hiperespaço** na entrada do site (depois da contagem "Preparando o lançamento") e no link "Voltar à órbita inicial".
 - Estrelas que viram riscos quando o scroll acelera.
-- Cometa que desce pela linha do tempo, projetos em scroll horizontal, texto que acende palavra por palavra, contadores, cursor magnético e cards com inclinação 3D.
+- Cometa que desce pela linha do tempo, projetos em scroll horizontal (com contador, print que desliza na moldura e números que contam), texto que acende palavra por palavra, contadores, cursor magnético e cards com inclinação 3D.
+- **Mascote** desenhado em vetor com luz de boneco 3D (luz principal, contraluz, sombra no chão): segue o cursor girando o rosto, pula, acena, se mexe sozinho quando fica parado e reage à velocidade do scroll.
 - Quem usa "reduzir movimento" no sistema vê a página sem animações.
 
 ---
@@ -51,6 +52,7 @@ index.html   conteúdo do site (em português)
 style.css    visual e layout
 main.js      céu, astros, animações e navegação
 i18n.js      versão em inglês e o botão PT · EN
+mascote.js   desenho e física do mascote, e o guia que comenta cada seção
 planets.js   planetas do carrossel de tecnologias (um por tecnologia)
 images/      foto e logos
 Documents/   slides de habilidades em PDF

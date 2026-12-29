@@ -159,6 +159,26 @@
     "Este site": "This site",
     "Ver no GitHub": "View on GitHub",
 
+    // cartões enxutos do carrossel e filtro da lista
+    "O ERP complementar da rede: logística, estoque, marketplaces, SAC e financeiro numa só aplicação.":
+      "The group's complementary ERP: logistics, inventory, marketplaces, customer service and finance in a single app.",
+    "O cliente escaneia o QR da etiqueta, confirma a compra e entra numa jornada de cupons que leva de volta ao site.":
+      "The customer scans the QR code on the tag, confirms the purchase and starts a coupon journey that leads back to the site.",
+    "Junta dois ERPs, banco e boletos de quatro empresas, confere sozinho e aponta o risco antes de pagar.":
+      "Brings together two ERPs, the bank and the bills of four companies, reconciles on its own and flags the risk before paying.",
+    "Lê os pedidos dos marketplaces, decide de qual estoque sai cada item e avisa a loja.":
+      "Reads the marketplace orders, decides which stock each item ships from and notifies the store.",
+    "Central de ajuda interna: cada processo com passo a passo, prints anotados e vídeo narrado.":
+      "Internal help center: every process with step-by-step instructions, annotated screenshots and narrated video.",
+    "Site da escola de vôlei de praia e painel dos professores para as mensalidades das 3 unidades.":
+      "The beach volleyball school's website and the coaches' dashboard for tuition across its 3 locations.",
+    "Landing page de um evento na loja, feita em 4 dias: missões, ingresso numerado e prêmios ao vivo.":
+      "Landing page for an in-store event, built in 4 days: missions, numbered tickets and a live prize counter.",
+    "Filtrar projetos": "Filter projects",
+    "Todos": "All",
+    "Empresas": "Companies",
+    "Pessoais": "Personal",
+
     // Operação B.stories (cartão e janela de detalhes)
     "Tela inicial da plataforma Operação B.stories":
       "Home screen of the Operação B.stories platform",

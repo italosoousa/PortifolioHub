@@ -1071,6 +1071,8 @@
         invalidateOnRefresh: true,
         anticipatePin: 1,
       },
+      // no tween (e não no ScrollTrigger): o contador segue o trilho, que anda com atraso (scrub)
+      onUpdate: () => projectsHud(-gsap.getProperty(hTrack, "x"), dist()),
     });
 
     $$(".pcard").forEach((card) => {
@@ -1091,15 +1093,21 @@
           },
         }
       );
-      gsap.fromTo(
-        $(".viz", card),
-        { xPercent: 18 },
-        {
-          xPercent: -18,
-          ease: "none",
-          scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "right left", scrub: true },
-        }
-      );
+      // o print desliza dentro da moldura enquanto o cartão cruza a tela
+      const shot = $(".pcard__visual img", card);
+      if (shot)
+        gsap.fromTo(
+          shot,
+          { xPercent: 4, scale: 1.1 },
+          {
+            xPercent: -4,
+            scale: 1.1,
+            ease: "none",
+            scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "right left", scrub: true },
+          }
+        );
+      // os números do cartão contam até o valor quando ele entra
+      countStats(card, { trigger: card, containerAnimation: tween, start: "left 85%", once: true });
     });
   });
 
@@ -1112,15 +1120,36 @@
       ease: "expo.out",
       scrollTrigger: { trigger: ".hscroll", start: "top 85%" },
     });
+    $$(".pcard").forEach((card) => countStats(card, { trigger: card, start: "top 85%", once: true }));
   });
+
+  // "1.000+" e "45+" sobem de zero; textos como "RLS" ficam como estão
+  function countStats(card, trigger) {
+    $$(".pcard__stats strong", card).forEach((el) => {
+      const m = el.textContent.trim().match(/^(\d[\d.,]*)(\D*)$/);
+      if (!m) return;
+      const sep = m[1].match(/[.,]/);
+      const end = Number(m[1].replace(/[.,]/g, ""));
+      const o = { v: 0 };
+      const fmt = (n) => (sep ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep[0]) : String(n)) + m[2];
+      gsap.to(o, {
+        v: end,
+        duration: 1.4,
+        ease: "power3.out",
+        scrollTrigger: trigger,
+        onUpdate: () => (el.textContent = fmt(Math.round(o.v))),
+        onComplete: () => (el.textContent = fmt(end)),
+      });
+    });
+  }
 
   // once + clearProps: a animação não reinicia no meio (deixando o cartão meio apagado)
   // e não sobra transform inline que anule o hover
-  ScrollTrigger.batch(".repo", {
-    start: "top 90%",
+  ScrollTrigger.batch(".prow", {
+    start: "top 92%",
     once: true,
     onEnter: (els) =>
-      gsap.from(els, { y: 50, opacity: 0, scale: 0.96, duration: 1, ease: "expo.out", stagger: 0.07, clearProps: "transform,opacity" }),
+      gsap.from(els, { y: 24, opacity: 0, duration: 0.8, ease: "expo.out", stagger: 0.05, clearProps: "transform,opacity" }),
   });
 
   /* ---------- stack ---------- */
@@ -1304,6 +1333,87 @@
     });
   }
 
+  /* ---------- projetos: contador do carrossel, cartão clicável e filtro da lista ---------- */
+  // pos = quanto o trilho já andou; max = o quanto ele pode andar
+  function projectsHud(pos, max) {
+    const now = $("[data-hud-now]");
+    const bar = $("[data-hud-bar]");
+    if (!now || !bar) return;
+    const cards = $$(".pcard");
+    if (!cards.length) return;
+    const p = max > 0 ? Math.min(1, Math.max(0, pos / max)) : 0;
+    // ponto de referência: começa no centro do 1º cartão e termina no centro do último
+    const first = cards[0].offsetLeft + cards[0].offsetWidth / 2;
+    const last = cards[cards.length - 1];
+    const mid = pos + first + (last.offsetLeft + last.offsetWidth / 2 - max - first) * p;
+    let best = 0;
+    let bestD = Infinity;
+    cards.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    const txt = String(best + 1).padStart(2, "0");
+    if (now.textContent !== txt) {
+      now.textContent = txt;
+      now.classList.remove("is-tick");
+      void now.offsetWidth; // reinicia a animação do número
+      now.classList.add("is-tick");
+    }
+    bar.style.setProperty("--p", p.toFixed(4));
+    cards.forEach((c, i) => c.classList.toggle("is-current", i === best));
+  }
+
+  function setupProjects() {
+    const total = $("[data-hud-total]");
+    if (total) total.textContent = String($$(".pcard").length).padStart(2, "0");
+
+    // celular (e desktop sem GSAP): o carrossel rola de lado e o contador acompanha
+    const view = $(".hscroll__view");
+    if (view) {
+      const sync = () => projectsHud(view.scrollLeft, view.scrollWidth - view.clientWidth);
+      view.addEventListener("scroll", sync, { passive: true });
+      sync();
+    }
+
+    // o cartão inteiro abre os detalhes (links e o próprio botão seguem funcionando)
+    $$(".pcard").forEach((card) => {
+      const btn = $("[data-open-project]", card);
+      if (!btn) return;
+      card.addEventListener("click", (e) => {
+        if (!e.target.closest("a, button")) btn.click();
+      });
+    });
+
+    // filtro da lista "Outros projetos"
+    const rows = $$(".prow");
+    const buttons = $$(".pfilter [data-filter]");
+    buttons.forEach((b) => {
+      const n = b.dataset.filter === "todos" ? rows.length : rows.filter((r) => r.dataset.group === b.dataset.filter).length;
+      const count = document.createElement("span");
+      count.className = "pfilter__n";
+      count.textContent = n;
+      b.appendChild(count);
+      b.addEventListener("click", () => {
+        if (b.getAttribute("aria-pressed") === "true") return;
+        buttons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+        const shown = [];
+        rows.forEach((r) => {
+          const on = b.dataset.filter === "todos" || r.dataset.group === b.dataset.filter;
+          r.hidden = !on;
+          if (on) shown.push(r);
+        });
+        if (hasGsap && !reduced) {
+          window.gsap.fromTo(
+            shown,
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: "expo.out", stagger: 0.035, overwrite: true, clearProps: "transform,opacity" }
+          );
+          window.ScrollTrigger.refresh(); // a lista mudou de altura: o que vem abaixo mudou de lugar
+        }
+      });
+    });
+  }
+
   function setupNav(lenisInstance) {
     const nav = $(".nav");
     const links = $$(".nav__links a");
@@ -1365,6 +1475,8 @@
       const onWide = () => wide.matches && closeMenu();
       wide.addEventListener ? wide.addEventListener("change", onWide) : wide.addListener(onWide);
     }
+
+    setupProjects();
 
     /* ---------- janela de detalhes dos projetos (<dialog>) ---------- */
     $$("[data-open-project]").forEach((btn) => {

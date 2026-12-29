@@ -1890,7 +1890,9 @@ body.is-loading .nav__actions > * {
     height: 100vh;
     height: 100svh;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
     padding-top: 76px;
     box-sizing: border-box;
   }
@@ -1910,16 +1912,17 @@ body.is-loading .nav__actions > * {
 
 .pcard {
   --sat: 70%;
-  width: min(440px, 82vw);
+  width: min(460px, 84vw);
   flex: none;
   display: flex;
   flex-direction: column;
   transform-style: preserve-3d;
+  cursor: pointer;
 }
 
 .pcard__visual {
   position: relative;
-  height: 240px;
+  height: 300px;
   overflow: hidden;
   background:
     radial-gradient(120% 90% at 20% 0%, hsla(var(--hue), 80%, 60%, 0.35), transparent 60%),
@@ -1938,10 +1941,10 @@ body.is-loading .nav__actions > * {
 }
 
 .pcard__body {
-  padding: 26px 26px 28px;
+  padding: 22px 24px 14px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   flex: 1;
 }
 
@@ -1973,16 +1976,93 @@ body.is-loading .nav__actions > * {
 }
 
 .pcard h3 {
-  font-size: 28px;
+  font-size: 26px;
   line-height: 1.1;
   letter-spacing: -0.035em;
   font-weight: 500;
+  text-wrap: balance;
 }
 
 .pcard p {
   color: var(--muted);
   font-size: 15px;
+  line-height: 1.5;
   flex: 1;
+  text-wrap: pretty;
+}
+
+/* rodapé do cartão: três tecnologias principais e a chamada para os detalhes */
+.pcard__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.pcard__foot .chips {
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pcard__foot .chips li {
+  white-space: nowrap;
+}
+
+.chips .chips__more {
+  background: none;
+  border-style: dashed;
+  color: var(--muted);
+}
+
+/* contador do carrossel */
+.hscroll__hud {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline: var(--gutter);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.hscroll__now {
+  display: inline-block;
+  color: var(--text);
+}
+
+.hscroll__now.is-tick {
+  animation: hud-tick 0.45s var(--ease);
+}
+
+@keyframes hud-tick {
+  from { transform: translateY(70%); opacity: 0; }
+}
+
+.hscroll__bar {
+  width: min(240px, 44vw);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--border-2);
+  overflow: hidden;
+}
+
+.hscroll__bar i {
+  display: block;
+  height: 100%;
+  background: var(--grad);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+
+.hscroll__bicho {
+  margin-bottom: -6px;
 }
 
 .hscroll__end {
@@ -2247,50 +2327,192 @@ body.is-loading .nav__actions > * {
   to { transform: scaleY(1); transform-origin: bottom; }
 }
 
-/* repo grid */
-.repo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 14px;
+/* outros projetos: lista compacta com filtro */
+.projects__more {
+  padding-top: clamp(36px, 6vw, 88px);
 }
 
-.repo {
-  padding: 22px;
+.plist__head {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: transform 0.5s var(--ease);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 20px;
 }
 
-/* só em telas com mouse: no toque o efeito ficava preso depois do tap */
+.plist__head .sub-title {
+  margin: 0;
+}
+
+.pfilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pfilter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.3s, background 0.3s, border-color 0.3s, transform 0.2s var(--ease);
+}
+
+.pfilter button:active {
+  transform: scale(0.96);
+}
+
+.pfilter__n {
+  font-family: var(--mono);
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.pfilter button[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: #0b0b10;
+}
+
+.pfilter button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
 @media (hover: hover) {
-  .repo:hover {
-    transform: translateY(-4px);
+  .pfilter button[aria-pressed="false"]:hover {
+    color: var(--text);
+    border-color: var(--border-2);
   }
 }
 
-.repo__top {
-  display: flex;
-  justify-content: space-between;
+.plist {
+  border-top: 1px solid var(--border);
+}
+
+.prow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px minmax(150px, 210px) minmax(0, 1fr) auto 28px;
   align-items: center;
-  color: var(--muted);
-  font-size: 14px;
+  gap: 6px 24px;
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.35s var(--ease);
 }
 
-.repo__top a:hover {
-  color: var(--text);
+.prow[hidden] {
+  display: none;
 }
 
-.repo h4 {
-  font-size: 19px;
+.prow h4 {
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.02em;
+  transition: transform 0.45s var(--ease);
 }
 
-.repo p {
+.prow p {
   font-size: 14px;
+  line-height: 1.5;
   color: var(--muted);
-  flex: 1;
+  text-wrap: pretty;
+}
+
+.prow .chips {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.prow .chips li {
+  white-space: nowrap;
+}
+
+.prow__link {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  justify-self: end;
+  font-size: 14px;
+  color: var(--dim);
+  transition: color 0.3s, transform 0.45s var(--ease);
+}
+
+a.prow__link {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* a linha inteira vira o link do GitHub */
+a.prow__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+a.prow__link:focus-visible {
+  outline: none;
+}
+
+.prow:has(a.prow__link:focus-visible) {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+@media (hover: hover) {
+  .prow:hover {
+    background: var(--surface);
+  }
+
+  .prow:hover h4 {
+    transform: translateX(6px);
+  }
+
+  .prow:hover a.prow__link {
+    color: var(--text);
+    transform: scale(1.15);
+  }
+}
+
+/* telas médias: as tecnologias descem para baixo da descrição, que ganha largura */
+@media (max-width: 1180px) {
+  .prow {
+    grid-template-columns: 92px minmax(150px, 210px) minmax(0, 1fr) 28px;
+  }
+
+  .prow .org,
+  .prow h4,
+  .prow__link { grid-row: 1 / 3; }
+  .prow__link { grid-column: 4; }
+  .prow p { grid-area: 1 / 3; }
+  .prow .chips { grid-area: 2 / 3; justify-content: flex-start; }
+}
+
+@media (max-width: 860px) {
+  .prow {
+    grid-template-columns: minmax(0, 1fr) 28px;
+    gap: 4px 12px;
+    padding: 16px 4px;
+  }
+
+  .prow .org { grid-area: 1 / 1; }
+  .prow__link { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  .prow h4 { grid-area: 2 / 1; }
+  .prow p { grid-area: 3 / 1 / 4 / 3; }
+  .prow .chips { grid-area: 4 / 1 / 5 / 3; justify-content: flex-start; flex-wrap: wrap; margin-top: 6px; }
 }
 
 /* ---------- skills (bento) ---------- */
@@ -2744,20 +2966,35 @@ body.is-loading .nav__actions > * {
   }
 
   /* sem scroll horizontal fixado no celular: vira carrossel com arrasto */
-  .hscroll {
+  .hscroll__view {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
 
-  .hscroll::-webkit-scrollbar {
+  .hscroll__view::-webkit-scrollbar {
     display: none;
   }
 
   .hscroll__track {
-    padding-inline: 16px;
+    padding: 28px 16px 22px;
     gap: 14px;
+  }
+
+  .hscroll__hud {
+    padding-inline: 16px;
+    padding-bottom: 36px;
+  }
+
+  .pcard__visual {
+    height: 216px;
+  }
+
+  /* cartão estreito: duas tecnologias cabem ao lado do "Ver detalhes" */
+  .pcard__foot .chips li:nth-child(n + 3) {
+    display: none;
   }
 
   .pcard {
@@ -2800,7 +3037,8 @@ body.is-loading .nav__actions > * {
   height: 100%;
   object-fit: cover;
   object-position: 0 0;
-  transition: transform 0.8s var(--ease);
+  filter: saturate(0.92) brightness(0.9);
+  transition: filter 0.5s var(--ease);
 }
 
 /* escurece a base do print para o número e a borda não brigarem com a tela clara */
@@ -2810,6 +3048,49 @@ body.is-loading .nav__actions > * {
   inset: 0;
   background: linear-gradient(180deg, transparent 55%, rgba(7, 7, 11, 0.55));
   pointer-events: none;
+}
+
+/* um brilho cruza o print quando o mouse entra no cartão */
+.pcard__visual--shot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.22) 50%, transparent 62%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pcard:hover .pcard__visual--shot::before {
+    transform: translateX(110%);
+    transition: transform 0.9s var(--ease);
+  }
+}
+
+/* o cartão da vez no carrossel ganha a borda mais clara */
+.pcard {
+  transition: border-color 0.5s var(--ease);
+}
+
+.pcard.is-current {
+  border-color: var(--border-2);
+}
+
+/* janela de detalhes: os blocos entram em cascata */
+@keyframes pmodal-rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pmodal[open] .pmodal__inner > :not(.pmodal__close) {
+    animation: pmodal-rise 0.7s var(--ease) both;
+  }
+
+  .pmodal[open] .pmodal__inner > :nth-child(3) { animation-delay: 0.07s; }
+  .pmodal[open] .pmodal__inner > :nth-child(4) { animation-delay: 0.14s; }
+  .pmodal[open] .pmodal__inner > :nth-child(5) { animation-delay: 0.21s; }
+  .pmodal[open] .pmodal__inner > :nth-child(n + 6) { animation-delay: 0.28s; }
 }
 
 .pcard__visual--shot .pcard__index {
@@ -2822,7 +3103,11 @@ body.is-loading .nav__actions > * {
 
 @media (hover: hover) {
   .pcard:hover .pcard__visual--shot img {
-    transform: scale(1.04);
+    filter: none;
+  }
+
+  .pcard:hover .pcard__more i {
+    transform: translateX(4px);
   }
 }
 
@@ -2841,20 +3126,20 @@ body.is-loading .nav__actions > * {
 }
 
 .pcard__more {
-  align-self: flex-start;
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 4px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border-2);
-  background: var(--surface);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
   color: var(--text);
   font: inherit;
   font-size: 14px;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.3s, border-color 0.3s;
 }
 
 .pcard__more i {
@@ -2863,13 +3148,8 @@ body.is-loading .nav__actions > * {
 }
 
 @media (hover: hover) {
-  .pcard__more:hover {
-    background: var(--surface-2);
-    border-color: var(--accent);
-  }
-
   .pcard__more:hover i {
-    transform: translateX(3px);
+    transform: translateX(4px);
   }
 }
 
@@ -3119,12 +3399,11 @@ body.is-loading .nav__actions > * {
    então a imagem do cartão encolhe para o cartão inteiro caber */
 @media (min-width: 641px) and (max-height: 860px) {
   .pcard__visual {
-    height: 190px;
+    height: 240px;
   }
 
-  .pcard__body {
-    padding: 22px 24px 24px;
-    gap: 12px;
+  .hscroll {
+    gap: 18px;
   }
 }
 
@@ -3346,39 +3625,77 @@ body.is-loading .nav__actions > * {
 .mascote__pelo {
   fill: url(#m-pelo);
   stroke: var(--mascote-borda);
-  stroke-width: 1.6;
+  stroke-width: 1.3;
   stroke-linejoin: round;
 }
+
+.mascote__pelo--topete { fill: url(#m-topete); }
 
 .mascote__membro,
 .mascote__pe {
   fill: url(#m-membro);
   stroke: var(--mascote-borda);
-  stroke-width: 1.4;
+  stroke-width: 1.2;
 }
 
-.mascote__contraluz {
-  fill: none;
-  stroke: url(#m-contraluz);
-  stroke-width: 2.2;
-}
-
-.nav__mono .mascote__contraluz { display: none; }
-
+/* luzes e sombras por cima do pelo (recortadas no corpo) */
+.mascote__contraluz { fill: url(#m-contraluz); }
+.mascote__contraluz--braco { fill: url(#m-contraluz-braco); }
+.mascote__rebote { fill: url(#m-rebote); }
+.mascote__oclusao { fill: url(#m-oclusao); }
 .mascote__brilho { fill: url(#m-brilho); }
+.mascote__brilho--vivo { fill: url(#m-brilho-vivo); }
+.mascote__sombra-braco { fill: #000; opacity: 0.5; }
+.mascote__pe-luz { fill: url(#m-brilho); opacity: 0.8; }
 
-.mascote__musculo {
+/* brilho nos fios do topete e na borda dos braços */
+.mascote__fio {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.13);
+  stroke: rgba(255, 255, 255, 0.16);
   stroke-width: 2.2;
   stroke-linecap: round;
 }
 
-.mascote__cara {
-  fill: url(#m-cara);
-  stroke: rgba(0, 0, 0, 0.18);
-  stroke-width: 1;
+.mascote__fio--braco { stroke: rgba(255, 255, 255, 0.11); stroke-width: 3.4; }
+
+/* peito e abdômen: um sulco escuro com a borda de baixo iluminada */
+.mascote__musculo {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
+
+.mascote__musculo--sombra {
+  stroke: rgba(0, 0, 0, 0.75);
+  stroke-width: 2.6;
+}
+
+/* rosto: placa clara com espessura, sombreada pelo topete */
+.mascote__cara { fill: url(#m-cara); }
+.mascote__cara-borda { fill: url(#m-cara-borda); }
+.mascote__cara-sombra { fill: url(#m-cara-sombra); }
+.mascote__bochecha { fill: url(#m-bochecha); }
+
+.mascote__orbita { fill: rgba(40, 34, 28, 0.16); }
+
+.mascote__iris {
+  fill: none;
+  stroke: rgba(94, 234, 212, 0.5);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.mascote__lingua { fill: #e2687c; }
+
+/* chão: uma poça de luz com a sombra dele dentro */
+.mascote__poca { fill: url(#m-poca); }
+.mascote__sombra { fill: url(#m-sombra); }
+
+/* no menu ele fica dentro do círculo branco da logo: sem luzes coloridas nem chão */
+.nav__mono .mascote__contraluz,
+.nav__mono .mascote__rebote,
+.nav__mono .mascote__chao { display: none; }
 
 .mascote__reflexo { fill: #fff; }
 .mascote__reflexo--2 { opacity: 0.7; }
