@@ -547,7 +547,7 @@
   const FALAS = {
     pt: {
       top: ["feliz", "Oi! Eu sou o mascote do Italo."],
-      sites: ["surpreso", "Esses três estão no ar. Abre um!"],
+      sites: ["surpreso", "Esses quatro estão no ar. Abre um!"],
       sobre: ["contente", "Esse aí é o Italo. Eu sou a logo dele."],
       experiencia: ["surpreso", "Muita estrada até aqui!"],
       projetos: ["feliz", "Clica num projeto: tem print de verdade."],
@@ -558,7 +558,7 @@
     },
     en: {
       top: ["feliz", "Hi! I'm Italo's mascot."],
-      sites: ["surpreso", "These three are live. Open one!"],
+      sites: ["surpreso", "These four are live. Open one!"],
       sobre: ["contente", "That's Italo. I'm his logo."],
       experiencia: ["surpreso", "Quite a journey so far!"],
       projetos: ["feliz", "Click a project: real screenshots inside."],

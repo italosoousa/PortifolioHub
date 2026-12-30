@@ -529,6 +529,84 @@ function iniciar() {
   }
 
   /* =========================================================
+     CAIXAS (Duna): a pilha do estoque, com uma caixa chegando e o leitor passando
+     ========================================================= */
+  function caixas(vista) {
+    const { cena, camera } = vista;
+    camera.position.set(0, 0.9, 8.4);
+    camera.lookAt(0, 0.1, 0);
+    const g = new THREE.Group();
+    const papelao = mat(0xc99a62, 0.85);
+    const papelaoClaro = mat(0xd9b07c, 0.85);
+    const fita = mat(0xf1e6d2, 0.6);
+    const tinta = mat(0x2a2118, 0.7);
+    const caixa = (l, a, p, material = papelao) => {
+      const c = new THREE.Group();
+      c.add(malha(new RoundedBoxGeometry(l, a, p, 2, 0.03), material));
+      c.add(malha(new THREE.BoxGeometry(l * 0.2, 0.012, p + 0.012), fita, 0, a / 2, 0)); // fita por cima
+      c.add(malha(new THREE.BoxGeometry(l * 0.2, a * 0.3, 0.012), fita, 0, a * 0.35, p / 2)); // e descendo na frente
+      // etiqueta com código de barras
+      c.add(malha(new THREE.BoxGeometry(l * 0.34, a * 0.3, 0.012), fita, l * 0.24, -a * 0.18, p / 2));
+      for (let i = 0; i < 6; i++) {
+        c.add(malha(new THREE.BoxGeometry(i % 2 ? 0.012 : 0.022, a * 0.2, 0.014), tinta, l * 0.24 - l * 0.12 + i * l * 0.048, -a * 0.18, p / 2 + 0.004));
+      }
+      return c;
+    };
+    const baseA = caixa(1.25, 0.95, 1.05);
+    baseA.position.set(-0.7, -0.75, 0);
+    baseA.rotation.y = 0.12;
+    const baseB = caixa(1.1, 0.8, 1, papelaoClaro);
+    baseB.position.set(0.62, -0.825, 0.1);
+    baseB.rotation.y = -0.2;
+    const meio = caixa(1, 0.7, 0.9, papelaoClaro);
+    meio.position.set(-0.45, 0.08, 0.02);
+    meio.rotation.y = -0.1;
+    const chegando = caixa(0.8, 0.6, 0.75);
+    chegando.rotation.y = 0.25;
+    // palete
+    const madeira = mat(0x8a6238, 0.9);
+    for (const x of [-1.1, 0, 1.1]) g.add(malha(new THREE.BoxGeometry(0.22, 0.12, 1.5), madeira, x, -1.35, 0));
+    for (const z of [-0.6, 0, 0.6]) g.add(malha(new THREE.BoxGeometry(2.7, 0.06, 0.3), madeira, 0, -1.26, z));
+    // feixe do leitor
+    const feixe = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.018, 0.018), brilho(0xff5a3c, 2.6));
+    feixe.position.z = 0.62;
+    const clarao = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(255,110,70,0.8)"), blending: THREE.AdditiveBlending, depthWrite: false }));
+    clarao.scale.set(3.4, 0.5, 1);
+    clarao.position.z = 0.7;
+    g.add(baseA, baseB, meio, chegando, feixe, clarao);
+    g.scale.setScalar(0.92);
+    cena.add(g);
+
+    const suave = (x) => 1 - Math.pow(1 - x, 3);
+    return (t) => {
+      g.rotation.y = -0.45 + Math.sin(t * 0.35) * 0.35 + vista.px * 0.6;
+      g.rotation.x = 0.06 + vista.py * 0.2;
+      g.position.y = 0.15 + Math.sin(t * 0.9) * 0.05;
+      // ciclo: a caixa desce, pousa na pilha, fica e sai por cima
+      const ciclo = (t * (vista.dentro ? 1.5 : 1)) % 6;
+      let y = 0.62;
+      let escala = 1;
+      if (ciclo < 1.1) {
+        const k = suave(ciclo / 1.1);
+        y = 2.6 - k * 1.98;
+        escala = 0.6 + k * 0.4;
+      } else if (ciclo < 1.4) {
+        y = 0.62 + Math.sin(((ciclo - 1.1) / 0.3) * Math.PI) * 0.06; // quique ao pousar
+      } else if (ciclo > 5.2) {
+        const k = (ciclo - 5.2) / 0.8;
+        y = 0.62 + k * k * 2;
+        escala = 1 - k * 0.4;
+      }
+      chegando.position.set(0.5, y, 0.06);
+      chegando.scale.setScalar(escala);
+      // o leitor varre a pilha de cima a baixo
+      const varre = (Math.sin(t * 1.6) + 1) / 2;
+      feixe.position.y = clarao.position.y = -1.1 + varre * 1.9;
+      clarao.material.opacity = 0.35 + Math.sin(t * 7) * 0.08;
+    };
+  }
+
+  /* =========================================================
      MEDALHA (certificados)
      ========================================================= */
   function medalha(vista) {
@@ -955,7 +1033,7 @@ function iniciar() {
   }
 
   /* ---------- monta as vistas ---------- */
-  const MODELOS = { foguete, satelite, nucleo, predio, "casa-solar": casaSolar, lampada, medalha };
+  const MODELOS = { foguete, satelite, nucleo, predio, "casa-solar": casaSolar, lampada, caixas, medalha };
 
   document.querySelectorAll("[data-modelo]").forEach((lugar) => {
     const montar = MODELOS[lugar.dataset.modelo];

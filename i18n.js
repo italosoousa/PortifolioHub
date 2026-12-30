@@ -164,8 +164,19 @@
     "Sites no ar": "Live sites",
     "Sites que eu crio para": "Sites I build to",
     "vender": "sell",
-    "Três sites completos, publicados e abertos para qualquer pessoa testar. Cada um resolve a venda de um tipo de negócio e pode ser adaptado para o seu.":
-      "Three complete sites, published and open for anyone to try. Each one handles sales for a kind of business and can be adapted to yours.",
+    "Quatro sites completos, publicados e abertos para qualquer pessoa testar. Cada um resolve a venda de um tipo de negócio e pode ser adaptado para o seu.":
+      "Four complete sites, published and open for anyone to try. Each one handles sales for a kind of business and can be adapted to yours.",
+    "Abrir o site Duna": "Open the Duna site",
+    "Página inicial do site Duna, sistema de estoque para lojas": "Home page of the Duna site, an inventory system for stores",
+    "Para empresas de software": "For software companies",
+    "Página de produto de um sistema de estoque, com a tela do sistema surgindo entre camadas de dunas conforme a pessoa rola.":
+      "A product page for an inventory system, with the app screen rising between layers of dunes as you scroll.",
+    "Abertura em camadas que se movem com a rolagem": "A layered opening that moves with the scroll",
+    "Tela do sistema desenhada em código, sem imagem": "App screen drawn in code, with no image",
+    "Pronta para celular, com teste grátis por e-mail": "Ready for mobile, with a free trial by email",
+    "Abrir o Duna": "Open Duna",
+    "Página de produto de um sistema fictício de estoque para lojas pequenas: a tela do sistema surge entre camadas de dunas que se movem com a rolagem. Tudo em HTML, CSS e JavaScript, sem framework.":
+      "A product page for a fictional inventory system for small stores: the app screen rises between layers of dunes that move with the scroll. All in HTML, CSS and JavaScript, with no framework.",
     "Abrir o site Alba": "Open the Alba site",
     "Abrir o site Solvia": "Open the Solvia site",
     "Abrir o site Ampera": "Open the Ampera site",
