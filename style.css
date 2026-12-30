@@ -3852,3 +3852,424 @@ a.prow__link:focus-visible {
 
 .reduced .guia { transition: none; }
 
+
+/* =========================================================
+   MODELOS 3D (cena3d.js)
+   Cada lugar com data-modelo recebe um <canvas> do tamanho dele.
+   ========================================================= */
+.modelo3d {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-modelo] {
+  pointer-events: none;
+}
+
+/* foguete do início: fica atrás do texto, dando voltas no planeta de partículas */
+.hero {
+  isolation: isolate;
+}
+
+.hero__modelo {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  right: calc(var(--gutter) * -0.5);
+  margin: auto 0;
+  width: min(640px, 54vw);
+  aspect-ratio: 1.15;
+}
+
+/* satélite e medalha: ao lado do título da seção */
+.section__head {
+  position: relative;
+}
+
+.section__modelo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  margin: auto 0;
+  width: clamp(160px, 22vw, 290px);
+  aspect-ratio: 1;
+}
+
+.section__modelo--medalha {
+  top: auto;
+  bottom: -28px;
+  width: clamp(130px, 15vw, 190px);
+}
+
+/* mascote 3D: cobre o desenho vetorial, que continua ali para o clique e para quem não tem WebGL */
+.mascote3d {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mascote.is-3d {
+  opacity: 0;
+}
+
+@media (max-width: 760px) {
+  .hero__modelo {
+    top: 4%;
+    bottom: auto;
+    right: -22vw;
+    width: 96vw;
+    opacity: 0.85;
+  }
+
+  .section__modelo,
+  .section__modelo--medalha {
+    position: static;
+    width: 128px;
+    margin: 0 0 6px -12px;
+  }
+}
+
+/* =========================================================
+   SITES NO AR: Alba, Solvia e Ampera em evidência
+   ========================================================= */
+.sites {
+  position: relative;
+  padding-top: clamp(40px, 8vw, 110px);
+}
+
+/* faixa de nomes em contorno: anda com a rolagem */
+.sites__faixa {
+  overflow: hidden;
+  padding-block: 8px;
+}
+
+.sites__faixa-trilho {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  width: max-content;
+  font-size: clamp(64px, 13vw, 200px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.sites__faixa-trilho span {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+}
+
+.sites__faixa-trilho span:nth-of-type(3n + 2) {
+  font-family: var(--serif);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.sites__faixa-trilho i {
+  flex: none;
+  width: clamp(12px, 1.6vw, 22px);
+  aspect-ratio: 1;
+  background: var(--accent-2);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.sites .sites__head {
+  padding-bottom: 0;
+  padding-top: clamp(40px, 6vw, 80px);
+}
+
+.sites__lista {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 96px) var(--gutter) 0;
+  display: grid;
+  gap: clamp(96px, 14vw, 190px);
+}
+
+.site {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.site--inverso .site__palco {
+  order: 2;
+}
+
+.site__palco {
+  position: relative;
+}
+
+/* clarão da cor do site atrás da janela */
+.site__palco::before {
+  content: "";
+  position: absolute;
+  inset: -12% -8%;
+  z-index: -1;
+  background: radial-gradient(closest-side, hsla(var(--hue), 85%, 60%, 0.28), transparent);
+  filter: blur(30px);
+}
+
+.site__janela {
+  display: block;
+  border-radius: 18px;
+  border: 1px solid var(--border-2);
+  background: #0e0e16;
+  overflow: hidden;
+  box-shadow: 0 50px 120px -50px hsla(var(--hue), 80%, 55%, 0.55);
+  transition: border-color 0.5s var(--ease);
+}
+
+.site__barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.site__barra i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.site__barra b {
+  margin-left: 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.site__print {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.site__print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 1.2s var(--ease);
+}
+
+.site__modelo {
+  position: absolute;
+  z-index: 2;
+  right: -17%;
+  bottom: -34%;
+  width: clamp(170px, 54%, 390px);
+  aspect-ratio: 1;
+}
+
+.site--inverso .site__modelo {
+  right: auto;
+  left: -17%;
+}
+
+.site__tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.site__nome {
+  margin-top: 18px;
+  padding-bottom: 0.08em;
+  overflow: hidden;
+  font-size: clamp(60px, 8.4vw, 124px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.site__nome .char {
+  display: inline-block;
+}
+
+.site__resumo {
+  margin-top: 14px;
+  max-width: 44ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.55;
+  color: #d6d5dd;
+}
+
+.site__pontos {
+  margin: 24px 0 22px;
+}
+
+.site__pontos li {
+  position: relative;
+  padding: 11px 0 11px 26px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.site__pontos li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.site__pontos li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 17px;
+  width: 9px;
+  height: 9px;
+  background: hsl(var(--hue), 85%, 68%);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.site__abrir {
+  margin-top: 26px;
+}
+
+.sites__chamada {
+  max-width: var(--max);
+  margin: clamp(90px, 13vw, 170px) auto 0;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.sites__chamada p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site__janela:hover {
+    border-color: hsla(var(--hue), 85%, 70%, 0.6);
+  }
+
+  .site__janela:hover .site__print img {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 860px) {
+  .site {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .site--inverso .site__palco {
+    order: 0;
+  }
+
+  .site__modelo,
+  .site--inverso .site__modelo {
+    left: auto;
+    right: -4%;
+    bottom: -24%;
+    width: 50%;
+  }
+}
+
+/* =========================================================
+   ANIMAÇÕES EXTRAS
+   ========================================================= */
+/* o traço antes do rótulo da seção se desenha (main.js anima --traco) */
+.eyebrow::before {
+  transform: scaleX(var(--traco, 1));
+  transform-origin: left;
+}
+
+/* faíscas do clique */
+.faisca {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--accent-2);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* brilho que cruza o botão de contorno */
+  .btn--ghost::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+    transform: translateX(-110%);
+  }
+
+  /* o ícone do botão principal dá um pulinho contínuo, chamando o clique */
+  .btn--primary i {
+    animation: cutucar 2.6s var(--ease) infinite;
+  }
+
+  @keyframes cutucar {
+    0%, 70%, 100% { transform: none; }
+    82% { transform: translate(3px, -3px); }
+  }
+
+  /* estrelas da faixa giram devagar */
+  .sites__faixa-trilho i {
+    animation: girar 9s linear infinite;
+  }
+
+  @keyframes girar {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes decolar {
+    0% { transform: none; opacity: 1; }
+    45% { transform: translate(14px, -14px); opacity: 0; }
+    46% { transform: translate(-14px, 14px); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn--ghost:hover::after {
+    transform: translateX(110%);
+    transition: transform 0.9s var(--ease);
+  }
+
+  /* o foguete do rodapé sai por cima e volta por baixo */
+  .footer__topo:hover i {
+    animation: decolar 0.7s var(--ease);
+  }
+
+  .site__abrir:hover i {
+    animation: decolar 0.6s var(--ease);
+  }
+}

@@ -159,6 +159,42 @@
     "Este site": "This site",
     "Ver no GitHub": "View on GitHub",
     "Abrir o site": "Open the site",
+    // sites no ar
+    "Ver sites no ar": "See live sites",
+    "Sites no ar": "Live sites",
+    "Sites que eu crio para": "Sites I build to",
+    "vender": "sell",
+    "Três sites completos, publicados e abertos para qualquer pessoa testar. Cada um resolve a venda de um tipo de negócio e pode ser adaptado para o seu.":
+      "Three complete sites, published and open for anyone to try. Each one handles sales for a kind of business and can be adapted to yours.",
+    "Abrir o site Alba": "Open the Alba site",
+    "Abrir o site Solvia": "Open the Solvia site",
+    "Abrir o site Ampera": "Open the Ampera site",
+    "Página inicial do site Alba, lançamento imobiliário": "Home page of the Alba site, a real estate launch",
+    "Página inicial do site Solvia, simulador de energia solar": "Home page of the Solvia site, a solar energy simulator",
+    "Página inicial do site Ampera, loja de materiais elétricos": "Home page of the Ampera site, an electrical supplies store",
+    "Para construtoras e imobiliárias": "For developers and real estate agencies",
+    "Para instaladoras de energia solar": "For solar installers",
+    "Para lojas e distribuidoras": "For stores and distributors",
+    "Site de lançamento imobiliário em que o cliente escolhe o apartamento direto na maquete 3D do prédio.":
+      "A real estate launch site where the buyer picks the apartment right on the building's 3D model.",
+    "Filtro por tipo, posição do sol e valor": "Filter by type, sun position and price",
+    "Um clique leva a câmera para dentro do apartamento mobiliado": "One click takes the camera inside the furnished apartment",
+    "Simulação de pagamento e agendamento de visita": "Payment simulation and visit booking",
+    "Simulador em que a pessoa informa a conta de luz e vê a casa em 3D receber os painéis de que precisa.":
+      "A simulator where people enter their power bill and watch the 3D house get the panels it needs.",
+    "Economia por mês e projeção de 25 anos": "Monthly savings and a 25-year projection",
+    "Cálculo por estado e tipo de ligação": "Calculated by state and connection type",
+    "Pedido de orçamento enviado pelo WhatsApp": "Quote request sent over WhatsApp",
+    "Loja de materiais elétricos com uma casa 3D que mostra por onde a energia passa, do quadro à tomada.":
+      "An electrical supplies store with a 3D house that shows where the power runs, from the panel to the outlet.",
+    "Catálogo com produtos em 3D e kits prontos": "Catalog with 3D products and ready-made kits",
+    "Disjuntores que ligam cada circuito da casa": "Breakers that switch on each circuit of the house",
+    "Carrinho com frete e parcelamento": "Cart with shipping and installments",
+    "Abrir o Alba": "Open Alba",
+    "Abrir o Solvia": "Open Solvia",
+    "Abrir o Ampera": "Open Ampera",
+    "Quer um site assim para o seu negócio?": "Want a site like this for your business?",
+    "Falar comigo": "Talk to me",
     "Site de lançamento imobiliário: filtre por tipo, sol e valor e o apartamento acende na maquete 3D do prédio. Um clique leva a câmera para dentro dele, mobiliado, com controle de quanta mobília aparece.":
       "A real estate launch site: filter by type, sun and price and the apartment lights up on the building's 3D model. One click takes the camera inside it, furnished, with a control for how much furniture shows.",
     "Simulador de energia solar para instaladoras: informe a conta de luz e a casa em 3D recebe os painéis de que precisa. Mostra a economia por mês, a projeção de 25 anos e envia o orçamento pelo WhatsApp.":
@@ -1342,8 +1378,8 @@
     "07 — Contato": "07 — Contact",
     "Vamos construir": "Let's build",
     "algo juntos?": "something together?",
-    "Feito à mão com HTML, CSS, Canvas e GSAP — em algum lugar da Via Láctea":
-      "Handcrafted with HTML, CSS, Canvas and GSAP — somewhere in the Milky Way",
+    "Feito à mão com HTML, CSS, Canvas, Three.js e GSAP — em algum lugar da Via Láctea":
+      "Handcrafted with HTML, CSS, Canvas, Three.js and GSAP — somewhere in the Milky Way",
     "Voltar à órbita inicial": "Back to the starting orbit",
 
     // <head>

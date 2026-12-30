@@ -547,6 +547,7 @@
   const FALAS = {
     pt: {
       top: ["feliz", "Oi! Eu sou o mascote do Italo."],
+      sites: ["surpreso", "Esses três estão no ar. Abre um!"],
       sobre: ["contente", "Esse aí é o Italo. Eu sou a logo dele."],
       experiencia: ["surpreso", "Muita estrada até aqui!"],
       projetos: ["feliz", "Clica num projeto: tem print de verdade."],
@@ -557,6 +558,7 @@
     },
     en: {
       top: ["feliz", "Hi! I'm Italo's mascot."],
+      sites: ["surpreso", "These three are live. Open one!"],
       sobre: ["contente", "That's Italo. I'm his logo."],
       experiencia: ["surpreso", "Quite a journey so far!"],
       projetos: ["feliz", "Click a project: real screenshots inside."],
@@ -606,7 +608,7 @@
     }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   } else aparecer();
 
-  const secoes = ["sobre", "experiencia", "projetos", "habilidades", "formacao", "certificados", "contato"]
+  const secoes = ["sites", "sobre", "experiencia", "projetos", "habilidades", "formacao", "certificados", "contato"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const visiveis = new Map();
@@ -638,5 +640,6 @@
 
   i18n.onChange(() => falar(secaoAtual, true));
 
-  window.Mascote = { criar };
+  // as instâncias ficam à mostra para o cena3d.js vestir as grandes com o modelo 3D
+  window.Mascote = { criar, instancias };
 })();

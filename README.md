@@ -12,7 +12,8 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 
 | Seção | Conteúdo |
 |---|---|
-| **Início** | Nome, frases que se alternam (CTO, engenheiro, empreendedor…) e um planeta com anéis feito de partículas |
+| **Início** | Nome, frases que se alternam (CTO, engenheiro, empreendedor…) e um planeta com anéis feito de partículas, com um foguete 3D em órbita |
+| **Sites no ar** | Alba, Solvia e Ampera em evidência: print de cada site, um modelo 3D, o que ele resolve e o botão para abrir |
 | **Sobre** | Foto, trajetória e números da carreira |
 | **Experiência** | Linha do tempo: a startup em andamento, CTO da B.stories, consultoria em automação e IA, estágio na ABR Telecom e técnico de TI |
 | **Projetos** | Sete destaques em carrossel (com prints e janela de detalhes) e uma lista com filtro para os outros: empresas, pessoais e faculdade. Os privados aparecem descritos, sem link |
@@ -29,6 +30,9 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 - Estrelas que viram riscos quando o scroll acelera.
 - Cometa que desce pela linha do tempo, projetos em scroll horizontal (com contador, print que desliza na moldura e números que contam), texto que acende palavra por palavra, contadores, cursor magnético e cards com inclinação 3D.
 - **Mascote** desenhado em vetor com luz de boneco 3D (luz principal, contraluz, sombra no chão): segue o cursor girando o rosto, pula, acena, se mexe sozinho quando fica parado e reage à velocidade do scroll.
+- **Modelos 3D** (Three.js): foguete que dá voltas no planeta do início e acelera com o scroll, prédio com janelas que acendem (Alba), casa com painéis e sol passando (Solvia), lâmpada que acende com elétrons em volta (Ampera), satélite na Stack e medalha nos certificados. Todos viram com o cursor.
+- **Mascote em 3D** no guia e no contato: corpo felpudo, topete, braços e rosto com as mesmas expressões, movido pela mesma física do desenho vetorial. Nos tamanhos pequenos (menu, rodapé) e sem WebGL fica o vetor.
+- Faixa com os nomes dos sites que anda com o scroll, print que se abre de cima para baixo, letras do nome que pulam sob o cursor, faíscas no clique, traço dos rótulos que se desenha e brilho nos botões.
 - Quem usa "reduzir movimento" no sistema vê a página sem animações.
 
 ---
@@ -37,6 +41,7 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 
 - **HTML, CSS e JavaScript** puros, sem etapa de build
 - **Canvas 2D** para o céu e os astros (projeção 3D feita à mão)
+- **[Three.js](https://threejs.org)** para os modelos 3D (um só contexto WebGL desenha todos)
 - **[GSAP](https://gsap.com) + ScrollTrigger** para as animações ligadas ao scroll
 - **[Lenis](https://github.com/darkroomengineering/lenis)** para o scroll suave
 - **GitHub Pages** com domínio próprio e HTTPS
@@ -53,6 +58,7 @@ style.css    visual e layout
 main.js      céu, astros, animações e navegação
 i18n.js      versão em inglês e o botão PT · EN
 mascote.js   desenho e física do mascote, e o guia que comenta cada seção
+cena3d.js    modelos 3D (foguete, satélite, prédio, casa solar, lâmpada, medalha) e o mascote 3D
 planets.js   planetas do carrossel de tecnologias (um por tecnologia)
 images/      foto e logos
 Documents/   slides de habilidades em PDF

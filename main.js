@@ -1190,8 +1190,118 @@
   /* ---------- nav ---------- */
   setupNav(lenis);
 
+  /* ---------- sites no ar ---------- */
+  const faixa = $(".sites__faixa-trilho");
+  if (faixa) {
+    gsap.fromTo(faixa, { xPercent: -4 }, {
+      xPercent: -50,
+      ease: "none",
+      scrollTrigger: { trigger: ".sites__faixa", start: "top bottom", end: "bottom top", scrub: 0.6 },
+    });
+  }
+
+  $$(".site").forEach((site) => {
+    const lado = site.classList.contains("site--inverso") ? -1 : 1;
+    const modelo = $(".site__modelo", site);
+    const letras = split($(".site__nome", site), "chars");
+    // uma só entrada por cartão: a janela sobe e o print se abre; o texto vem em seguida
+    gsap.timeline({ defaults: { ease: "expo.out" }, scrollTrigger: { trigger: site, start: "top 78%", once: true } })
+      .from($(".site__palco", site), { y: 70, opacity: 0, duration: 1.2 })
+      .fromTo($(".site__print", site), { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.3, ease: "expo.inOut" }, 0.1)
+      .from(modelo, { scale: 0.5, opacity: 0, duration: 1.1, ease: "back.out(1.6)" }, 0.6)
+      .from($(".site__tipo", site), { y: 16, opacity: 0, duration: 0.8 }, 0.15)
+      .from(letras, { yPercent: 115, rotate: 6, duration: 1, stagger: 0.045 }, 0.2)
+      .from($(".site__resumo", site), { y: 20, opacity: 0, duration: 0.9 }, 0.4)
+      .from($$(".site__pontos li", site), { x: 28 * lado, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.5)
+      .from($$(".chips li", site), { y: 12, opacity: 0, duration: 0.6, stagger: 0.05, clearProps: "transform,opacity" }, 0.75)
+      .from($(".site__abrir", site), { y: 16, opacity: 0, duration: 0.8, clearProps: "transform,opacity" }, 0.85);
+    // o modelo flutua mais rápido que a janela enquanto a página rola
+    gsap.fromTo(modelo, { y: 50 }, {
+      y: -50,
+      ease: "none",
+      scrollTrigger: { trigger: site, start: "top bottom", end: "bottom top", scrub: true },
+    });
+  });
+
+  gsap.from(".sites__chamada > *", {
+    y: 30,
+    opacity: 0,
+    duration: 1,
+    ease: "expo.out",
+    stagger: 0.1,
+    clearProps: "transform,opacity",
+    scrollTrigger: { trigger: ".sites__chamada", start: "top 88%" },
+  });
+
+  /* ---------- modelos 3D: chegam com a seção e saem com o início ---------- */
+  $$(".section__modelo").forEach((el) => {
+    gsap.from(el, {
+      scale: 0.5,
+      opacity: 0,
+      rotate: -20,
+      duration: 1.4,
+      ease: "back.out(1.4)",
+      scrollTrigger: { trigger: el, start: "top 92%" },
+    });
+  });
+  gsap.to(".hero__modelo", {
+    yPercent: -28,
+    opacity: 0,
+    ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+  });
+
+  /* ---------- o traço dos rótulos se desenha ---------- */
+  $$(".eyebrow").forEach((el) => {
+    gsap.fromTo(el, { "--traco": 0 }, {
+      "--traco": 1,
+      duration: 1.2,
+      ease: "expo.out",
+      scrollTrigger: { trigger: el, start: "top 90%" },
+    });
+  });
+
+  /* ---------- rodapé ---------- */
+  gsap.from(".footer > *", {
+    y: 20,
+    opacity: 0,
+    duration: 0.9,
+    ease: "expo.out",
+    stagger: 0.08,
+    clearProps: "transform,opacity",
+    scrollTrigger: { trigger: ".footer", start: "top 98%" },
+  });
+
+  /* ---------- faíscas no clique ---------- */
+  window.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    for (let i = 0; i < 7; i++) {
+      const faisca = document.createElement("span");
+      faisca.className = "faisca";
+      // dentro de uma janela aberta (dialog) só o que está nela aparece por cima
+      (e.target.closest("dialog[open]") || document.body).appendChild(faisca);
+      const angulo = (i / 7) * Math.PI * 2 + Math.random() * 0.6;
+      const alcance = 24 + Math.random() * 30;
+      gsap.fromTo(faisca, { x: e.clientX, y: e.clientY, scale: 1, rotate: 0 }, {
+        x: e.clientX + Math.cos(angulo) * alcance,
+        y: e.clientY + Math.sin(angulo) * alcance,
+        scale: 0,
+        rotate: 120,
+        duration: 0.65,
+        ease: "expo.out",
+        onComplete: () => faisca.remove(),
+      });
+    }
+  });
+
   /* ---------- interações de mouse ---------- */
   if (finePointer) {
+    // as letras do nome pulam quando o ponteiro passa por elas
+    heroChars.forEach((letra) => {
+      letra.addEventListener("pointerenter", () => {
+        gsap.fromTo(letra, { yPercent: 0 }, { yPercent: -14, duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1, overwrite: "auto" });
+      });
+    });
     // cursor
     const dot = $(".cursor__dot");
     const ring = $(".cursor__ring");

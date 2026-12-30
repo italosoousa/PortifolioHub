@@ -111,6 +111,7 @@
   <main id="top">
     <!-- ============ HERO ============ -->
     <section class="hero" data-shape="0">
+      <div class="hero__modelo" data-modelo="foguete" aria-hidden="true"></div>
       <div class="hero__status reveal-up">
         <span class="pulse"></span> Construindo uma startup de tecnologia
       </div>
@@ -136,8 +137,9 @@
       </p>
 
       <div class="hero__actions reveal-up">
-        <a href="#projetos" class="btn btn--primary magnetic"><span>Ver projetos</span><i
+        <a href="#sites" class="btn btn--primary magnetic"><span>Ver sites no ar</span><i
             class="fa-solid fa-arrow-down"></i></a>
+        <a href="#projetos" class="btn btn--ghost magnetic"><span>Ver projetos</span></a>
       </div>
 
       <div class="hero__meta">
@@ -150,6 +152,97 @@
       <div class="scroll-hint" aria-hidden="true">
         <span>scroll</span>
         <i></i>
+      </div>
+    </section>
+
+    <!-- ============ SITES NO AR ============
+         os três sites feitos para vender: ficam logo depois do início, com print de verdade,
+         um modelo 3D de cada um e o link para abrir -->
+    <section class="sites" id="sites">
+      <div class="sites__faixa" aria-hidden="true">
+        <div class="sites__faixa-trilho">
+          <span>Alba</span><i></i><span>Solvia</span><i></i><span>Ampera</span><i></i><span>Alba</span><i></i><span>Solvia</span><i></i><span>Ampera</span><i></i>
+        </div>
+      </div>
+
+      <div class="section section__head sites__head">
+        <span class="eyebrow">Sites no ar</span>
+        <h2 class="section__title"><span class="split-words">Sites que eu crio para</span> <em class="serif">vender</em></h2>
+        <p class="section__sub">Três sites completos, publicados e abertos para qualquer pessoa testar. Cada um resolve
+          a venda de um tipo de negócio e pode ser adaptado para o seu.</p>
+      </div>
+
+      <div class="sites__lista">
+        <article class="site" style="--hue: 150" data-modelo-area>
+          <div class="site__palco">
+            <a class="site__janela tilt" href="https://italosoousa.github.io/alba/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site Alba">
+              <span class="site__barra"><i></i><i></i><i></i><b>italosoousa.github.io/alba</b></span>
+              <span class="site__print"><img src="images/site_alba.webp" alt="Página inicial do site Alba, lançamento imobiliário" width="1200" height="750" loading="lazy" decoding="async" /></span>
+            </a>
+            <div class="site__modelo" data-modelo="predio" aria-hidden="true"></div>
+          </div>
+          <div class="site__texto">
+            <span class="site__tipo"><span class="pulse"></span> Para construtoras e imobiliárias</span>
+            <h3 class="site__nome">Alba</h3>
+            <p class="site__resumo">Site de lançamento imobiliário em que o cliente escolhe o apartamento direto na maquete 3D do prédio.</p>
+            <ul class="site__pontos">
+              <li>Filtro por tipo, posição do sol e valor</li>
+              <li>Um clique leva a câmera para dentro do apartamento mobiliado</li>
+              <li>Simulação de pagamento e agendamento de visita</li>
+            </ul>
+            <ul class="chips chips--sm"><li>Next.js</li><li>Three.js</li><li>GSAP</li></ul>
+            <a class="btn btn--primary magnetic site__abrir" href="https://italosoousa.github.io/alba/" target="_blank" rel="noopener noreferrer"><span>Abrir o Alba</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="site site--inverso" style="--hue: 262" data-modelo-area>
+          <div class="site__palco">
+            <a class="site__janela tilt" href="https://italosoousa.github.io/solvia/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site Solvia">
+              <span class="site__barra"><i></i><i></i><i></i><b>italosoousa.github.io/solvia</b></span>
+              <span class="site__print"><img src="images/site_solvia.webp" alt="Página inicial do site Solvia, simulador de energia solar" width="1200" height="750" loading="lazy" decoding="async" /></span>
+            </a>
+            <div class="site__modelo" data-modelo="casa-solar" aria-hidden="true"></div>
+          </div>
+          <div class="site__texto">
+            <span class="site__tipo"><span class="pulse"></span> Para instaladoras de energia solar</span>
+            <h3 class="site__nome">Solvia</h3>
+            <p class="site__resumo">Simulador em que a pessoa informa a conta de luz e vê a casa em 3D receber os painéis de que precisa.</p>
+            <ul class="site__pontos">
+              <li>Economia por mês e projeção de 25 anos</li>
+              <li>Cálculo por estado e tipo de ligação</li>
+              <li>Pedido de orçamento enviado pelo WhatsApp</li>
+            </ul>
+            <ul class="chips chips--sm"><li>Next.js</li><li>Three.js</li><li>GSAP</li></ul>
+            <a class="btn btn--primary magnetic site__abrir" href="https://italosoousa.github.io/solvia/" target="_blank" rel="noopener noreferrer"><span>Abrir o Solvia</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="site" style="--hue: 222" data-modelo-area>
+          <div class="site__palco">
+            <a class="site__janela tilt" href="https://italosoousa.github.io/ampera/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site Ampera">
+              <span class="site__barra"><i></i><i></i><i></i><b>italosoousa.github.io/ampera</b></span>
+              <span class="site__print"><img src="images/site_ampera.webp" alt="Página inicial do site Ampera, loja de materiais elétricos" width="1200" height="750" loading="lazy" decoding="async" /></span>
+            </a>
+            <div class="site__modelo" data-modelo="lampada" aria-hidden="true"></div>
+          </div>
+          <div class="site__texto">
+            <span class="site__tipo"><span class="pulse"></span> Para lojas e distribuidoras</span>
+            <h3 class="site__nome">Ampera</h3>
+            <p class="site__resumo">Loja de materiais elétricos com uma casa 3D que mostra por onde a energia passa, do quadro à tomada.</p>
+            <ul class="site__pontos">
+              <li>Catálogo com produtos em 3D e kits prontos</li>
+              <li>Disjuntores que ligam cada circuito da casa</li>
+              <li>Carrinho com frete e parcelamento</li>
+            </ul>
+            <ul class="chips chips--sm"><li>React</li><li>Three.js</li><li>GSAP</li></ul>
+            <a class="btn btn--primary magnetic site__abrir" href="https://italosoousa.github.io/ampera/" target="_blank" rel="noopener noreferrer"><span>Abrir o Ampera</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="sites__chamada">
+        <p>Quer um site assim para o seu negócio?</p>
+        <a href="#contato" class="btn btn--ghost magnetic"><span>Falar comigo</span><i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </section>
 
@@ -754,6 +847,7 @@
     <!-- ============ HABILIDADES ============ -->
     <section class="skills section" id="habilidades" data-shape="4">
       <div class="section__head">
+        <div class="section__modelo" data-modelo="satelite" aria-hidden="true"></div>
         <span class="eyebrow">04 — Stack</span>
         <h2 class="section__title"><span class="split-words">Ferramentas do</span> <em class="serif">dia a dia</em></h2>
       </div>
@@ -835,6 +929,7 @@
     <!-- ============ CERTIFICADOS ============ -->
     <section class="certs section" id="certificados" data-shape="5">
       <div class="section__head">
+        <div class="section__modelo section__modelo--medalha" data-modelo="medalha" aria-hidden="true"></div>
         <span class="eyebrow">06 — Certificados</span>
       </div>
 
@@ -906,7 +1001,7 @@
 
   <footer class="footer">
     <span>© <span data-year></span> Italo Sousa</span>
-    <span>Feito à mão com HTML, CSS, Canvas e GSAP — em algum lugar da Via Láctea</span>
+    <span>Feito à mão com HTML, CSS, Canvas, Three.js e GSAP — em algum lugar da Via Láctea</span>
     <a href="#top" class="magnetic footer__topo" data-warp><span class="footer__mascote" data-mascote="dormindo" data-tamanho="46"></span>Voltar à órbita inicial <i class="fa-solid fa-rocket"></i></a>
   </footer>
 
@@ -1774,6 +1869,11 @@
   <script src="mascote.js"></script>
   <script src="planets.js"></script>
   <script src="main.js"></script>
+  <!-- modelos 3D: módulo à parte; se o Three.js não carregar, o resto do site segue igual -->
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+  </script>
+  <script type="module" src="cena3d.js"></script>
 </body>
 
 </html>
