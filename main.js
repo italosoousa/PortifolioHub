@@ -967,6 +967,7 @@
     let x = 0;
     let dir = -1;
     let boost = 0;
+    let freio = 1;
     let half = track.scrollWidth / 2;
     let visible = false;
     // correnteza de estrelas atrás dos planetas (planets.js)
@@ -991,7 +992,9 @@
     gsap.ticker.add(() => {
       if (!visible) return;
       boost *= 0.94;
-      const vel = dir * (0.8 + boost);
+      // um planeta em foco freia a faixa (vitrine.js marca a classe)
+      freio += ((track.classList.contains("tem-foco") ? 0 : 1) - freio) * 0.08;
+      const vel = dir * (0.8 + boost) * freio;
       x += vel;
       if (x <= -half) x += half;
       if (x > 0) x -= half;
@@ -1094,7 +1097,7 @@
         }
       );
       // o print desliza dentro da moldura enquanto o cartão cruza a tela
-      const shot = $(".pcard__visual img", card);
+      const shot = $(".pcard__visual--shot > img", card);
       if (shot)
         gsap.fromTo(
           shot,

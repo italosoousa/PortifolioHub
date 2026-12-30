@@ -328,18 +328,18 @@
     <div class="marquee" aria-hidden="true">
       <!-- cada tecnologia é um planeta: o desenho vem do planets.js -->
       <div class="marquee__track">
-        <span class="tech" data-planet="python"><span class="tech__name">Python</span></span>
-        <span class="tech" data-planet="fastapi"><span class="tech__name">FastAPI</span></span>
-        <span class="tech" data-planet="typescript"><span class="tech__name">TypeScript</span></span>
-        <span class="tech" data-planet="nextjs"><span class="tech__name">Next.js</span></span>
-        <span class="tech" data-planet="react"><span class="tech__name">React</span></span>
-        <span class="tech" data-planet="postgresql"><span class="tech__name">PostgreSQL</span></span>
-        <span class="tech" data-planet="redis"><span class="tech__name">Redis</span></span>
-        <span class="tech" data-planet="docker"><span class="tech__name">Docker</span></span>
-        <span class="tech" data-planet="playwright"><span class="tech__name">Playwright</span></span>
-        <span class="tech" data-planet="supabase"><span class="tech__name">Supabase</span></span>
-        <span class="tech" data-planet="astro"><span class="tech__name">Astro</span></span>
-        <span class="tech" data-planet="mcp"><span class="tech__name">MCP</span></span>
+        <span class="tech" data-planet="python" data-uso="Backend da Operação e dos agentes" data-uso-en="Backend of Operação and the agents"><span class="tech__name">Python</span></span>
+        <span class="tech" data-planet="fastapi" data-uso="API da Operação B.stories" data-uso-en="Operação B.stories API"><span class="tech__name">FastAPI</span></span>
+        <span class="tech" data-planet="typescript" data-uso="Em todo front-end que eu escrevo" data-uso-en="In every front end I write"><span class="tech__name">TypeScript</span></span>
+        <span class="tech" data-planet="nextjs" data-uso="Selo de Autenticidade e Million às Cegas" data-uso-en="Authenticity Seal and Million às Cegas"><span class="tech__name">Next.js</span></span>
+        <span class="tech" data-planet="react" data-uso="As 45+ telas da Operação" data-uso-en="Operação's 45+ screens"><span class="tech__name">React</span></span>
+        <span class="tech" data-planet="postgresql" data-uso="Banco de quase todos os sistemas" data-uso-en="Database of almost every system"><span class="tech__name">PostgreSQL</span></span>
+        <span class="tech" data-planet="redis" data-uso="Filas e tempo real da Operação" data-uso-en="Queues and real time in Operação"><span class="tech__name">Redis</span></span>
+        <span class="tech" data-planet="docker" data-uso="Deploy na VPS com Coolify" data-uso-en="Deploys on a VPS with Coolify"><span class="tech__name">Docker</span></span>
+        <span class="tech" data-planet="playwright" data-uso="Robôs que operam o ERP" data-uso-en="Robots that operate the ERP"><span class="tech__name">Playwright</span></span>
+        <span class="tech" data-planet="supabase" data-uso="Banco e login da BLOQ" data-uso-en="BLOQ's database and login"><span class="tech__name">Supabase</span></span>
+        <span class="tech" data-planet="astro" data-uso="Central de Processos e site da BLOQ" data-uso-en="Process Center and BLOQ site"><span class="tech__name">Astro</span></span>
+        <span class="tech" data-planet="mcp" data-uso="O Claude consulta os sistemas" data-uso-en="Claude queries the systems"><span class="tech__name">MCP</span></span>
       </div>
     </div>
 
@@ -534,6 +534,7 @@
         <h2 class="section__title"><span class="split-words">Coisas que eu</span> <em class="serif">construí</em></h2>
         <p class="section__sub">A maioria roda em produção dentro de empresas e tem código privado. Por isso, aqui vai o
           que cada um faz e como foi feito.</p>
+        <ul class="provas"><li><i class="fa-solid fa-cubes"></i> ERP e operação de loja</li><li><i class="fa-solid fa-robot"></i> Robôs que operam outros sistemas</li><li><i class="fa-solid fa-wand-magic-sparkles"></i> Agentes com IA</li><li><i class="fa-solid fa-building-columns"></i> Conciliação bancária</li><li><i class="fa-solid fa-book-open"></i> Central de ajuda</li><li><i class="fa-solid fa-globe"></i> Sites e landing pages</li></ul>
       </div>
 
       <!-- destaques: só os projetos com print e janela de detalhes; o texto longo fica na janela -->
@@ -542,8 +543,15 @@
           <div class="hscroll__track">
             <!-- 1 -->
             <article class="pcard spotlight" style="--hue: 345">
-              <div class="pcard__visual pcard__visual--shot">
-                <img src="images/proj_operacao.webp" alt="Tela inicial da plataforma Operação B.stories" width="1600" height="854" loading="lazy" decoding="async" />
+              <div class="pcard__visual palco palco--janela">
+                <img src="images/proj_op_inicio.webp" alt="Início da Operação B.stories: o que pede atenção em cada processo" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="images/proj_op_devolucoes.webp" alt="Devoluções de marketplaces em quadro" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="images/proj_op_chamados-sac.webp" alt="Chamados de SAC com fornecedores" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="images/proj_op_sync-estoque.webp" alt="Sincronização de estoque entre os ERPs" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="images/proj_op_supervisao.webp" alt="Supervisão dos pedidos das lojas" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="images/proj_op_brindes.webp" alt="Brindes e provadores" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img class="palco__celular" src="images/proj_op_celular.webp" alt="Operação B.stories no celular" width="780" height="1688" loading="lazy" decoding="async" />
+                <ul class="palco__selos"><li><i class="fa-solid fa-robot"></i> Robôs operam o ERP</li><li><i class="fa-solid fa-bolt"></i> Avisos em tempo real</li></ul>
                 <span class="pcard__index">01</span>
               </div>
               <div class="pcard__body">
@@ -563,8 +571,12 @@
             </article>
             <!-- 2 -->
             <article class="pcard spotlight" style="--hue: 40">
-              <div class="pcard__visual pcard__visual--shot">
-                <img src="images/proj_selo_roleta.webp" alt="Roleta de prêmios do Selo de Autenticidade B.stories" width="800" height="1005" loading="lazy" decoding="async" style="object-position: 50% 30%" />
+              <div class="pcard__visual palco palco--celular">
+                <img src="images/proj_selo_roleta.webp" alt="Roleta de prêmios do Selo de Autenticidade B.stories" width="800" height="1005" loading="lazy" decoding="async" />
+                <img src="images/proj_selo_raspadinha.webp" alt="Raspadinha" width="800" height="1005" loading="lazy" decoding="async" />
+                <img src="images/proj_selo_cofre.webp" alt="Cofre de descontos" width="800" height="1005" loading="lazy" decoding="async" />
+                <img src="images/proj_selo_inicio.webp" alt="Recompra e missões" width="800" height="1005" loading="lazy" decoding="async" />
+                <ul class="palco__selos"><li><i class="fa-solid fa-qrcode"></i> QR na etiqueta</li><li><i class="fa-solid fa-ticket"></i> Cupons de recompra</li></ul>
                 <span class="pcard__index">02</span>
               </div>
               <div class="pcard__body">
@@ -584,8 +596,14 @@
             </article>
             <!-- 3 -->
             <article class="pcard spotlight" style="--hue: 150">
-              <div class="pcard__visual pcard__visual--shot">
-                <img src="images/proj_fin_visao-geral.webp" alt="Visão geral do Agente Financeiro B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 30% 0" />
+              <div class="pcard__visual palco palco--janela">
+                <img src="images/proj_fin_visao-geral.webp" alt="Visão geral do Agente Financeiro B.stories" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_fin_mesa-de-pagamentos.webp" alt="Mesa de pagamentos" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_fin_alertas.webp" alt="Alertas antes de pagar" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_fin_boletos-recebidos.webp" alt="Boletos recebidos" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_fin_conciliacao.webp" alt="Conciliação manual" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_fin_claude.webp" alt="Conexões com o Claude" width="1400" height="875" loading="lazy" decoding="async" />
+                <ul class="palco__selos"><li><i class="fa-solid fa-shield-halved"></i> Alerta antes de pagar</li><li><i class="fa-solid fa-building-columns"></i> Banco conciliado</li></ul>
                 <span class="pcard__badge"><span class="pulse"></span> Em construção</span>
                 <span class="pcard__index">03</span>
               </div>
@@ -606,8 +624,11 @@
             </article>
             <!-- 4 -->
             <article class="pcard spotlight" style="--hue: 265">
-              <div class="pcard__visual pcard__visual--shot">
-                <img src="images/proj_vendas_pedidos.webp" alt="Pedidos do Agente de Vendas B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 30% 0" />
+              <div class="pcard__visual palco palco--janela">
+                <img src="images/proj_vendas_pedidos.webp" alt="Pedidos do Agente de Vendas B.stories" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_vendas_pendencias.webp" alt="Pendências do agente" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_vendas_separacao.webp" alt="Separação" width="1400" height="875" loading="lazy" decoding="async" />
+                <ul class="palco__selos"><li><i class="fa-solid fa-wand-magic-sparkles"></i> Decide de onde sai</li><li><i class="fa-solid fa-store"></i> Avisa a loja</li></ul>
                 <span class="pcard__badge"><span class="pulse"></span> Em construção</span>
                 <span class="pcard__index">04</span>
               </div>
@@ -628,8 +649,12 @@
             </article>
             <!-- 5 -->
             <article class="pcard spotlight" style="--hue: 350">
-              <div class="pcard__visual pcard__visual--shot">
-                <img src="images/proj_central_inicio.webp" alt="Início da Central de Processos B.stories" width="1400" height="875" loading="lazy" decoding="async" style="object-position: 50% 15%" />
+              <div class="pcard__visual palco palco--janela">
+                <img src="images/proj_central_inicio.webp" alt="Início da Central de Processos B.stories" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_central_busca.webp" alt="Busca instantânea" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_central_artigo-passos.webp" alt="Fluxo do processo em diagrama" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_central_sistema-operacao.webp" alt="Sistema Operação por público" width="1400" height="875" loading="lazy" decoding="async" />
+                <ul class="palco__selos"><li><i class="fa-solid fa-video"></i> Vídeo narrado</li><li><i class="fa-solid fa-magnifying-glass"></i> Busca em tudo</li></ul>
                 <span class="pcard__index">05</span>
               </div>
               <div class="pcard__body">
@@ -649,8 +674,14 @@
             </article>
             <!-- 6 -->
             <article class="pcard spotlight" style="--hue: 220">
-              <div class="pcard__visual pcard__visual--shot">
+              <div class="pcard__visual palco palco--janela">
                 <img src="images/proj_bloq_site-inicio.webp" alt="Início do site da BLOQ Vôlei de Praia" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_bloq_site-planos.webp" alt="Monte seu plano" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_bloq_painel-alunos.webp" alt="Painel: alunos" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_bloq_painel-pendencias.webp" alt="Painel: pendências" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_bloq_painel-registrar-pagamento.webp" alt="Registrar pagamento" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_bloq_painel-cobranca-whatsapp.webp" alt="Cobrança pelo WhatsApp" width="1400" height="875" loading="lazy" decoding="async" />
+                <ul class="palco__selos"><li><i class="fa-solid fa-globe"></i> Site no ar</li><li><i class="fa-solid fa-lock"></i> RLS no banco</li></ul>
                 <span class="pcard__index">06</span>
               </div>
               <div class="pcard__body">
@@ -670,8 +701,12 @@
             </article>
             <!-- 7 -->
             <article class="pcard spotlight" style="--hue: 25">
-              <div class="pcard__visual pcard__visual--shot">
+              <div class="pcard__visual palco palco--janela">
                 <img src="images/proj_million_topo.webp" alt="Topo da landing page do Desafio Million às Cegas" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_million_premio.webp" alt="O prêmio e o placar" width="1400" height="1066" loading="lazy" decoding="async" />
+                <img src="images/proj_million_treino.webp" alt="Treino às cegas: memória e quiz" width="1400" height="707" loading="lazy" decoding="async" />
+                <img src="images/proj_million_desafio-aceito.webp" alt="Desafio aceito, com ingresso numerado" width="1400" height="875" loading="lazy" decoding="async" />
+                <ul class="palco__selos"><li><i class="fa-solid fa-stopwatch"></i> Feito em 4 dias</li><li><i class="fa-solid fa-ticket"></i> Ingresso numerado</li></ul>
                 <span class="pcard__index">07</span>
               </div>
               <div class="pcard__body">
@@ -847,12 +882,36 @@
     <!-- ============ HABILIDADES ============ -->
     <section class="skills section" id="habilidades" data-shape="4">
       <div class="section__head">
-        <div class="section__modelo" data-modelo="satelite" aria-hidden="true"></div>
+        <div class="section__modelo" data-modelo="nucleo" aria-hidden="true"></div>
         <span class="eyebrow">04 — Stack</span>
         <h2 class="section__title"><span class="split-words">Ferramentas do</span> <em class="serif">dia a dia</em></h2>
       </div>
 
       <div class="bento">
+        <div class="bento__item bento__item--claude spotlight">
+          <div class="claude__texto">
+            <span class="claude__tag"><span class="pulse"></span> Ferramenta principal</span>
+            <h3>Claude Code</h3>
+            <p>É onde eu passo o dia, do plano ao deploy. Escrevo a especificação antes do código, reviso cada PR e faço os testes e a documentação saírem junto.</p>
+            <ul class="claude__lista">
+              <li><i class="fa-solid fa-file-lines"></i> Especificação antes do código</li>
+              <li><i class="fa-solid fa-plug"></i> Servidores MCP próprios ligados aos sistemas</li>
+              <li><i class="fa-solid fa-diagram-project"></i> Skills e subagentes para revisar e testar</li>
+              <li><i class="fa-solid fa-book-open"></i> Documentação com print e vídeo</li>
+            </ul>
+          </div>
+          <div class="term" aria-hidden="true">
+            <div class="term__barra"><i></i><i></i><i></i><span>claude</span></div>
+            <div class="term__corpo" data-term>
+              <p class="term__cmd">/speckit-specify devoluções de marketplace</p>
+              <p>Especificação escrita e revisada</p>
+              <p class="term__cmd">/speckit-implement</p>
+              <p>Código e testes escritos</p>
+              <p class="term__cmd">/code-review</p>
+              <p>Achados corrigidos, PR aberto</p>
+            </div>
+          </div>
+        </div>
         <div class="bento__item bento__item--wide spotlight">
           <div class="bento__icon"><i class="fa-solid fa-server"></i></div>
           <h3>Backend & dados</h3>
@@ -931,10 +990,11 @@
       <div class="section__head">
         <div class="section__modelo section__modelo--medalha" data-modelo="medalha" aria-hidden="true"></div>
         <span class="eyebrow">06 — Certificados</span>
+        <h2 class="section__title"><span class="split-words">Cursos e</span> <em class="serif">certificados</em></h2>
       </div>
 
       <div class="cert-list">
-        <article class="cert spotlight">
+        <article class="cert spotlight tilt">
           <img src="images/alura.png" alt="Logo Alura" class="cert__logo" />
           <div class="cert__body">
             <h3>Java: criando a sua primeira aplicação</h3>
@@ -943,7 +1003,7 @@
           </div>
           <a class="cert__link magnetic" href="https://cursos.alura.com.br/certificate/4759c301-f526-47d5-a221-1fa17144af9c?lang" target="_blank" rel="noopener noreferrer" aria-label="Ver credencial"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </article>
-        <article class="cert spotlight">
+        <article class="cert spotlight tilt">
           <img src="images/alura.png" alt="Logo Alura" class="cert__logo" />
           <div class="cert__body">
             <h3>Git e GitHub: compartilhando e colaborando em projetos</h3>
@@ -952,7 +1012,7 @@
           </div>
           <a class="cert__link magnetic" href="https://cursos.alura.com.br/certificate/25726856-5f65-44ca-9cc5-1c40cb93f826?lang" target="_blank" rel="noopener noreferrer" aria-label="Ver credencial"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </article>
-        <article class="cert spotlight">
+        <article class="cert spotlight tilt">
           <img src="images/alura.png" alt="Logo Alura" class="cert__logo" />
           <div class="cert__body">
             <h3>Lógica de programação: mergulhe em programação com JavaScript</h3>
@@ -961,7 +1021,7 @@
           </div>
           <a class="cert__link magnetic" href="https://cursos.alura.com.br/certificate/842de259-6c2f-49ce-a406-a550b1546be2?lang" target="_blank" rel="noopener noreferrer" aria-label="Ver credencial"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </article>
-        <article class="cert spotlight">
+        <article class="cert spotlight tilt">
           <span class="cert__logo cert__logo--text" aria-hidden="true">U</span>
           <div class="cert__body">
             <h3>Algoritmos e Lógica de Programação do zero ao avançado</h3>
@@ -969,7 +1029,7 @@
             <ul class="chips chips--sm"><li>Algoritmos</li><li>Lógica de Programação</li></ul>
           </div>
         </article>
-        <article class="cert spotlight">
+        <article class="cert spotlight tilt">
           <img src="images/AknowEducation.png" alt="Logo Acknowledge Education" class="cert__logo" />
           <div class="cert__body">
             <h3>Acknowledge Education</h3>
@@ -1023,8 +1083,15 @@
       </header>
 
       <figure class="pmodal__shot">
-        <img src="images/proj_operacao.webp" alt="Tela inicial da plataforma Operação B.stories" width="1600" height="854" loading="lazy" decoding="async" />
+        <img src="images/proj_op_inicio.webp" alt="Início da Operação B.stories: o que pede atenção em cada processo" width="1600" height="1000" loading="lazy" decoding="async" />
       </figure>
+
+      <div class="pmodal__gallery pmodal__gallery--two">
+        <figure><img src="images/proj_op_devolucoes.webp" alt="Devoluções de marketplaces em quadro" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>Devoluções de marketplaces em quadro</figcaption></figure>
+        <figure><img src="images/proj_op_chamados-sac.webp" alt="Chamados de SAC com fornecedores" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>Chamados de SAC com fornecedores</figcaption></figure>
+        <figure><img src="images/proj_op_sync-estoque.webp" alt="Sincronização de estoque entre os ERPs" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>Sincronização de estoque entre os ERPs</figcaption></figure>
+        <figure><img src="images/proj_op_supervisao.webp" alt="Supervisão dos pedidos das lojas" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>Supervisão dos pedidos das lojas</figcaption></figure>
+      </div>
 
       <ul class="pmodal__numbers">
         <li><strong>1.000+</strong><span>commits desde maio de 2026</span></li>
@@ -1590,7 +1657,7 @@
         <div class="pmodal__gallery pmodal__gallery--two">
           <figure><a href="images/proj_central_inicio.webp" target="_blank" rel="noopener"><img src="images/proj_central_inicio.webp" alt="Início" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Início</figcaption></figure>
           <figure><a href="images/proj_central_busca.webp" target="_blank" rel="noopener"><img src="images/proj_central_busca.webp" alt="Busca instantânea" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Busca instantânea</figcaption></figure>
-          <figure><a href="images/proj_central_artigo-passos.webp" target="_blank" rel="noopener"><img src="images/proj_central_artigo-passos.webp" alt="Passo a passo com prints anotados" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Passo a passo com prints anotados</figcaption></figure>
+          <figure><a href="images/proj_central_artigo-passos.webp" target="_blank" rel="noopener"><img src="images/proj_central_artigo-passos.webp" alt="Fluxo do processo em diagrama" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Passo a passo com prints anotados</figcaption></figure>
           <figure><a href="images/proj_central_sistema-operacao.webp" target="_blank" rel="noopener"><img src="images/proj_central_sistema-operacao.webp" alt="Sistema Operação por público" width="1400" height="875" loading="lazy" decoding="async" /></a><figcaption>Sistema Operação por público</figcaption></figure>
         </div>
         <p class="pmodal__note pmodal__note--lock"><i class="fa-solid fa-lock"></i> <span>Mais 4 telas ficam fechadas: têm dados internos da empresa.</span></p>
@@ -1869,6 +1936,7 @@
   <script src="mascote.js"></script>
   <script src="planets.js"></script>
   <script src="main.js"></script>
+  <script src="vitrine.js"></script>
   <!-- modelos 3D: módulo à parte; se o Three.js não carregar, o resto do site segue igual -->
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }

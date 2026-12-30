@@ -895,8 +895,67 @@ function iniciar() {
     };
   }
 
+  /* =========================================================
+     NÚCLEO (stack): pedra escura facetada com anéis finos e pontos de luz em órbita
+     ========================================================= */
+  function nucleo(vista) {
+    const { cena, camera } = vista;
+    camera.position.set(0, 0, 9);
+    const g = new THREE.Group();
+    const pedra = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.15, 1),
+      new THREE.MeshStandardMaterial({ color: 0x15151e, roughness: 0.28, metalness: 0.9, flatShading: true }),
+    );
+    const arestas = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.19, 1)),
+      new THREE.LineBasicMaterial({ color: VIOLETA, transparent: true, opacity: 0.35 }),
+    );
+    g.add(pedra, arestas);
+    const brasa = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(150,120,255,0.55)"), transparent: true, depthWrite: false }));
+    brasa.scale.setScalar(4.2);
+    g.add(brasa);
+    const aneis = [1.75, 2.15, 2.6].map((raio, i) => {
+      const anel = new THREE.Group();
+      anel.add(new THREE.Mesh(new THREE.TorusGeometry(raio, 0.012, 8, 120), mat(0x8f93b8, 0.4, 0.9)));
+      const ponto = malha(new THREE.SphereGeometry(0.075, 16, 12), brilho(i === 1 ? AGUA : VIOLETA, 2.4), raio, 0, 0);
+      anel.add(ponto);
+      anel.rotation.set(1.2 + i * 0.5, i * 0.9, 0);
+      g.add(anel);
+      return anel;
+    });
+    cena.add(g);
+    return (t) => {
+      pedra.rotation.y = arestas.rotation.y = t * 0.25;
+      pedra.rotation.x = arestas.rotation.x = Math.sin(t * 0.3) * 0.3;
+      aneis.forEach((anel, i) => (anel.rotation.z = t * (0.5 + i * 0.22) * (i % 2 ? -1 : 1)));
+      g.rotation.x = vista.py * 0.3;
+      g.rotation.y = vista.px * 0.4;
+      g.position.y = Math.sin(t * 0.8) * 0.1;
+      brasa.material.opacity = 0.55 + Math.sin(t * 1.6) * 0.2 + (vista.dentro ? 0.25 : 0);
+    };
+  }
+
+  /** Tom escuro: tira cor e luz dos materiais para os modelos não brigarem com o fundo do site. */
+  function escurecer(cena) {
+    const hsl = { h: 0, s: 0, l: 0 };
+    const vistos = new Set();
+    cena.traverse((o) => {
+      const m = o.material;
+      if (!m || !m.isMeshStandardMaterial || vistos.has(m)) return;
+      vistos.add(m);
+      m.color.getHSL(hsl);
+      m.color.setHSL(hsl.h, hsl.s * 0.42, Math.min(hsl.l * 0.62, 0.5));
+      if (!m.transparent) m.metalness = Math.max(m.metalness, 0.4);
+      if (m.emissiveIntensity > 0 && m.emissive) {
+        m.emissive.getHSL(hsl);
+        m.emissive.setHSL(hsl.h, hsl.s * 0.8, hsl.l);
+      }
+    });
+    cena.environmentIntensity = 0.4;
+  }
+
   /* ---------- monta as vistas ---------- */
-  const MODELOS = { foguete, satelite, predio, "casa-solar": casaSolar, lampada, medalha };
+  const MODELOS = { foguete, satelite, nucleo, predio, "casa-solar": casaSolar, lampada, medalha };
 
   document.querySelectorAll("[data-modelo]").forEach((lugar) => {
     const montar = MODELOS[lugar.dataset.modelo];
@@ -906,6 +965,7 @@ function iniciar() {
     canvas.setAttribute("aria-hidden", "true");
     lugar.appendChild(canvas);
     const vista = criarVista(canvas, montar);
+    if (montar !== nucleo) escurecer(vista.cena);
     // quem reage ao passar do mouse é o cartão em volta, quando houver
     const area = lugar.closest("[data-modelo-area]") || lugar;
     area.addEventListener("pointerenter", () => (vista.dentro = true));
