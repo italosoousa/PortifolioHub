@@ -159,6 +159,8 @@
     "Este site": "This site",
     "Ver no GitHub": "View on GitHub",
     "Abrir o site": "Open the site",
+    "Site de lançamento imobiliário: filtre por tipo, sol e valor e o apartamento acende na maquete 3D do prédio. Um clique leva a câmera para dentro dele, mobiliado, com controle de quanta mobília aparece.":
+      "A real estate launch site: filter by type, sun and price and the apartment lights up on the building's 3D model. One click takes the camera inside it, furnished, with a control for how much furniture shows.",
     "Simulador de energia solar para instaladoras: informe a conta de luz e a casa em 3D recebe os painéis de que precisa. Mostra a economia por mês, a projeção de 25 anos e envia o orçamento pelo WhatsApp.":
       "A solar energy simulator for installers: enter the power bill and the 3D house gets the panels it needs. It shows the monthly savings, a 25-year projection and sends the quote over WhatsApp.",
     "Loja fictícia de materiais elétricos com uma casa em 3D: ligue os disjuntores e veja os fios correrem até cada lâmpada e tomada. Catálogo com produtos em 3D, carrinho e animações guiadas pela rolagem.":
