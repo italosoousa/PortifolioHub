@@ -5277,3 +5277,601 @@ html[lang="en"] .tech::after {
     font-size: 10.5px;
   }
 }
+
+
+/* ============ ESTUDOS DE CASO (casos/<slug>/index.html) ============
+   Página de leitura: coluna de texto estreita, sem 3D nem scripts além do i18n.js.
+   A cor de cada caso vem de --hue, no <body>. */
+.caso-pagina {
+  --caso-cor: hsl(var(--hue, 170) 62% 72%);
+  --caso-col: 38rem;
+  --caso-larga: 62rem;
+  --caso-margem: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  font-size: 17px;
+}
+
+/* céu barato: um ladrilho de pontos fixo, sem canvas nem animação */
+.caso-pagina::before,
+.caso-pagina::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.caso-pagina::before {
+  background-image:
+    radial-gradient(1px 1px at 8% 14%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 27% 62%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 28%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 61% 81%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 73% 9%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 47%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 35% 91%, rgba(255, 255, 255, 0.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 93% 88%, rgba(255, 255, 255, 0.45) 50%, transparent 51%);
+  background-size: 560px 560px;
+  opacity: 0.7;
+}
+
+.caso-pagina::after {
+  background: radial-gradient(120% 70% at 50% -20%, hsl(var(--hue, 170) 70% 55% / 0.16), transparent 62%);
+}
+
+.caso-pagina a:focus-visible,
+.caso-pagina button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* barra do topo */
+.caso-topo {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: max(10px, env(safe-area-inset-top)) var(--caso-margem) 10px;
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.caso-topo__volta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-right: 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.caso-seta {
+  display: inline-block;
+  font-family: var(--mono);
+  transition: transform 0.4s var(--ease);
+}
+
+/* coluna de leitura */
+.caso {
+  padding: clamp(40px, 8vw, 96px) var(--caso-margem) clamp(56px, 8vw, 96px);
+}
+
+.caso > article,
+.caso-fim {
+  max-width: var(--caso-larga);
+  margin-inline: auto;
+}
+
+.caso-capa,
+.caso-secao > h2,
+.caso-secao > p,
+.caso-secao > .decisao,
+.caso-secao > .caso-stack,
+.caso-fim {
+  max-width: var(--caso-col);
+  margin-inline: auto;
+}
+
+.caso-capa h1 {
+  font-size: clamp(40px, 8.4vw, 76px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.caso-capa__tipo {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--caso-cor);
+}
+
+.caso-capa__lead {
+  margin-top: 14px;
+  font-size: clamp(19px, 2.4vw, 23px);
+  line-height: 1.45;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.caso-ficha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--border);
+}
+
+.caso-ficha > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.caso-ficha dt,
+.caso-stack dt {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.caso-ficha dd {
+  margin-top: 2px;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.caso-abre {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.caso-abre img,
+.caso-prints img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border-2);
+  background: var(--bg-2);
+}
+
+.caso-secao {
+  margin-top: clamp(56px, 8vw, 96px);
+}
+
+.caso-secao > h2,
+.caso-fim > h2 {
+  font-size: clamp(27px, 3.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+
+.caso-secao p {
+  color: #d3d1d8;
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.caso-secao > p + p,
+.decisao p + p {
+  margin-top: 18px;
+}
+
+/* decisões */
+.decisao {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.caso-secao > h2 + .decisao {
+  margin-top: 8px;
+}
+
+.decisao h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: clamp(21px, 2.6vw, 25px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.decisao__n {
+  flex: none;
+  font: 500 15px/1 var(--mono);
+  color: var(--caso-cor);
+}
+
+.decisao p.decisao__rotulo {
+  margin-top: 22px;
+  margin-bottom: 4px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--caso-cor);
+}
+
+.decisao p.decisao__rotulo + p {
+  margin-top: 0;
+}
+
+.decisao__custo {
+  margin-top: 24px;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--caso-cor);
+}
+
+.decisao__custo p.decisao__rotulo {
+  margin-top: 0;
+}
+
+/* diagrama: camadas de cima para baixo; um grupo vira colunas quando há largura */
+.fluxo {
+  margin-top: 32px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.fluxo__lista {
+  list-style: none;
+  display: grid;
+  gap: 34px;
+}
+
+.fluxo__camada {
+  position: relative;
+}
+
+/* seta entre uma camada e a seguinte */
+.fluxo__camada + .fluxo__camada::before,
+.fluxo__camada + .fluxo__camada::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+
+.fluxo__camada + .fluxo__camada::before {
+  top: -28px;
+  height: 20px;
+  width: 1px;
+  background: var(--border-2);
+}
+
+.fluxo__camada + .fluxo__camada::after {
+  top: -15px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-right: 1px solid var(--muted);
+  border-bottom: 1px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.fluxo__grupo {
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+}
+
+.fluxo__nos {
+  display: grid;
+  gap: 10px;
+}
+
+.fluxo__camada:not(.fluxo__camada--grupo) .fluxo__nos {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.fluxo__no {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 14px 16px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.fluxo__camada:not(.fluxo__camada--grupo) .fluxo__no {
+  border-color: hsl(var(--hue, 170) 50% 60% / 0.4);
+}
+
+.fluxo__no strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fluxo__no span {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.fluxo figcaption,
+.caso-prints figcaption,
+.caso-nota {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.fluxo figcaption {
+  margin-top: 18px;
+  text-align: center;
+}
+
+/* stack */
+.caso-stack > div {
+  display: grid;
+  gap: 2px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.caso-stack > div:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.caso-stack dd {
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+/* prints */
+.caso-secao--larga > h2,
+.caso-secao--larga > p {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.caso-secao p.caso-nota {
+  margin-bottom: 20px;
+  max-width: 44rem;
+}
+
+.caso-prints {
+  display: grid;
+  gap: 24px 20px;
+}
+
+.caso-prints a {
+  display: block;
+  border-radius: 14px;
+}
+
+.caso-prints figcaption {
+  margin-top: 10px;
+}
+
+.caso-prints__celular {
+  max-width: 260px;
+  justify-self: center;
+  text-align: center;
+}
+
+/* fim: próximo caso e volta */
+.caso-fim {
+  margin-top: clamp(64px, 9vw, 112px);
+  padding-top: clamp(36px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+}
+
+.caso-fim a {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease);
+}
+
+.caso-fim a:active {
+  background: var(--surface-2);
+}
+
+.caso-fim strong {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.caso-fim span {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.caso-fim a.caso-fim__proximo {
+  position: relative;
+  padding: 22px 64px 22px 22px;
+  border-color: hsl(var(--hue, 170) 50% 60% / 0.45);
+}
+
+.caso-fim__proximo strong {
+  font-size: clamp(21px, 3vw, 26px);
+  letter-spacing: -0.02em;
+}
+
+.caso-fim__proximo .caso-seta {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  margin-top: -0.7em;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--caso-cor);
+}
+
+.caso-fim__dupla {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.caso-rodape {
+  position: relative;
+  z-index: 2;
+  padding: 28px var(--caso-margem) max(28px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.caso-pagina .caso-topo,
+.caso-pagina .caso {
+  position: relative;
+  z-index: 2;
+}
+
+.caso-pagina .caso-topo {
+  position: sticky;
+  z-index: 5;
+}
+
+@media (min-width: 720px) {
+  .caso-pagina {
+    font-size: 18px;
+  }
+
+  .caso-ficha dd,
+  .caso-stack dd {
+    font-size: 16px;
+  }
+
+  .fluxo__camada--grupo .fluxo__nos {
+    grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  }
+
+  .caso-stack > div {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 20px;
+    align-items: baseline;
+  }
+
+  .caso-prints {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* print sozinho na última linha ocupa a largura toda */
+  .caso-prints > figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .caso-fim__dupla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 519px) {
+  .caso-ficha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .caso-topo__volta:hover .caso-seta {
+    transform: translateX(-4px);
+  }
+
+  .caso-fim a:hover {
+    border-color: var(--caso-cor);
+    background: var(--surface-2);
+  }
+
+  .caso-fim__proximo:hover .caso-seta {
+    transform: translateX(5px);
+  }
+
+  .caso-prints a:hover img {
+    border-color: var(--caso-cor);
+  }
+
+  .pcard__caso:hover i,
+  .pmodal__caso:hover i {
+    transform: translateX(4px);
+  }
+}
+
+.caso-prints img {
+  transition: border-color 0.4s var(--ease);
+}
+
+/* entrada da capa: só opacidade e deslocamento, e só para quem aceita movimento */
+@media (prefers-reduced-motion: no-preference) {
+  .caso-capa > *,
+  .caso-abre {
+    animation: caso-sobe 0.8s var(--ease) both;
+  }
+
+  .caso-capa > :nth-child(2) { animation-delay: 0.05s; }
+  .caso-capa > :nth-child(3) { animation-delay: 0.1s; }
+  .caso-capa > :nth-child(4) { animation-delay: 0.16s; }
+  .caso-abre { animation-delay: 0.24s; }
+}
+
+@keyframes caso-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caso-seta,
+  .caso-fim a,
+  .caso-prints img {
+    transition: none;
+  }
+}
+
+/* link "Ler o estudo de caso" no cartão e na janela de detalhes do projeto */
+.pcard__caso,
+.pmodal__caso {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  align-self: flex-start;
+  border-radius: 8px;
+  color: hsl(var(--hue, 170) 62% 74%);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pcard__caso {
+  margin: -6px 0 -8px;
+}
+
+.pmodal__caso {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.pcard__caso i,
+.pmodal__caso i {
+  font-size: 12px;
+  transition: transform 0.4s var(--ease);
+}
+
+.pcard__caso:focus-visible,
+.pmodal__caso:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}

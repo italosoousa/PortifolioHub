@@ -13,4 +13,40 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://italomadeira.com.br/?lang=en" />
   </url>
+  <url>
+    <loc>https://italomadeira.com.br/casos/operacao-bstories/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/casos/operacao-bstories/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://italomadeira.com.br/casos/operacao-bstories/?lang=en" />
+  </url>
+  <url>
+    <loc>https://italomadeira.com.br/casos/operacao-bstories/?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/casos/operacao-bstories/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://italomadeira.com.br/casos/operacao-bstories/?lang=en" />
+  </url>
+  <url>
+    <loc>https://italomadeira.com.br/casos/agente-financeiro/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/casos/agente-financeiro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://italomadeira.com.br/casos/agente-financeiro/?lang=en" />
+  </url>
+  <url>
+    <loc>https://italomadeira.com.br/casos/agente-financeiro/?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/casos/agente-financeiro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://italomadeira.com.br/casos/agente-financeiro/?lang=en" />
+  </url>
+  <url>
+    <loc>https://italomadeira.com.br/casos/central-de-processos/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/casos/central-de-processos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://italomadeira.com.br/casos/central-de-processos/?lang=en" />
+  </url>
+  <url>
+    <loc>https://italomadeira.com.br/casos/central-de-processos/?lang=en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/casos/central-de-processos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://italomadeira.com.br/casos/central-de-processos/?lang=en" />
+  </url>
 </urlset>

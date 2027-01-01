@@ -1445,6 +1445,298 @@
       "Handcrafted with HTML, CSS, Canvas, Three.js and GSAP — somewhere in the Milky Way",
     "Voltar à órbita inicial": "Back to the starting orbit",
 
+    // estudos de caso (casos/<slug>/index.html)
+    "Abrir a imagem em tamanho real": "Open the full-size image",
+    "Operação B.stories: estudo de caso | Italo Sousa": "Operação B.stories: case study | Italo Sousa",
+    "Como um furo de estoque virou a plataforma interna de uma rede de perfumaria: o problema, as decisões difíceis, a arquitetura e o resultado.":
+      "How a stock gap became the internal platform of a fragrance retail group: the problem, the hard decisions, the architecture and the outcome.",
+    "Voltar ao portfólio": "Back to the portfolio",
+    "Portfólio": "Portfolio",
+    "Estudo de caso": "Case study",
+    "A plataforma interna que fica entre as lojas, o depósito e os dois ERPs de uma rede de perfumaria. Começou para fechar um furo de estoque e hoje cobre a operação do dia a dia.":
+      "The internal platform that sits between the stores, the warehouse and the two ERPs of a fragrance retail group. It started as a fix for a stock gap and now covers day-to-day operations.",
+    "Meu papel": "My role",
+    "CTO da B.stories. Arquitetura, desenvolvimento e infraestrutura.":
+      "CTO at B.stories. Architecture, development and infrastructure.",
+    "Período": "Timeline",
+    "De maio de 2026 até hoje": "May 2026 to today",
+    "Situação": "Status",
+    "Em produção, com código privado": "In production, private code",
+    "Tamanho": "Scale",
+    "Mais de mil commits e mais de 45 telas": "Over a thousand commits and 45+ screens",
+    "A B.stories é uma rede de varejo de perfumaria e beleza com quatro empresas, lojas físicas e venda em marketplaces. A gestão roda em dois ERPs: o Linx Microvix em três empresas e o Bling na quarta.":
+      "B.stories is a fragrance and beauty retail group with four companies, physical stores and marketplace sales. It runs on two ERPs: Linx Microvix in three of the companies and Bling in the fourth.",
+    "O primeiro problema que eu ataquei era bem concreto. Uma venda feita na loja online tirava o produto da prateleira de uma loja física, mas a saída não era registrada no Linx. O estoque do sistema deixava de bater com o da loja. E não havia controle do caminho: ninguém sabia dizer se o que a loja mandou era o que tinha chegado no escritório.":
+      "The first problem I went after was very concrete. A sale made in the online store took the product off the shelf of a physical store, but the withdrawal was never recorded in Linx. The stock in the system stopped matching the stock in the store. And nothing tracked the journey: nobody could say whether what the store sent was what arrived at the office.",
+    "Esse caso mostrava um padrão. Os ERPs registram bem o que já aconteceu, mas o trabalho entre um registro e outro ficava fora deles: pedir, conferir, aprovar, avisar, acompanhar. E uma parte do Linx só existe como tela, sem API para gravar. Cada ajuste dependia de alguém digitar.":
+      "That case revealed a pattern. The ERPs are good at recording what has already happened, but the work between one record and the next lived outside them: requesting, checking, approving, notifying, following up. And part of Linx only exists as a screen, with no API to write to. Every adjustment depended on someone typing it in.",
+    "O que eu construí": "What I built",
+    "Construí uma aplicação web que funciona como um ERP complementar. A loja cria o pedido bipando os produtos, o escritório confere o que chegou e um robô lança o ajuste no Linx. O mesmo desenho, com pedido, conferência, aprovação e registro, foi servindo para os processos seguintes.":
+      "I built a web application that works as a complementary ERP. The store creates the request by scanning the products, the office checks what arrived and a bot posts the adjustment in Linx. The same design, with request, check, approval and record, kept working for the processes that came next.",
+    "Hoje a plataforma cobre a logística entre lojas e depósito, a sincronização de estoque entre os dois ERPs, os pedidos e envios de marketplace, as devoluções, os chamados com fornecedores, os brindes, o ponto eletrônico, as comissões e um módulo financeiro próprio. Ela conversa por API com o Bling, o Linx, o Mercado Livre e o Mercado Pago.":
+      "Today the platform covers logistics between stores and warehouse, stock sync between the two ERPs, marketplace orders and shipments, returns, supplier claim tickets, gifts and testers, time tracking, commissions and a finance module of its own. It talks to Bling, Linx, Mercado Livre and Mercado Pago through their APIs.",
+    "Cada funcionalidade nasce de uma especificação escrita antes do código, com as alternativas consideradas e o motivo da escolha. As decisões abaixo saíram dessas especificações.":
+      "Every feature starts as a written spec before any code, listing the alternatives considered and the reason for the choice. The decisions below come from those specs.",
+    "As decisões difíceis": "The hard decisions",
+    "Robô na tela do ERP ou esperar por uma API": "A bot on the ERP screen, or waiting for an API",
+    "O que estava na mesa": "What was on the table",
+    "O Linx não oferecia um jeito de gravar por API o ajuste de estoque que eu precisava. As opções eram três: manter uma pessoa digitando, esperar o fornecedor do ERP abrir uma integração ou escrever um robô que opera a tela como uma pessoa faria.":
+      "Linx offered no way to write the stock adjustment I needed through an API. There were three options: keep a person typing, wait for the ERP vendor to open an integration, or write a bot that operates the screen the way a person would.",
+    "O que escolhi": "What I chose",
+    "Escolhi o robô, mas com regras. Ele roda num serviço separado da API e pega um trabalho por vez de uma fila. Cada execução deixa um registro passo a passo, que a pessoa acompanha na tela em tempo real. Um item que falha fica registrado e não derruba os outros. Todo robô novo começa num modo de teste, que preenche a tela e sai sem gravar.":
+      "I chose the bot, with rules. It runs in a service separate from the API and takes one job at a time from a queue. Every run leaves a step-by-step log that the person follows on screen in real time. An item that fails is logged and does not take the others down. Every new bot starts in a test mode that fills in the screen and leaves without saving.",
+    "Meses depois a Linx liberou uma API de leitura. Comecei a passar as leituras para ela e deixei o robô só onde ele é insubstituível: gravar.":
+      "Months later Linx opened a read-only API. I started moving the reads over to it and kept the bot only where nothing else can do the job: writing.",
+    "Do que abri mão": "What I gave up",
+    "Velocidade e independência. Um trabalho por vez significa esperar na fila quando há vários pedidos, e um robô depende de uma tela que o fornecedor pode mudar sem avisar. Aceitei isso para ter o registro no ERP sem depender do tempo de ninguém.":
+      "Speed and independence. One job at a time means waiting in the queue when several requests come in, and a bot depends on a screen the vendor can change without notice. I accepted that to get the record into the ERP without depending on anyone's time.",
+    "Um sistema só ou um sistema por área": "One system, or one system per area",
+    "Quando o financeiro entrou no plano, a dúvida era criar um sistema separado. Fazia sentido no papel: outro público, outro visual, dados mais sensíveis.":
+      "When finance came into the plan, the question was whether to build a separate system. It made sense on paper: a different audience, a different look, more sensitive data.",
+    "Decidi manter tudo num sistema só, com módulos isolados por dentro. O motivo mais forte foi prático: um sistema separado duplicaria login, permissões e as conexões com os ERPs. E a conexão com o Bling usa um token que só pode ser renovado uma vez. Dois sistemas renovando o mesmo token derrubariam um ao outro.":
+      "I decided to keep everything in one system, with modules isolated on the inside. The strongest reason was practical: a separate system would duplicate login, permissions and the ERP connections. And the Bling connection uses a token that can only be refreshed once. Two systems refreshing the same token would knock each other offline.",
+    "Para o isolamento não depender de boa vontade, o módulo financeiro tem pacote próprio, tabelas com prefixo próprio e uma regra: ele usa o núcleo da plataforma, e nada fora dele pode importá-lo. Um teste automatizado falha se alguém quebrar essa regra.":
+      "So that isolation would not depend on goodwill, the finance module has its own package, its own table prefix and one rule: it uses the platform core, and nothing outside it may import it. An automated test fails if anyone breaks that rule.",
+    "Implantar e escalar cada área por conta própria. Um deploy mexe com tudo, e uma falha grave derruba a plataforma inteira, não só um módulo.":
+      "Deploying and scaling each area on its own. A deploy touches everything, and a serious failure takes down the whole platform, not just one module.",
+    "Quem pode ver o quê": "Who can see what",
+    "A primeira versão de permissões misturava quatro coisas: o perfil do usuário, as telas liberadas, ações sensíveis concedidas à parte e a loja vinculada. Havia ainda a figura do administrador e uma hierarquia de gestor. Na prática, ninguém conseguia prever o que uma pessoa ia enxergar sem testar. Eu podia refinar esse modelo, com mais perfis e mais exceções, ou recomeçar com menos.":
+      "The first version of permissions mixed four things: the user's role, the screens granted, sensitive actions granted separately and the linked store. On top of that sat an administrator figure and a manager hierarchy. In practice nobody could predict what a person would see without testing. I could refine that model, with more roles and more exceptions, or start over with less.",
+    "Recomecei. Hoje o acesso de cada pessoa se resume a duas perguntas: quais telas ela usa e quais lojas ela enxerga. Ter a tela é poder fazer tudo nela. As telas formam um catálogo central no código, toda rota do servidor é protegida por ele, e um teste aponta qualquer rota que tenha ficado de fora.":
+      "I started over. Today each person's access comes down to two questions: which screens they use and which stores they can see. Having the screen means being able to do everything on it. The screens form a central catalog in the code, every server route is protected by it, and a test flags any route left out.",
+    "Granularidade. Não existe mais o usuário que vê a tela mas não pode fazer uma ação específica dela. Quando essa diferença importa, ela precisa virar uma tela separada.":
+      "Granularity. There is no longer a user who can see a screen but cannot perform one specific action on it. When that difference matters, it has to become a separate screen.",
+    "Como funciona por dentro": "How it works inside",
+    "A aplicação tem três peças que rodam separadas: a interface em React, a API em FastAPI com o banco PostgreSQL e um worker que executa os robôs. A API nunca espera um robô terminar. Ela põe o trabalho numa fila no Redis, e o worker devolve cada passo por um canal que a tela escuta em tempo real.":
+      "The application has three pieces that run separately: the React interface, the FastAPI API with the PostgreSQL database, and a worker that runs the bots. The API never waits for a bot to finish. It puts the job on a Redis queue, and the worker sends each step back through a channel the screen listens to in real time.",
+    "Rotinas agendadas leem os ERPs aos poucos, só o que mudou desde a última leitura, e um painel mostra se cada rotina rodou e se deu erro.":
+      "Scheduled jobs read the ERPs incrementally, only what changed since the last read, and a dashboard shows whether each job ran and whether it failed.",
+    "Loja": "Store",
+    "Pede, bipa e recebe": "Requests, scans and receives",
+    "Depósito e escritório": "Warehouse and office",
+    "Conferem e aprovam": "Check and approve",
+    "Gestão": "Management",
+    "Supervisiona e decide": "Supervises and decides",
+    "Quem usa": "Who uses it",
+    "Aplicação web": "Web application",
+    "React, no computador e no celular": "React, on desktop and phone",
+    "FastAPI com as regras de cada processo, permissão por tela e recorte por loja. Tudo gravado no PostgreSQL":
+      "FastAPI with the rules of each process, per-screen permissions and per-store data scope. Everything stored in PostgreSQL",
+    "Onde existe API": "Where there is an API",
+    "Bling, Mercado Livre, Mercado Pago e a API de leitura do Linx":
+      "Bling, Mercado Livre, Mercado Pago and the Linx read-only API",
+    "Onde só existe tela": "Where there is only a screen",
+    "Fila no Redis e um worker separado: robôs Playwright, um trabalho por vez, gravam no ERP":
+      "A Redis queue and a separate worker: Playwright bots, one job at a time, write to the ERP",
+    "Para falar com os outros sistemas": "To talk to the other systems",
+    "De volta para a tela": "Back to the screen",
+    "Cada passo do robô e cada aviso chegam em tempo real":
+      "Every bot step and every notification arrives in real time",
+    "O caminho de um pedido, da loja até o registro no ERP":
+      "The path of a request, from the store to the record in the ERP",
+    "O resultado": "The outcome",
+    "A plataforma está em produção. O furo de estoque que deu origem ao projeto virou um fluxo com responsável em cada etapa: quem pediu, quem conferiu e o que o robô lançou no ERP.":
+      "The platform is in production. The stock gap that started the project became a flow with an owner at every step: who requested, who checked and what the bot posted in the ERP.",
+    "O ganho mais claro é de rastreabilidade. Cada pedido, conferência, divergência e execução de robô tem registro, autor e horário, e a tela inicial mostra o que pede atenção em cada processo.":
+      "The clearest gain is traceability. Every request, check, discrepancy and bot run has a record, an author and a timestamp, and the home screen shows what needs attention in each process.",
+    "Do lado da engenharia, o resultado é uma base que cresceu sem parar de entregar: mais de 35 funcionalidades especificadas antes de implementar, cerca de 150 migrações de banco e cerca de 195 arquivos de teste automatizado em sete meses.":
+      "On the engineering side, the result is a codebase that kept shipping as it grew: 35+ features specified before implementation, around 150 database migrations and around 195 automated test files in seven months.",
+    "Servidor": "Server",
+    "Python 3.12, FastAPI, SQLAlchemy 2, Alembic e Pydantic":
+      "Python 3.12, FastAPI, SQLAlchemy 2, Alembic and Pydantic",
+    "Banco, fila e tempo real": "Database, queue and real time",
+    "PostgreSQL 16, Redis 7, arq e Server-Sent Events": "PostgreSQL 16, Redis 7, arq and Server-Sent Events",
+    "Playwright com Chromium, num serviço separado da API":
+      "Playwright with Chromium, in a service separate from the API",
+    "React 18, TypeScript, Vite e TailwindCSS": "React 18, TypeScript, Vite and TailwindCSS",
+    "Bling, Linx Microvix, Mercado Livre, Mercado Pago e Gmail":
+      "Bling, Linx Microvix, Mercado Livre, Mercado Pago and Gmail",
+    "pytest e Vitest": "pytest and Vitest",
+    "Docker numa VPS com Coolify e Traefik": "Docker on a VPS with Coolify and Traefik",
+    "Continuar lendo": "Keep reading",
+    "Próximo estudo de caso": "Next case study",
+    "Todos os projetos, experiência e contato": "All projects, experience and contact",
+    "Se você tem um problema parecido, me chame": "If you have a similar problem, reach out",
+    "Italo Sousa, CTO e engenheiro de software em Brasília":
+      "Italo Sousa, CTO and software engineer in Brasília, Brazil",
+    "Agente Financeiro B.stories: estudo de caso | Italo Sousa": "B.stories Finance Agent: case study | Italo Sousa",
+    "Dois ERPs, banco, marketplace e boletos de quatro empresas num só lugar: por que o sistema não paga, por que a IA não faz conta e como o robô lida com a dúvida.":
+      "Two ERPs, bank, marketplace and bills from four companies in one place: why the system never pays, why the AI does no math and how the bot handles doubt.",
+    "Um módulo que junta dois ERPs, banco, marketplace e os boletos que chegam por e-mail de quatro empresas, confere o que dá para conferir e aponta o risco antes de alguém pagar.":
+      "A module that brings together two ERPs, the bank, the marketplace and the bills that arrive by email for four companies, checks whatever can be checked and flags the risk before anyone pays.",
+    "De outubro de 2026 até hoje": "October 2026 to today",
+    "Em construção. Boa parte já roda em produção todos os dias":
+      "Work in progress. A good part already runs in production every day",
+    "4 empresas, 2 ERPs, 7 fontes de dados e 11 rotinas automáticas":
+      "4 companies, 2 ERPs, 7 data sources and 11 automated jobs",
+    "O grupo tem quatro empresas, e o dinheiro delas passa por lugares que não conversam entre si: o Linx Microvix em três empresas, o Bling na quarta, o Mercado Livre e o Mercado Pago, as contas no banco, a caixa de e-mail do financeiro, a folha de pagamento e as guias de imposto.":
+      "The group has four companies, and their money moves through places that do not talk to each other: Linx Microvix in three companies, Bling in the fourth, Mercado Livre and Mercado Pago, the bank accounts, the finance inbox, payroll and tax bills.",
+    "Cada fonte era conferida à mão, em telas separadas. A venda do marketplace entra num sistema, mas o dinheiro cai em outro dias depois, já com as taxas descontadas. Cada saída do extrato precisa ser ligada à conta que ela pagou. Os fornecedores mandam boletos por e-mail, cada um num formato, e no meio deles chegam boletos falsos.":
+      "Each source was checked by hand, on separate screens. A marketplace sale lands in one system, but the money arrives in another days later, with the fees already deducted. Every debit on the bank statement has to be linked to the bill it paid. Suppliers send payment slips by email, each in its own format, and fake ones arrive among them.",
+    "O risco não era só de tempo. Pagar uma conta em duplicidade, pagar uma nota que já foi devolvida ou pagar um boleto de golpe são erros que custam dinheiro de verdade. E todos acontecem no mesmo momento: quando alguém aprova um pagamento sem ter a informação na frente.":
+      "The risk was not only about time. Paying a bill twice, paying an invoice that has already been returned or paying a fraudulent slip are mistakes that cost real money. And they all happen at the same moment: when someone approves a payment without the information in front of them.",
+    "Construí um aplicativo financeiro dentro da Operação B.stories, com o mesmo login e as mesmas permissões, mas com menu e telas próprios. O menu segue o caminho do dinheiro em quatro passos: chegou, conferir, pagar e bater com o banco.":
+      "I built a finance application inside Operação B.stories, with the same login and the same permissions, but with its own menu and screens. The menu follows the path of the money in four steps: arrived, check, pay and reconcile with the bank.",
+    "Conectores leem cada fonte e transformam tudo num modelo único de conta. Em cima dele rodam os cruzamentos: boleto com conta a pagar, saída do extrato com a conta que ela quitou, venda do marketplace com o dinheiro liberado. O que bate sem dúvida é ligado sozinho. O que tem dúvida vira alerta ou vai para a conferência de uma pessoa.":
+      "Connectors read each source and turn everything into a single bill model. On top of it run the matches: payment slip against bill, bank debit against the bill it settled, marketplace sale against the money released. Whatever matches beyond doubt is linked automatically. Whatever is in doubt becomes an alert or goes to a person for review.",
+    "Onze rotinas automáticas mantêm tudo em dia, e um painel mostra se cada uma rodou. Na segunda-feira sai um resumo por e-mail com o que vence nas próximas quatro semanas, o que está vencido e os alertas.":
+      "Eleven automated jobs keep everything up to date, and a dashboard shows whether each one ran. On Mondays a summary goes out by email with what is due in the next four weeks, what is overdue and the alerts.",
+    "O sistema paga ou só prepara o pagamento": "The system pays, or only prepares the payment",
+    "Com as contas conferidas e os boletos ligados, o passo seguinte natural seria pagar direto, por integração com o banco ou por débito automático. Era a automação mais visível do projeto.":
+      "With the bills checked and the slips linked, the natural next step would be to pay directly, through a bank integration or automatic debit. It was the most visible automation in the project.",
+    "Decidi que o sistema nunca paga, transfere nem aprova. Ele monta o arquivo de pagamento do banco, por empresa e por período, e uma pessoa sobe esse arquivo e aprova no internet banking. O mesmo vale para os outros pontos sensíveis: uma proposta de baixa com valor diferente nunca é aprovada sozinha, e liberar um beneficiário novo depende de alguém.":
+      "I decided the system never pays, transfers or approves. It builds the bank's payment file, per company and per period, and a person uploads that file and approves it in online banking. The same goes for the other sensitive points: a settlement proposal with a different amount is never approved automatically, and clearing a new payee depends on someone.",
+    "Fechar o ciclo sem ninguém tocar. O último passo continua manual, e a integração direta com o banco ficou para uma fase futura. Em troca, um erro de regra minha vira um alerta errado, e não um pagamento errado.":
+      "Closing the loop with no human touch. The last step is still manual, and direct bank integration was left for a later phase. In exchange, a mistake in one of my rules becomes a wrong alert, not a wrong payment.",
+    "Quem faz a conta: regra fixa ou IA": "Who does the math: fixed rules or AI",
+    "Ler um boleto em PDF e decidir a qual conta ele pertence é o tipo de tarefa que um modelo de linguagem resolve bem na maioria das vezes. Entregar a leitura do PDF para o Claude estava entre as alternativas.":
+      "Reading a payment slip PDF and deciding which bill it belongs to is the kind of task a language model gets right most of the time. Handing the PDF reading to Claude was among the alternatives.",
+    "Rejeitei. Todo número que aparece numa tela sai de código com regras fixas, que dá sempre o mesmo resultado e pode ser auditado. A própria linha digitável do boleto carrega banco, valor e vencimento, com dígitos verificadores. Dá para conferir a leitura sem interpretar o desenho do documento.":
+      "I rejected it. Every number shown on a screen comes from code with fixed rules, which always gives the same result and can be audited. The slip's own payment line carries the bank, the amount and the due date, with check digits. The reading can be verified without interpreting the layout of the document.",
+    "O Claude entra depois, por um servidor MCP somente leitura, com o login e as permissões de cada pessoa. Ele consulta a mesma camada que alimenta as telas, para explicar e resumir, e não calcula nada.":
+      "Claude comes in afterwards, through a read-only MCP server, with each person's own login and permissions. It queries the same layer that feeds the screens, to explain and summarize, and calculates nothing.",
+    "Cobertura. Boleto escaneado, protegido por senha ou fora do padrão não é lido e vai para a conferência de uma pessoa. E cada formato novo de documento pede código novo, em vez de simplesmente funcionar.":
+      "Coverage. A slip that is scanned, password-protected or off-standard is not read and goes to a person for review. And every new document format needs new code, instead of simply working.",
+    "O que fazer quando o robô cai no meio": "What to do when the bot fails halfway",
+    "As baixas no Linx são feitas por robô, porque não há API para gravar. O risco de um robô financeiro é específico: se ele cai logo depois de clicar em gravar, não dá para saber se a baixa entrou. A saída comum em automação é tentar de novo. Numa baixa, tentar de novo pode lançar duas vezes.":
+      "Settlements in Linx are done by a bot, because there is no API to write to. The risk with a finance bot is specific: if it fails right after clicking save, there is no way to know whether the settlement went through. The usual answer in automation is to retry. With a settlement, retrying can post it twice.",
+    "Decidi que o robô nunca repete às cegas. Antes de gravar, ele relê a tela e confere fatura, valor, conta e data. Depois de gravar, consulta de novo para confirmar. Se cair no meio, a operação fica marcada como incerta e só segue depois de verificada. O banco de dados também recusa duas baixas ativas da mesma conta.":
+      "I decided the bot never retries blindly. Before saving, it rereads the screen and checks invoice, amount, account and date. After saving, it queries again to confirm. If it fails halfway, the operation is marked as uncertain and only moves on after it has been verified. The database also refuses two active settlements for the same bill.",
+    "E todo robô novo começa em modo teste: preenche a tela inteira e sai pelo botão de cancelar.":
+      "And every new bot starts in test mode: it fills in the whole screen and leaves through the cancel button.",
+    "Velocidade para entrar em produção e autonomia depois. Cada robô passa um tempo em modo teste antes da primeira gravação real, e uma operação incerta não segue em frente até ser verificada, mesmo quando uma nova tentativa resolveria na hora.":
+      "Speed to reach production and autonomy afterwards. Each bot spends some time in test mode before its first real write, and an uncertain operation does not move forward until it is verified, even when a retry would fix it on the spot.",
+    "Tudo o que entra é só leitura. Cada fonte tem um conector, e cada registro guarda a origem e o identificador externo, para que ler duas vezes não duplique nada. As telas, o resumo semanal e o Claude usam a mesma camada de consulta, então o número é o mesmo em qualquer lugar.":
+      "Everything that comes in is read-only. Each source has a connector, and each record keeps its origin and external identifier, so that reading twice duplicates nothing. The screens, the weekly summary and Claude use the same query layer, so the number is the same everywhere.",
+    "O que sai é pouco e controlado: baixas no Bling por API, baixas no Linx por robô e o arquivo de pagamento para o banco. O módulo é isolado dentro da plataforma: usa o login, as permissões e as conexões do núcleo, e um teste automatizado impede que qualquer outro módulo dependa dele.":
+      "What goes out is small and controlled: settlements in Bling through the API, settlements in Linx by bot, and the payment file for the bank. The module is isolated inside the platform: it uses the core's login, permissions and connections, and an automated test prevents any other module from depending on it.",
+    "Linx e Bling": "Linx and Bling",
+    "Mercado Livre e Mercado Pago": "Mercado Livre and Mercado Pago",
+    "Vendas, taxas e liberações": "Sales, fees and releases",
+    "Banco": "Bank",
+    "Extratos": "Statements",
+    "Boletos, guias e folha": "Payment slips, tax bills and payroll",
+    "Fontes, só leitura": "Sources, read-only",
+    "Conectores": "Connectors",
+    "Cada fonte vira o mesmo modelo de conta": "Every source becomes the same bill model",
+    "Regras fixas": "Fixed rules",
+    "Boleto com conta, extrato com conta, venda com pagamento, alertas e sinais de golpe":
+      "Slip against bill, statement against bill, sale against payment, alerts and fraud signals",
+    "Telas do financeiro": "Finance screens",
+    "O que pede atenção hoje": "What needs attention today",
+    "Resumo semanal": "Weekly summary",
+    "Por e-mail, toda segunda": "By email, every Monday",
+    "Só leitura: explica e resume": "Read-only: explains and summarizes",
+    "Quem consulta, pela mesma camada": "Who queries it, through the same layer",
+    "Aprovação de uma pessoa": "A person's approval",
+    "Nada com efeito sai sem ela": "Nothing with an effect goes out without it",
+    "Baixas por API": "Settlements through the API",
+    "Baixas por robô, com modo teste": "Settlements by bot, with test mode",
+    "Arquivo de pagamento que uma pessoa sobe e aprova": "A payment file that a person uploads and approves",
+    "Saídas controladas": "Controlled outputs",
+    "Do que chega até o que volta para os ERPs e para o banco":
+      "From what comes in to what goes back to the ERPs and the bank",
+    "O projeto está em construção, e eu prefiro dizer exatamente onde ele está. As rotinas de leitura, os cruzamentos, os alertas antes de pagar e o resumo semanal já rodam todos os dias.":
+      "The project is a work in progress, and I would rather say exactly where it stands. The reading jobs, the matches, the alerts before paying and the weekly summary already run every day.",
+    "Ainda em modo teste ou por fazer: as baixas no Linx a partir do extrato, a conciliação dos recebíveis de cartão, o lançamento da folha pelo robô e o pagamento das guias de imposto.":
+      "Still in test mode or to be done: settlements in Linx from the bank statement, reconciliation of card receivables, payroll posting by the bot and payment of tax bills.",
+    "O que mudou para quem trabalha no financeiro é o ponto de partida. Em vez de abrir cada sistema para montar a visão do dia, a pessoa abre uma tela que já mostra o que pede atenção: o que venceu, o que tem alerta, qual boleto não confere.":
+      "What changed for the people in finance is the starting point. Instead of opening each system to piece together the day's picture, they open one screen that already shows what needs attention: what is overdue, what has an alert, which slip does not match.",
+    "PostgreSQL 16 e Redis 7 com arq": "PostgreSQL 16 and Redis 7 with arq",
+    "pypdf para boletos, guias e folha, pandas e openpyxl para planilhas e um leitor próprio de OFX":
+      "pypdf for slips, tax bills and payroll, pandas and openpyxl for spreadsheets and a custom OFX reader",
+    "Linx Microvix, Bling, Mercado Livre, Mercado Pago, Gmail e arquivos de pagamento do banco":
+      "Linx Microvix, Bling, Mercado Livre, Mercado Pago, Gmail and bank payment files",
+    "Central de Processos B.stories: estudo de caso | Italo Sousa": "B.stories Process Hub: case study | Italo Sousa",
+    "A central de ajuda interna da B.stories e a linha de produção que transforma um processo gravado em passo a passo com prints anotados e vídeo narrado.":
+      "The B.stories internal help center and the production line that turns a recorded process into a step-by-step guide with annotated screenshots and a narrated video.",
+    "De agosto de 2026 até hoje": "August 2026 to today",
+    "No ar e em uso pela equipe, com acesso restrito": "Live and used by the team, with restricted access",
+    "35 processos documentados, 28 deles com vídeo narrado":
+      "35 documented processes, 28 of them with a narrated video",
+    "A B.stories trabalha em vários sistemas ao mesmo tempo: dois ERPs, os marketplaces e a plataforma interna. Cada processo atravessa mais de um deles, e a pergunta do dia a dia é sempre a mesma: como se faz isso, em qual sistema, e quem responde por isso.":
+      "B.stories works across several systems at once: two ERPs, the marketplaces and the internal platform. Each process crosses more than one of them, and the everyday question is always the same: how is this done, in which system, and who is responsible for it.",
+    "Sem um lugar para essa resposta, o jeito certo de fazer fica na cabeça de quem faz há mais tempo. Quando essa pessoa sai de férias ou da empresa, o processo vai junto.":
+      "Without a place for that answer, the right way of doing things lives in the head of whoever has been doing it the longest. When that person goes on vacation or leaves the company, the process goes with them.",
+    "Eu já tinha feito uma primeira versão anos antes, um site em React com os processos da empresa. Nesta segunda, o foco saiu do site e foi para o conteúdo. O difícil é produzir o procedimento e manter ele em dia.":
+      "I had already built a first version years earlier, a React site with the company's processes. In this second one, the focus moved from the site to the content. The hard part is producing the procedure and keeping it up to date.",
+    "A central é um site estático. Cada processo tem o passo a passo numerado, prints com o lugar do clique marcado, um vídeo narrado, o responsável e o sistema onde aquilo acontece. A busca cobre tudo e responde enquanto a pessoa digita.":
+      "The hub is a static site. Each process has numbered steps, screenshots with the click target marked, a narrated video, the person responsible and the system where it happens. Search covers everything and answers as you type.",
+    "A outra metade do projeto é a linha de produção do conteúdo. Escrevi duas skills para o Claude Code. Uma parte de um processo gravado e devolve o procedimento completo no padrão da empresa. A outra navega no sistema real e tira os prints de cada tela. Um script marca onde clicar e borra os dados de clientes antes de o print entrar no repositório. Outro monta o vídeo narrado a partir dos prints e de um roteiro.":
+      "The other half of the project is the content production line. I wrote two skills for Claude Code. One starts from a recorded process and returns the full procedure in the company's standard. The other navigates the real system and takes a screenshot of each screen. A script marks where to click and blurs customer data before the screenshot enters the repository. Another one builds the narrated video from the screenshots and a script.",
+    "Existe uma única parada humana: o responsável pelo processo confere o texto e o vídeo e aprova. Daí em diante, o envio do vídeo, o pull request e a publicação seguem sozinhos.":
+      "There is a single human stop: the person responsible for the process reviews the text and the video and approves. From there on, the video upload, the pull request and the publication go through on their own.",
+    "Aviso no log ou publicação bloqueada": "A warning in the log, or a blocked release",
+    "O conteúdo é um conjunto de arquivos Markdown que apontam uns para os outros: um processo aponta para um departamento, uma pessoa aponta para os processos pelos quais responde, um artigo aponta para um vídeo. Com o tempo, essas referências quebram. Por padrão, o gerador do site só registra o erro e publica assim mesmo.":
+      "The content is a set of Markdown files that point to each other: a process points to a department, a person points to the processes they are responsible for, an article points to a video. Over time, those references break. By default, the site generator only logs the error and publishes anyway.",
+    "Decidi que erro de conteúdo derruba a publicação. Referência quebrada entre conteúdos ou link de vídeo inválido faz o build falhar, e nada vai ao ar.":
+      "I decided that a content error stops the release. A broken reference between pieces of content or an invalid video link makes the build fail, and nothing goes live.",
+    "Pelo mesmo motivo, o responsável por um processo não fica escrito no artigo. Ele é calculado a partir do cadastro das pessoas, então trocar alguém de função atualiza todos os processos de uma vez.":
+      "For the same reason, the person responsible for a process is not written in the article. It is computed from the people records, so moving someone to another role updates every process at once.",
+    "Tolerância. Um link errado num único artigo segura a publicação de todos os outros até alguém corrigir. E ninguém edita o site pela tela: toda mudança passa pelo repositório de conteúdo.":
+      "Tolerance. One wrong link in a single article holds back the release of all the others until someone fixes it. And nobody edits the site through a screen: every change goes through the content repository.",
+    "Cadastro próprio, camada externa ou o login que a equipe já tem":
+      "Its own accounts, an external layer, or the login the team already has",
+    "A central tem dados internos e não pode ficar aberta. Um site estático não tem servidor para conferir senha, então havia três caminhos: criar um cadastro próprio, pôr uma camada de acesso de terceiros na frente ou reaproveitar o login da plataforma interna.":
+      "The hub holds internal data and cannot be left open. A static site has no server to check a password, so there were three paths: create its own user accounts, put a third-party access layer in front of it, or reuse the internal platform's login.",
+    "Comecei pela camada externa, que resolve rápido. Depois troquei pelo login da Operação: antes de entregar qualquer página, o proxy pergunta à API da Operação se aquela sessão é válida. A pessoa usa o mesmo e-mail e a mesma senha, e desativar o usuário lá corta o acesso aqui em até um minuto.":
+      "I started with the external layer, which solves it quickly. Then I replaced it with the Operação login: before serving any page, the proxy asks the Operação API whether that session is valid. People use the same email and the same password, and deactivating a user there cuts access here within a minute.",
+    "Independência. A central só abre se a Operação estiver no ar para responder, e a configuração do proxy virou uma peça que pede cuidado a cada mudança de endereço.":
+      "Independence. The hub only opens if Operação is up to answer, and the proxy configuration became a piece that needs care every time an address changes.",
+    "Onde guardar os vídeos": "Where to keep the videos",
+    "Gravação de tela de ERP e de marketplace pode mostrar dado de cliente. Isso tirou de cena as duas opções mais fáceis: uma plataforma pública de vídeo e o próprio repositório.":
+      "A screen recording of an ERP or a marketplace can show customer data. That ruled out the two easiest options: a public video platform and the repository itself.",
+    "Os vídeos ficam no Google Drive da empresa, compartilhados só com contas da empresa, e aparecem na página por um player embutido. Os prints passam por desfoque antes de entrar no repositório, e o site fica fora dos buscadores.":
+      "The videos live in the company's Google Drive, shared only with company accounts, and show up on the page through an embedded player. Screenshots are blurred before they enter the repository, and the site is kept out of search engines.",
+    "Uma experiência sem atrito. O login do site e o do Google são separados. Quem está com uma conta pessoal no navegador não vê o vídeo e precisa de um link para abrir direto no Drive.":
+      "A frictionless experience. The site login and the Google login are separate. Someone signed in to a personal account in the browser cannot see the video and needs a link to open it directly in Drive.",
+    "São dois repositórios com uma regra: o de conteúdo é a fonte da verdade, e o site é gerado a partir dele. Um script copia só os processos marcados como publicados.":
+      "There are two repositories with one rule: the content repository is the source of truth, and the site is generated from it. A script copies only the processes marked as published.",
+    "O build valida as referências, converte os prints para WebP, o que reduziu o peso das imagens de 27,5 MB para 7,6 MB, e monta o índice de busca. Não há banco de dados nem servidor de aplicação. O que vai ao ar são arquivos.":
+      "The build validates the references, converts the screenshots to WebP, which cut the image weight from 27.5 MB to 7.6 MB, and builds the search index. There is no database and no application server. What goes live is files.",
+    "Processo gravado": "Recorded process",
+    "Alguém faz a tarefa uma vez, gravando": "Someone does the task once, recording it",
+    "Processo navegado": "Navigated process",
+    "O Claude percorre o sistema real e tira os prints":
+      "Claude walks through the real system and takes the screenshots",
+    "De onde vem o processo": "Where the process comes from",
+    "Skills do Claude Code": "Claude Code skills",
+    "Passo a passo no padrão da empresa, prints anotados, dados de clientes borrados e vídeo narrado":
+      "Steps in the company's standard, annotated screenshots, blurred customer data and a narrated video",
+    "Aprovação do responsável": "Approval by the person responsible",
+    "A única parada humana": "The only human stop",
+    "Repositório de conteúdo": "Content repository",
+    "Um arquivo Markdown por processo. É a fonte da verdade":
+      "One Markdown file per process. It is the source of truth",
+    "Build do site": "Site build",
+    "Astro e Starlight validam referências e links e geram as páginas e a busca. Se algo está quebrado, não publica":
+      "Astro and Starlight validate references and links and generate the pages and the search. If something is broken, nothing is published",
+    "Proxy com verificação de sessão": "Proxy with session check",
+    "Pergunta à Operação se a pessoa está logada": "Asks Operação whether the person is signed in",
+    "Equipe": "Team",
+    "Lê o passo a passo e assiste ao vídeo, que só abre para contas da empresa":
+      "Reads the steps and watches the video, which only opens for company accounts",
+    "De um processo gravado até a página que a equipe lê": "From a recorded process to the page the team reads",
+    "A central está no ar desde agosto de 2026 e em uso pela equipe. São 35 processos documentados, 28 deles com vídeo narrado, e mais de 170 prints anotados em 65 páginas com busca.":
+      "The hub has been live since August 2026 and is used by the team. It holds 35 documented processes, 28 of them with a narrated video, and over 170 annotated screenshots across 65 searchable pages.",
+    "O que mudou foi o caminho de um processo novo até a central. Ele entra pela mesma linha de produção e só para uma vez, na aprovação do responsável.":
+      "What changed is the path a new process takes to reach the hub. It goes through the same production line and stops only once, at the approval by the person responsible.",
+    "A página do sistema interno junta os processos por público: loja, escritório e administrador. Cada pessoa encontra o que é dela sem conhecer a estrutura de pastas.":
+      "The internal system page groups the processes by audience: store, office and administrator. Each person finds what is theirs without knowing the folder structure.",
+    "Astro 7, Starlight e TypeScript, com coleções de conteúdo validadas":
+      "Astro 7, Starlight and TypeScript, with validated content collections",
+    "Plugins próprios de remark e rehype para os vídeos e os passos numerados":
+      "Custom remark and rehype plugins for videos and numbered steps",
+    "sharp, com conversão para WebP no build": "sharp, with conversion to WebP at build time",
+    "Traefik com verificação de sessão na API da Operação e Cloudflare na frente":
+      "Traefik with a session check against the Operação API, and Cloudflare in front",
+    "Produção do conteúdo": "Content production",
+    "Skills do Claude Code, Playwright, Python com Pillow e ffmpeg":
+      "Claude Code skills, Playwright, Python with Pillow and ffmpeg",
+    "Build estático com deploy pelo Coolify a cada push": "Static build deployed by Coolify on every push",
+    "Ler o estudo de caso": "Read the case study",
+    // fim dos estudos de caso
+
     // <head>
     "Italo Sousa — CTO & Engenheiro de Software": "Italo Sousa — CTO & Software Engineer",
     "Italo Sousa — CTO da B.stories, engenheiro de software e empreendedor. Sistemas em produção, automações, integrações com ERP e produtos digitais.":
@@ -1530,9 +1822,12 @@
 
   // No endereço em inglês (?lang=en) o canônico, o og:url e o og:locale apontam para a própria
   // versão em inglês, para baterem com o hreflang e com o sitemap.
+  // O endereço base vem do canônico de cada página (início ou casos/<slug>/).
+  const canonico = document.querySelector('link[rel="canonical"]');
+  const BASE = ((canonico && canonico.getAttribute("href")) || "https://italomadeira.com.br/").split("?")[0];
   function cabecalho() {
     const en = lang === "en" && new URLSearchParams(location.search).get("lang") === "en";
-    const url = "https://italomadeira.com.br/" + (en ? "?lang=en" : "");
+    const url = BASE + (en ? "?lang=en" : "");
     const poe = (seletor, attr, valor) => {
       const el = document.querySelector(seletor);
       if (el) el.setAttribute(attr, valor);

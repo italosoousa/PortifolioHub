@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Agente Financeiro B.stories: estudo de caso | Italo Sousa</title>
+  <meta name="description" content="Dois ERPs, banco, marketplace e boletos de quatro empresas num só lugar: por que o sistema não paga, por que a IA não faz conta e como o robô lida com a dúvida." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://italomadeira.com.br/casos/agente-financeiro/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/casos/agente-financeiro/" />
+  <link rel="alternate" hreflang="en" href="https://italomadeira.com.br/casos/agente-financeiro/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://italomadeira.com.br/casos/agente-financeiro/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Italo Sousa" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://italomadeira.com.br/casos/agente-financeiro/" />
+  <meta property="og:title" content="Agente Financeiro B.stories: estudo de caso | Italo Sousa" />
+  <meta property="og:description" content="Dois ERPs, banco, marketplace e boletos de quatro empresas num só lugar: por que o sistema não paga, por que a IA não faz conta e como o robô lida com a dúvida." />
+  <meta property="og:image" content="https://italomadeira.com.br/images/og_italo.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Italo Sousa — CTO &amp; Engenheiro de Software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agente Financeiro B.stories: estudo de caso | Italo Sousa" />
+  <meta name="twitter:description" content="Dois ERPs, banco, marketplace e boletos de quatro empresas num só lugar: por que o sistema não paga, por que a IA não faz conta e como o robô lida com a dúvida." />
+  <meta name="twitter:image" content="https://italomadeira.com.br/images/og_italo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="icon" href="../../images/mascote.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": "https://italomadeira.com.br/casos/agente-financeiro/#artigo",
+      "headline": "Agente Financeiro B.stories: estudo de caso",
+      "description": "Dois ERPs, banco, marketplace e boletos de quatro empresas num só lugar: por que o sistema não paga, por que a IA não faz conta e como o robô lida com a dúvida.",
+      "url": "https://italomadeira.com.br/casos/agente-financeiro/",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "image": "https://italomadeira.com.br/images/og_italo.jpg",
+      "isPartOf": {
+        "@id": "https://italomadeira.com.br/#site"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://italomadeira.com.br/#italo",
+        "name": "Italo Sousa",
+        "url": "https://italomadeira.com.br/"
+      }
+    }
+  </script>
+</head>
+
+<body class="caso-pagina" style="--hue: 150">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso-topo">
+    <a class="caso-topo__volta" href="../../#projetos" aria-label="Voltar ao portfólio"><span class="caso-seta" aria-hidden="true">←</span> <span>Portfólio</span></a>
+    <div class="lang-switch" role="group" aria-label="Mudar idioma">
+      <button type="button" data-lang-btn="pt" aria-pressed="true" lang="pt-BR">PT</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="caso" id="conteudo" tabindex="-1">
+    <article>
+      <header class="caso-capa">
+        <h1>Agente Financeiro B.stories</h1>
+        <p class="caso-capa__tipo">Estudo de caso</p>
+        <p class="caso-capa__lead">Um módulo que junta dois ERPs, banco, marketplace e os boletos que chegam por e-mail de quatro empresas, confere o que dá para conferir e aponta o risco antes de alguém pagar.</p>
+        <dl class="caso-ficha">
+          <div><dt>Meu papel</dt><dd>CTO da B.stories. Arquitetura, desenvolvimento e infraestrutura.</dd></div>
+          <div><dt>Período</dt><dd>De outubro de 2026 até hoje</dd></div>
+          <div><dt>Situação</dt><dd>Em construção. Boa parte já roda em produção todos os dias</dd></div>
+          <div><dt>Tamanho</dt><dd>4 empresas, 2 ERPs, 7 fontes de dados e 11 rotinas automáticas</dd></div>
+        </dl>
+      </header>
+
+      <figure class="caso-abre">
+        <img src="../../images/proj_fin_visao-geral.webp" alt="Visão geral do Agente Financeiro B.stories" width="1400" height="875" decoding="async" fetchpriority="high" />
+      </figure>
+
+      <section class="caso-secao" aria-labelledby="s-problema">
+        <h2 id="s-problema">O problema</h2>
+        <p>O grupo tem quatro empresas, e o dinheiro delas passa por lugares que não conversam entre si: o Linx Microvix em três empresas, o Bling na quarta, o Mercado Livre e o Mercado Pago, as contas no banco, a caixa de e-mail do financeiro, a folha de pagamento e as guias de imposto.</p>
+        <p>Cada fonte era conferida à mão, em telas separadas. A venda do marketplace entra num sistema, mas o dinheiro cai em outro dias depois, já com as taxas descontadas. Cada saída do extrato precisa ser ligada à conta que ela pagou. Os fornecedores mandam boletos por e-mail, cada um num formato, e no meio deles chegam boletos falsos.</p>
+        <p>O risco não era só de tempo. Pagar uma conta em duplicidade, pagar uma nota que já foi devolvida ou pagar um boleto de golpe são erros que custam dinheiro de verdade. E todos acontecem no mesmo momento: quando alguém aprova um pagamento sem ter a informação na frente.</p>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-construi">
+        <h2 id="s-construi">O que eu construí</h2>
+        <p>Construí um aplicativo financeiro dentro da Operação B.stories, com o mesmo login e as mesmas permissões, mas com menu e telas próprios. O menu segue o caminho do dinheiro em quatro passos: chegou, conferir, pagar e bater com o banco.</p>
+        <p>Conectores leem cada fonte e transformam tudo num modelo único de conta. Em cima dele rodam os cruzamentos: boleto com conta a pagar, saída do extrato com a conta que ela quitou, venda do marketplace com o dinheiro liberado. O que bate sem dúvida é ligado sozinho. O que tem dúvida vira alerta ou vai para a conferência de uma pessoa.</p>
+        <p>Onze rotinas automáticas mantêm tudo em dia, e um painel mostra se cada uma rodou. Na segunda-feira sai um resumo por e-mail com o que vence nas próximas quatro semanas, o que está vencido e os alertas.</p>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-decisoes">
+        <h2 id="s-decisoes">As decisões difíceis</h2>
+        <article class="decisao">
+          <h3><span class="decisao__n" aria-hidden="true">1</span> <span>O sistema paga ou só prepara o pagamento</span></h3>
+          <p class="decisao__rotulo">O que estava na mesa</p>
+          <p>Com as contas conferidas e os boletos ligados, o passo seguinte natural seria pagar direto, por integração com o banco ou por débito automático. Era a automação mais visível do projeto.</p>
+          <p class="decisao__rotulo">O que escolhi</p>
+          <p>Decidi que o sistema nunca paga, transfere nem aprova. Ele monta o arquivo de pagamento do banco, por empresa e por período, e uma pessoa sobe esse arquivo e aprova no internet banking. O mesmo vale para os outros pontos sensíveis: uma proposta de baixa com valor diferente nunca é aprovada sozinha, e liberar um beneficiário novo depende de alguém.</p>
+          <div class="decisao__custo">
+            <p class="decisao__rotulo">Do que abri mão</p>
+            <p>Fechar o ciclo sem ninguém tocar. O último passo continua manual, e a integração direta com o banco ficou para uma fase futura. Em troca, um erro de regra minha vira um alerta errado, e não um pagamento errado.</p>
+          </div>
+        </article>
+        <article class="decisao">
+          <h3><span class="decisao__n" aria-hidden="true">2</span> <span>Quem faz a conta: regra fixa ou IA</span></h3>
+          <p class="decisao__rotulo">O que estava na mesa</p>
+          <p>Ler um boleto em PDF e decidir a qual conta ele pertence é o tipo de tarefa que um modelo de linguagem resolve bem na maioria das vezes. Entregar a leitura do PDF para o Claude estava entre as alternativas.</p>
+          <p class="decisao__rotulo">O que escolhi</p>
+          <p>Rejeitei. Todo número que aparece numa tela sai de código com regras fixas, que dá sempre o mesmo resultado e pode ser auditado. A própria linha digitável do boleto carrega banco, valor e vencimento, com dígitos verificadores. Dá para conferir a leitura sem interpretar o desenho do documento.</p>
+          <p>O Claude entra depois, por um servidor MCP somente leitura, com o login e as permissões de cada pessoa. Ele consulta a mesma camada que alimenta as telas, para explicar e resumir, e não calcula nada.</p>
+          <div class="decisao__custo">
+            <p class="decisao__rotulo">Do que abri mão</p>
+            <p>Cobertura. Boleto escaneado, protegido por senha ou fora do padrão não é lido e vai para a conferência de uma pessoa. E cada formato novo de documento pede código novo, em vez de simplesmente funcionar.</p>
+          </div>
+        </article>
+        <article class="decisao">
+          <h3><span class="decisao__n" aria-hidden="true">3</span> <span>O que fazer quando o robô cai no meio</span></h3>
+          <p class="decisao__rotulo">O que estava na mesa</p>
+          <p>As baixas no Linx são feitas por robô, porque não há API para gravar. O risco de um robô financeiro é específico: se ele cai logo depois de clicar em gravar, não dá para saber se a baixa entrou. A saída comum em automação é tentar de novo. Numa baixa, tentar de novo pode lançar duas vezes.</p>
+          <p class="decisao__rotulo">O que escolhi</p>
+          <p>Decidi que o robô nunca repete às cegas. Antes de gravar, ele relê a tela e confere fatura, valor, conta e data. Depois de gravar, consulta de novo para confirmar. Se cair no meio, a operação fica marcada como incerta e só segue depois de verificada. O banco de dados também recusa duas baixas ativas da mesma conta.</p>
+          <p>E todo robô novo começa em modo teste: preenche a tela inteira e sai pelo botão de cancelar.</p>
+          <div class="decisao__custo">
+            <p class="decisao__rotulo">Do que abri mão</p>
+            <p>Velocidade para entrar em produção e autonomia depois. Cada robô passa um tempo em modo teste antes da primeira gravação real, e uma operação incerta não segue em frente até ser verificada, mesmo quando uma nova tentativa resolveria na hora.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-dentro">
+        <h2 id="s-dentro">Como funciona por dentro</h2>
+        <p>Tudo o que entra é só leitura. Cada fonte tem um conector, e cada registro guarda a origem e o identificador externo, para que ler duas vezes não duplique nada. As telas, o resumo semanal e o Claude usam a mesma camada de consulta, então o número é o mesmo em qualquer lugar.</p>
+        <p>O que sai é pouco e controlado: baixas no Bling por API, baixas no Linx por robô e o arquivo de pagamento para o banco. O módulo é isolado dentro da plataforma: usa o login, as permissões e as conexões do núcleo, e um teste automatizado impede que qualquer outro módulo dependa dele.</p>
+        <figure class="fluxo">
+          <ol class="fluxo__lista">
+          <li class="fluxo__camada fluxo__camada--grupo">
+            <p class="fluxo__grupo">Fontes, só leitura</p>
+            <div class="fluxo__nos" style="--n: 4">
+              <div class="fluxo__no">
+                <strong>Linx e Bling</strong>
+                <span>Contas a pagar e a receber</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Mercado Livre e Mercado Pago</strong>
+                <span>Vendas, taxas e liberações</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Banco</strong>
+                <span>Extratos</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>E-mail</strong>
+                <span>Boletos, guias e folha</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Conectores</strong>
+                <span>Cada fonte vira o mesmo modelo de conta</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Regras fixas</strong>
+                <span>Boleto com conta, extrato com conta, venda com pagamento, alertas e sinais de golpe</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada fluxo__camada--grupo">
+            <p class="fluxo__grupo">Quem consulta, pela mesma camada</p>
+            <div class="fluxo__nos" style="--n: 3">
+              <div class="fluxo__no">
+                <strong>Telas do financeiro</strong>
+                <span>O que pede atenção hoje</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Resumo semanal</strong>
+                <span>Por e-mail, toda segunda</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Claude</strong>
+                <span>Só leitura: explica e resume</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Aprovação de uma pessoa</strong>
+                <span>Nada com efeito sai sem ela</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada fluxo__camada--grupo">
+            <p class="fluxo__grupo">Saídas controladas</p>
+            <div class="fluxo__nos" style="--n: 3">
+              <div class="fluxo__no">
+                <strong>Bling</strong>
+                <span>Baixas por API</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Linx</strong>
+                <span>Baixas por robô, com modo teste</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Banco</strong>
+                <span>Arquivo de pagamento que uma pessoa sobe e aprova</span>
+              </div>
+            </div>
+          </li>
+          </ol>
+          <figcaption>Do que chega até o que volta para os ERPs e para o banco</figcaption>
+        </figure>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-resultado">
+        <h2 id="s-resultado">O resultado</h2>
+        <p>O projeto está em construção, e eu prefiro dizer exatamente onde ele está. As rotinas de leitura, os cruzamentos, os alertas antes de pagar e o resumo semanal já rodam todos os dias.</p>
+        <p>Ainda em modo teste ou por fazer: as baixas no Linx a partir do extrato, a conciliação dos recebíveis de cartão, o lançamento da folha pelo robô e o pagamento das guias de imposto.</p>
+        <p>O que mudou para quem trabalha no financeiro é o ponto de partida. Em vez de abrir cada sistema para montar a visão do dia, a pessoa abre uma tela que já mostra o que pede atenção: o que venceu, o que tem alerta, qual boleto não confere.</p>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-stack">
+        <h2 id="s-stack">Stack</h2>
+        <dl class="caso-stack">
+          <div><dt>Servidor</dt><dd>Python 3.12, FastAPI, SQLAlchemy 2, Alembic e Pydantic</dd></div>
+          <div><dt>Banco e fila</dt><dd>PostgreSQL 16 e Redis 7 com arq</dd></div>
+          <div><dt>Robôs</dt><dd>Playwright com Chromium, num serviço separado da API</dd></div>
+          <div><dt>Leitura de documentos</dt><dd>pypdf para boletos, guias e folha, pandas e openpyxl para planilhas e um leitor próprio de OFX</dd></div>
+          <div><dt>Integrações</dt><dd>Linx Microvix, Bling, Mercado Livre, Mercado Pago, Gmail e arquivos de pagamento do banco</dd></div>
+          <div><dt>IA</dt><dd>Servidor MCP próprio com OAuth 2.1 e PKCE, somente leitura</dd></div>
+          <div><dt>Interface</dt><dd>React 18, TypeScript, Vite e TailwindCSS</dd></div>
+        </dl>
+      </section>
+
+      <section class="caso-secao caso-secao--larga" aria-labelledby="s-telas">
+        <h2 id="s-telas">Telas</h2>
+        <p class="caso-nota">Prints de um ambiente local de demonstração. Valores, CNPJs, linhas digitáveis, telefones, e-mails e contas bancárias estão ocultos.</p>
+        <div class="caso-prints">
+          <figure>
+            <a href="../../images/proj_fin_mesa-de-pagamentos.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_fin_mesa-de-pagamentos.webp" alt="Mesa de pagamentos" width="1400" height="875" loading="lazy" decoding="async" /></a>
+            <figcaption>Mesa de pagamentos</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_fin_alertas.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_fin_alertas.webp" alt="Alertas antes de pagar" width="1400" height="875" loading="lazy" decoding="async" /></a>
+            <figcaption>Alertas antes de pagar</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_fin_boletos-recebidos.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_fin_boletos-recebidos.webp" alt="Boletos recebidos" width="1400" height="875" loading="lazy" decoding="async" /></a>
+            <figcaption>Boletos recebidos</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_fin_conciliacao.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_fin_conciliacao.webp" alt="Conciliação manual" width="1400" height="875" loading="lazy" decoding="async" /></a>
+            <figcaption>Conciliação manual</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_fin_claude.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_fin_claude.webp" alt="Conexões com o Claude" width="1400" height="875" loading="lazy" decoding="async" /></a>
+            <figcaption>Conexões com o Claude</figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+
+    <nav class="caso-fim" aria-labelledby="s-fim">
+      <h2 id="s-fim">Continuar lendo</h2>
+      <a class="caso-fim__proximo" href="../central-de-processos/">
+        <span class="caso-fim__rotulo">Próximo estudo de caso</span>
+        <strong>Central de Processos B.stories</strong>
+        <span class="caso-seta" aria-hidden="true">→</span>
+      </a>
+      <div class="caso-fim__dupla">
+        <a href="../../#projetos">
+          <strong>Voltar ao portfólio</strong>
+          <span>Todos os projetos, experiência e contato</span>
+        </a>
+        <a href="../../#contato">
+          <strong>Falar comigo</strong>
+          <span>Se você tem um problema parecido, me chame</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="caso-rodape">
+    <p>Italo Sousa, CTO e engenheiro de software em Brasília</p>
+  </footer>
+
+  <script src="../../i18n.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Central de Processos B.stories: estudo de caso | Italo Sousa</title>
+  <meta name="description" content="A central de ajuda interna da B.stories e a linha de produção que transforma um processo gravado em passo a passo com prints anotados e vídeo narrado." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://italomadeira.com.br/casos/central-de-processos/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/casos/central-de-processos/" />
+  <link rel="alternate" hreflang="en" href="https://italomadeira.com.br/casos/central-de-processos/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://italomadeira.com.br/casos/central-de-processos/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Italo Sousa" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://italomadeira.com.br/casos/central-de-processos/" />
+  <meta property="og:title" content="Central de Processos B.stories: estudo de caso | Italo Sousa" />
+  <meta property="og:description" content="A central de ajuda interna da B.stories e a linha de produção que transforma um processo gravado em passo a passo com prints anotados e vídeo narrado." />
+  <meta property="og:image" content="https://italomadeira.com.br/images/og_italo.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Italo Sousa — CTO &amp; Engenheiro de Software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Central de Processos B.stories: estudo de caso | Italo Sousa" />
+  <meta name="twitter:description" content="A central de ajuda interna da B.stories e a linha de produção que transforma um processo gravado em passo a passo com prints anotados e vídeo narrado." />
+  <meta name="twitter:image" content="https://italomadeira.com.br/images/og_italo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="icon" href="../../images/mascote.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": "https://italomadeira.com.br/casos/central-de-processos/#artigo",
+      "headline": "Central de Processos B.stories: estudo de caso",
+      "description": "A central de ajuda interna da B.stories e a linha de produção que transforma um processo gravado em passo a passo com prints anotados e vídeo narrado.",
+      "url": "https://italomadeira.com.br/casos/central-de-processos/",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "image": "https://italomadeira.com.br/images/og_italo.jpg",
+      "isPartOf": {
+        "@id": "https://italomadeira.com.br/#site"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://italomadeira.com.br/#italo",
+        "name": "Italo Sousa",
+        "url": "https://italomadeira.com.br/"
+      }
+    }
+  </script>
+</head>
+
+<body class="caso-pagina" style="--hue: 350">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso-topo">
+    <a class="caso-topo__volta" href="../../#projetos" aria-label="Voltar ao portfólio"><span class="caso-seta" aria-hidden="true">←</span> <span>Portfólio</span></a>
+    <div class="lang-switch" role="group" aria-label="Mudar idioma">
+      <button type="button" data-lang-btn="pt" aria-pressed="true" lang="pt-BR">PT</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="caso" id="conteudo" tabindex="-1">
+    <article>
+      <header class="caso-capa">
+        <h1>Central de Processos B.stories</h1>
+        <p class="caso-capa__tipo">Estudo de caso</p>
+        <p class="caso-capa__lead">A central de ajuda interna da B.stories e a linha de produção que transforma um processo gravado em passo a passo com prints anotados e vídeo narrado.</p>
+        <dl class="caso-ficha">
+          <div><dt>Meu papel</dt><dd>CTO da B.stories. Arquitetura, desenvolvimento e infraestrutura.</dd></div>
+          <div><dt>Período</dt><dd>De agosto de 2026 até hoje</dd></div>
+          <div><dt>Situação</dt><dd>No ar e em uso pela equipe, com acesso restrito</dd></div>
+          <div><dt>Tamanho</dt><dd>35 processos documentados, 28 deles com vídeo narrado</dd></div>
+        </dl>
+      </header>
+
+      <figure class="caso-abre">
+        <img src="../../images/proj_central_inicio.webp" alt="Início da Central de Processos B.stories" width="1400" height="875" decoding="async" fetchpriority="high" />
+      </figure>
+
+      <section class="caso-secao" aria-labelledby="s-problema">
+        <h2 id="s-problema">O problema</h2>
+        <p>A B.stories trabalha em vários sistemas ao mesmo tempo: dois ERPs, os marketplaces e a plataforma interna. Cada processo atravessa mais de um deles, e a pergunta do dia a dia é sempre a mesma: como se faz isso, em qual sistema, e quem responde por isso.</p>
+        <p>Sem um lugar para essa resposta, o jeito certo de fazer fica na cabeça de quem faz há mais tempo. Quando essa pessoa sai de férias ou da empresa, o processo vai junto.</p>
+        <p>Eu já tinha feito uma primeira versão anos antes, um site em React com os processos da empresa. Nesta segunda, o foco saiu do site e foi para o conteúdo. O difícil é produzir o procedimento e manter ele em dia.</p>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-construi">
+        <h2 id="s-construi">O que eu construí</h2>
+        <p>A central é um site estático. Cada processo tem o passo a passo numerado, prints com o lugar do clique marcado, um vídeo narrado, o responsável e o sistema onde aquilo acontece. A busca cobre tudo e responde enquanto a pessoa digita.</p>
+        <p>A outra metade do projeto é a linha de produção do conteúdo. Escrevi duas skills para o Claude Code. Uma parte de um processo gravado e devolve o procedimento completo no padrão da empresa. A outra navega no sistema real e tira os prints de cada tela. Um script marca onde clicar e borra os dados de clientes antes de o print entrar no repositório. Outro monta o vídeo narrado a partir dos prints e de um roteiro.</p>
+        <p>Existe uma única parada humana: o responsável pelo processo confere o texto e o vídeo e aprova. Daí em diante, o envio do vídeo, o pull request e a publicação seguem sozinhos.</p>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-decisoes">
+        <h2 id="s-decisoes">As decisões difíceis</h2>
+        <article class="decisao">
+          <h3><span class="decisao__n" aria-hidden="true">1</span> <span>Aviso no log ou publicação bloqueada</span></h3>
+          <p class="decisao__rotulo">O que estava na mesa</p>
+          <p>O conteúdo é um conjunto de arquivos Markdown que apontam uns para os outros: um processo aponta para um departamento, uma pessoa aponta para os processos pelos quais responde, um artigo aponta para um vídeo. Com o tempo, essas referências quebram. Por padrão, o gerador do site só registra o erro e publica assim mesmo.</p>
+          <p class="decisao__rotulo">O que escolhi</p>
+          <p>Decidi que erro de conteúdo derruba a publicação. Referência quebrada entre conteúdos ou link de vídeo inválido faz o build falhar, e nada vai ao ar.</p>
+          <p>Pelo mesmo motivo, o responsável por um processo não fica escrito no artigo. Ele é calculado a partir do cadastro das pessoas, então trocar alguém de função atualiza todos os processos de uma vez.</p>
+          <div class="decisao__custo">
+            <p class="decisao__rotulo">Do que abri mão</p>
+            <p>Tolerância. Um link errado num único artigo segura a publicação de todos os outros até alguém corrigir. E ninguém edita o site pela tela: toda mudança passa pelo repositório de conteúdo.</p>
+          </div>
+        </article>
+        <article class="decisao">
+          <h3><span class="decisao__n" aria-hidden="true">2</span> <span>Cadastro próprio, camada externa ou o login que a equipe já tem</span></h3>
+          <p class="decisao__rotulo">O que estava na mesa</p>
+          <p>A central tem dados internos e não pode ficar aberta. Um site estático não tem servidor para conferir senha, então havia três caminhos: criar um cadastro próprio, pôr uma camada de acesso de terceiros na frente ou reaproveitar o login da plataforma interna.</p>
+          <p class="decisao__rotulo">O que escolhi</p>
+          <p>Comecei pela camada externa, que resolve rápido. Depois troquei pelo login da Operação: antes de entregar qualquer página, o proxy pergunta à API da Operação se aquela sessão é válida. A pessoa usa o mesmo e-mail e a mesma senha, e desativar o usuário lá corta o acesso aqui em até um minuto.</p>
+          <div class="decisao__custo">
+            <p class="decisao__rotulo">Do que abri mão</p>
+            <p>Independência. A central só abre se a Operação estiver no ar para responder, e a configuração do proxy virou uma peça que pede cuidado a cada mudança de endereço.</p>
+          </div>
+        </article>
+        <article class="decisao">
+          <h3><span class="decisao__n" aria-hidden="true">3</span> <span>Onde guardar os vídeos</span></h3>
+          <p class="decisao__rotulo">O que estava na mesa</p>
+          <p>Gravação de tela de ERP e de marketplace pode mostrar dado de cliente. Isso tirou de cena as duas opções mais fáceis: uma plataforma pública de vídeo e o próprio repositório.</p>
+          <p class="decisao__rotulo">O que escolhi</p>
+          <p>Os vídeos ficam no Google Drive da empresa, compartilhados só com contas da empresa, e aparecem na página por um player embutido. Os prints passam por desfoque antes de entrar no repositório, e o site fica fora dos buscadores.</p>
+          <div class="decisao__custo">
+            <p class="decisao__rotulo">Do que abri mão</p>
+            <p>Uma experiência sem atrito. O login do site e o do Google são separados. Quem está com uma conta pessoal no navegador não vê o vídeo e precisa de um link para abrir direto no Drive.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-dentro">
+        <h2 id="s-dentro">Como funciona por dentro</h2>
+        <p>São dois repositórios com uma regra: o de conteúdo é a fonte da verdade, e o site é gerado a partir dele. Um script copia só os processos marcados como publicados.</p>
+        <p>O build valida as referências, converte os prints para WebP, o que reduziu o peso das imagens de 27,5 MB para 7,6 MB, e monta o índice de busca. Não há banco de dados nem servidor de aplicação. O que vai ao ar são arquivos.</p>
+        <figure class="fluxo">
+          <ol class="fluxo__lista">
+          <li class="fluxo__camada fluxo__camada--grupo">
+            <p class="fluxo__grupo">De onde vem o processo</p>
+            <div class="fluxo__nos" style="--n: 2">
+              <div class="fluxo__no">
+                <strong>Processo gravado</strong>
+                <span>Alguém faz a tarefa uma vez, gravando</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Processo navegado</strong>
+                <span>O Claude percorre o sistema real e tira os prints</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Skills do Claude Code</strong>
+                <span>Passo a passo no padrão da empresa, prints anotados, dados de clientes borrados e vídeo narrado</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Aprovação do responsável</strong>
+                <span>A única parada humana</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Repositório de conteúdo</strong>
+                <span>Um arquivo Markdown por processo. É a fonte da verdade</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Build do site</strong>
+                <span>Astro e Starlight validam referências e links e geram as páginas e a busca. Se algo está quebrado, não publica</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Proxy com verificação de sessão</strong>
+                <span>Pergunta à Operação se a pessoa está logada</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Equipe</strong>
+                <span>Lê o passo a passo e assiste ao vídeo, que só abre para contas da empresa</span>
+              </div>
+            </div>
+          </li>
+          </ol>
+          <figcaption>De um processo gravado até a página que a equipe lê</figcaption>
+        </figure>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-resultado">
+        <h2 id="s-resultado">O resultado</h2>
+        <p>A central está no ar desde agosto de 2026 e em uso pela equipe. São 35 processos documentados, 28 deles com vídeo narrado, e mais de 170 prints anotados em 65 páginas com busca.</p>
+        <p>O que mudou foi o caminho de um processo novo até a central. Ele entra pela mesma linha de produção e só para uma vez, na aprovação do responsável.</p>
+        <p>A página do sistema interno junta os processos por público: loja, escritório e administrador. Cada pessoa encontra o que é dela sem conhecer a estrutura de pastas.</p>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-stack">
+        <h2 id="s-stack">Stack</h2>
+        <dl class="caso-stack">
+          <div><dt>Site</dt><dd>Astro 7, Starlight e TypeScript, com coleções de conteúdo validadas</dd></div>
+          <div><dt>Markdown</dt><dd>Plugins próprios de remark e rehype para os vídeos e os passos numerados</dd></div>
+          <div><dt>Busca</dt><dd>Pagefind, indexado no build</dd></div>
+          <div><dt>Imagens</dt><dd>sharp, com conversão para WebP no build</dd></div>
+          <div><dt>Acesso</dt><dd>Traefik com verificação de sessão na API da Operação e Cloudflare na frente</dd></div>
+          <div><dt>Produção do conteúdo</dt><dd>Skills do Claude Code, Playwright, Python com Pillow e ffmpeg</dd></div>
+          <div><dt>Infraestrutura</dt><dd>Build estático com deploy pelo Coolify a cada push</dd></div>
+        </dl>
+      </section>
+
+      <section class="caso-secao caso-secao--larga" aria-labelledby="s-telas">
+        <h2 id="s-telas">Telas</h2>
+        <p class="caso-nota">Prints do site gerado localmente. Os nomes das pessoas estão ocultos, e o player aparece como prévia (no site real ele toca o vídeo do Drive para contas da empresa).</p>
+        <div class="caso-prints">
+          <figure>
+            <a href="../../images/proj_central_busca.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_central_busca.webp" alt="Busca instantânea" width="1400" height="875" loading="lazy" decoding="async" /></a>
+            <figcaption>Busca instantânea</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_central_artigo-passos.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_central_artigo-passos.webp" alt="Passo a passo com prints anotados" width="1400" height="875" loading="lazy" decoding="async" /></a>
+            <figcaption>Passo a passo com prints anotados</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_central_sistema-operacao.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_central_sistema-operacao.webp" alt="Sistema Operação por público" width="1400" height="875" loading="lazy" decoding="async" /></a>
+            <figcaption>Sistema Operação por público</figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+
+    <nav class="caso-fim" aria-labelledby="s-fim">
+      <h2 id="s-fim">Continuar lendo</h2>
+      <a class="caso-fim__proximo" href="../operacao-bstories/">
+        <span class="caso-fim__rotulo">Próximo estudo de caso</span>
+        <strong>Operação B.stories</strong>
+        <span class="caso-seta" aria-hidden="true">→</span>
+      </a>
+      <div class="caso-fim__dupla">
+        <a href="../../#projetos">
+          <strong>Voltar ao portfólio</strong>
+          <span>Todos os projetos, experiência e contato</span>
+        </a>
+        <a href="../../#contato">
+          <strong>Falar comigo</strong>
+          <span>Se você tem um problema parecido, me chame</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="caso-rodape">
+    <p>Italo Sousa, CTO e engenheiro de software em Brasília</p>
+  </footer>
+
+  <script src="../../i18n.js"></script>
+</body>
+
+</html>

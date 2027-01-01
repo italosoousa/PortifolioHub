@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Operação B.stories: estudo de caso | Italo Sousa</title>
+  <meta name="description" content="Como um furo de estoque virou a plataforma interna de uma rede de perfumaria: o problema, as decisões difíceis, a arquitetura e o resultado." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://italomadeira.com.br/casos/operacao-bstories/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://italomadeira.com.br/casos/operacao-bstories/" />
+  <link rel="alternate" hreflang="en" href="https://italomadeira.com.br/casos/operacao-bstories/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://italomadeira.com.br/casos/operacao-bstories/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Italo Sousa" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://italomadeira.com.br/casos/operacao-bstories/" />
+  <meta property="og:title" content="Operação B.stories: estudo de caso | Italo Sousa" />
+  <meta property="og:description" content="Como um furo de estoque virou a plataforma interna de uma rede de perfumaria: o problema, as decisões difíceis, a arquitetura e o resultado." />
+  <meta property="og:image" content="https://italomadeira.com.br/images/og_italo.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Italo Sousa — CTO &amp; Engenheiro de Software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Operação B.stories: estudo de caso | Italo Sousa" />
+  <meta name="twitter:description" content="Como um furo de estoque virou a plataforma interna de uma rede de perfumaria: o problema, as decisões difíceis, a arquitetura e o resultado." />
+  <meta name="twitter:image" content="https://italomadeira.com.br/images/og_italo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="icon" href="../../images/mascote.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": "https://italomadeira.com.br/casos/operacao-bstories/#artigo",
+      "headline": "Operação B.stories: estudo de caso",
+      "description": "Como um furo de estoque virou a plataforma interna de uma rede de perfumaria: o problema, as decisões difíceis, a arquitetura e o resultado.",
+      "url": "https://italomadeira.com.br/casos/operacao-bstories/",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "image": "https://italomadeira.com.br/images/og_italo.jpg",
+      "isPartOf": {
+        "@id": "https://italomadeira.com.br/#site"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://italomadeira.com.br/#italo",
+        "name": "Italo Sousa",
+        "url": "https://italomadeira.com.br/"
+      }
+    }
+  </script>
+</head>
+
+<body class="caso-pagina" style="--hue: 345">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso-topo">
+    <a class="caso-topo__volta" href="../../#projetos" aria-label="Voltar ao portfólio"><span class="caso-seta" aria-hidden="true">←</span> <span>Portfólio</span></a>
+    <div class="lang-switch" role="group" aria-label="Mudar idioma">
+      <button type="button" data-lang-btn="pt" aria-pressed="true" lang="pt-BR">PT</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="caso" id="conteudo" tabindex="-1">
+    <article>
+      <header class="caso-capa">
+        <h1>Operação B.stories</h1>
+        <p class="caso-capa__tipo">Estudo de caso</p>
+        <p class="caso-capa__lead">A plataforma interna que fica entre as lojas, o depósito e os dois ERPs de uma rede de perfumaria. Começou para fechar um furo de estoque e hoje cobre a operação do dia a dia.</p>
+        <dl class="caso-ficha">
+          <div><dt>Meu papel</dt><dd>CTO da B.stories. Arquitetura, desenvolvimento e infraestrutura.</dd></div>
+          <div><dt>Período</dt><dd>De maio de 2026 até hoje</dd></div>
+          <div><dt>Situação</dt><dd>Em produção, com código privado</dd></div>
+          <div><dt>Tamanho</dt><dd>Mais de mil commits e mais de 45 telas</dd></div>
+        </dl>
+      </header>
+
+      <figure class="caso-abre">
+        <img src="../../images/proj_op_inicio.webp" alt="Início da Operação B.stories: o que pede atenção em cada processo" width="1600" height="1000" decoding="async" fetchpriority="high" />
+      </figure>
+
+      <section class="caso-secao" aria-labelledby="s-problema">
+        <h2 id="s-problema">O problema</h2>
+        <p>A B.stories é uma rede de varejo de perfumaria e beleza com quatro empresas, lojas físicas e venda em marketplaces. A gestão roda em dois ERPs: o Linx Microvix em três empresas e o Bling na quarta.</p>
+        <p>O primeiro problema que eu ataquei era bem concreto. Uma venda feita na loja online tirava o produto da prateleira de uma loja física, mas a saída não era registrada no Linx. O estoque do sistema deixava de bater com o da loja. E não havia controle do caminho: ninguém sabia dizer se o que a loja mandou era o que tinha chegado no escritório.</p>
+        <p>Esse caso mostrava um padrão. Os ERPs registram bem o que já aconteceu, mas o trabalho entre um registro e outro ficava fora deles: pedir, conferir, aprovar, avisar, acompanhar. E uma parte do Linx só existe como tela, sem API para gravar. Cada ajuste dependia de alguém digitar.</p>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-construi">
+        <h2 id="s-construi">O que eu construí</h2>
+        <p>Construí uma aplicação web que funciona como um ERP complementar. A loja cria o pedido bipando os produtos, o escritório confere o que chegou e um robô lança o ajuste no Linx. O mesmo desenho, com pedido, conferência, aprovação e registro, foi servindo para os processos seguintes.</p>
+        <p>Hoje a plataforma cobre a logística entre lojas e depósito, a sincronização de estoque entre os dois ERPs, os pedidos e envios de marketplace, as devoluções, os chamados com fornecedores, os brindes, o ponto eletrônico, as comissões e um módulo financeiro próprio. Ela conversa por API com o Bling, o Linx, o Mercado Livre e o Mercado Pago.</p>
+        <p>Cada funcionalidade nasce de uma especificação escrita antes do código, com as alternativas consideradas e o motivo da escolha. As decisões abaixo saíram dessas especificações.</p>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-decisoes">
+        <h2 id="s-decisoes">As decisões difíceis</h2>
+        <article class="decisao">
+          <h3><span class="decisao__n" aria-hidden="true">1</span> <span>Robô na tela do ERP ou esperar por uma API</span></h3>
+          <p class="decisao__rotulo">O que estava na mesa</p>
+          <p>O Linx não oferecia um jeito de gravar por API o ajuste de estoque que eu precisava. As opções eram três: manter uma pessoa digitando, esperar o fornecedor do ERP abrir uma integração ou escrever um robô que opera a tela como uma pessoa faria.</p>
+          <p class="decisao__rotulo">O que escolhi</p>
+          <p>Escolhi o robô, mas com regras. Ele roda num serviço separado da API e pega um trabalho por vez de uma fila. Cada execução deixa um registro passo a passo, que a pessoa acompanha na tela em tempo real. Um item que falha fica registrado e não derruba os outros. Todo robô novo começa num modo de teste, que preenche a tela e sai sem gravar.</p>
+          <p>Meses depois a Linx liberou uma API de leitura. Comecei a passar as leituras para ela e deixei o robô só onde ele é insubstituível: gravar.</p>
+          <div class="decisao__custo">
+            <p class="decisao__rotulo">Do que abri mão</p>
+            <p>Velocidade e independência. Um trabalho por vez significa esperar na fila quando há vários pedidos, e um robô depende de uma tela que o fornecedor pode mudar sem avisar. Aceitei isso para ter o registro no ERP sem depender do tempo de ninguém.</p>
+          </div>
+        </article>
+        <article class="decisao">
+          <h3><span class="decisao__n" aria-hidden="true">2</span> <span>Um sistema só ou um sistema por área</span></h3>
+          <p class="decisao__rotulo">O que estava na mesa</p>
+          <p>Quando o financeiro entrou no plano, a dúvida era criar um sistema separado. Fazia sentido no papel: outro público, outro visual, dados mais sensíveis.</p>
+          <p class="decisao__rotulo">O que escolhi</p>
+          <p>Decidi manter tudo num sistema só, com módulos isolados por dentro. O motivo mais forte foi prático: um sistema separado duplicaria login, permissões e as conexões com os ERPs. E a conexão com o Bling usa um token que só pode ser renovado uma vez. Dois sistemas renovando o mesmo token derrubariam um ao outro.</p>
+          <p>Para o isolamento não depender de boa vontade, o módulo financeiro tem pacote próprio, tabelas com prefixo próprio e uma regra: ele usa o núcleo da plataforma, e nada fora dele pode importá-lo. Um teste automatizado falha se alguém quebrar essa regra.</p>
+          <div class="decisao__custo">
+            <p class="decisao__rotulo">Do que abri mão</p>
+            <p>Implantar e escalar cada área por conta própria. Um deploy mexe com tudo, e uma falha grave derruba a plataforma inteira, não só um módulo.</p>
+          </div>
+        </article>
+        <article class="decisao">
+          <h3><span class="decisao__n" aria-hidden="true">3</span> <span>Quem pode ver o quê</span></h3>
+          <p class="decisao__rotulo">O que estava na mesa</p>
+          <p>A primeira versão de permissões misturava quatro coisas: o perfil do usuário, as telas liberadas, ações sensíveis concedidas à parte e a loja vinculada. Havia ainda a figura do administrador e uma hierarquia de gestor. Na prática, ninguém conseguia prever o que uma pessoa ia enxergar sem testar. Eu podia refinar esse modelo, com mais perfis e mais exceções, ou recomeçar com menos.</p>
+          <p class="decisao__rotulo">O que escolhi</p>
+          <p>Recomecei. Hoje o acesso de cada pessoa se resume a duas perguntas: quais telas ela usa e quais lojas ela enxerga. Ter a tela é poder fazer tudo nela. As telas formam um catálogo central no código, toda rota do servidor é protegida por ele, e um teste aponta qualquer rota que tenha ficado de fora.</p>
+          <div class="decisao__custo">
+            <p class="decisao__rotulo">Do que abri mão</p>
+            <p>Granularidade. Não existe mais o usuário que vê a tela mas não pode fazer uma ação específica dela. Quando essa diferença importa, ela precisa virar uma tela separada.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-dentro">
+        <h2 id="s-dentro">Como funciona por dentro</h2>
+        <p>A aplicação tem três peças que rodam separadas: a interface em React, a API em FastAPI com o banco PostgreSQL e um worker que executa os robôs. A API nunca espera um robô terminar. Ela põe o trabalho numa fila no Redis, e o worker devolve cada passo por um canal que a tela escuta em tempo real.</p>
+        <p>Rotinas agendadas leem os ERPs aos poucos, só o que mudou desde a última leitura, e um painel mostra se cada rotina rodou e se deu erro.</p>
+        <figure class="fluxo">
+          <ol class="fluxo__lista">
+          <li class="fluxo__camada fluxo__camada--grupo">
+            <p class="fluxo__grupo">Quem usa</p>
+            <div class="fluxo__nos" style="--n: 3">
+              <div class="fluxo__no">
+                <strong>Loja</strong>
+                <span>Pede, bipa e recebe</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Depósito e escritório</strong>
+                <span>Conferem e aprovam</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Gestão</strong>
+                <span>Supervisiona e decide</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>Aplicação web</strong>
+                <span>React, no computador e no celular</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>API</strong>
+                <span>FastAPI com as regras de cada processo, permissão por tela e recorte por loja. Tudo gravado no PostgreSQL</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada fluxo__camada--grupo">
+            <p class="fluxo__grupo">Para falar com os outros sistemas</p>
+            <div class="fluxo__nos" style="--n: 2">
+              <div class="fluxo__no">
+                <strong>Onde existe API</strong>
+                <span>Bling, Mercado Livre, Mercado Pago e a API de leitura do Linx</span>
+              </div>
+              <div class="fluxo__no">
+                <strong>Onde só existe tela</strong>
+                <span>Fila no Redis e um worker separado: robôs Playwright, um trabalho por vez, gravam no ERP</span>
+              </div>
+            </div>
+          </li>
+          <li class="fluxo__camada">
+            <div class="fluxo__nos" style="--n: 1">
+              <div class="fluxo__no">
+                <strong>De volta para a tela</strong>
+                <span>Cada passo do robô e cada aviso chegam em tempo real</span>
+              </div>
+            </div>
+          </li>
+          </ol>
+          <figcaption>O caminho de um pedido, da loja até o registro no ERP</figcaption>
+        </figure>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-resultado">
+        <h2 id="s-resultado">O resultado</h2>
+        <p>A plataforma está em produção. O furo de estoque que deu origem ao projeto virou um fluxo com responsável em cada etapa: quem pediu, quem conferiu e o que o robô lançou no ERP.</p>
+        <p>O ganho mais claro é de rastreabilidade. Cada pedido, conferência, divergência e execução de robô tem registro, autor e horário, e a tela inicial mostra o que pede atenção em cada processo.</p>
+        <p>Do lado da engenharia, o resultado é uma base que cresceu sem parar de entregar: mais de 35 funcionalidades especificadas antes de implementar, cerca de 150 migrações de banco e cerca de 195 arquivos de teste automatizado em sete meses.</p>
+      </section>
+
+      <section class="caso-secao" aria-labelledby="s-stack">
+        <h2 id="s-stack">Stack</h2>
+        <dl class="caso-stack">
+          <div><dt>Servidor</dt><dd>Python 3.12, FastAPI, SQLAlchemy 2, Alembic e Pydantic</dd></div>
+          <div><dt>Banco, fila e tempo real</dt><dd>PostgreSQL 16, Redis 7, arq e Server-Sent Events</dd></div>
+          <div><dt>Robôs</dt><dd>Playwright com Chromium, num serviço separado da API</dd></div>
+          <div><dt>Interface</dt><dd>React 18, TypeScript, Vite e TailwindCSS</dd></div>
+          <div><dt>Integrações</dt><dd>Bling, Linx Microvix, Mercado Livre, Mercado Pago e Gmail</dd></div>
+          <div><dt>Testes</dt><dd>pytest e Vitest</dd></div>
+          <div><dt>Infraestrutura</dt><dd>Docker numa VPS com Coolify e Traefik</dd></div>
+        </dl>
+      </section>
+
+      <section class="caso-secao caso-secao--larga" aria-labelledby="s-telas">
+        <h2 id="s-telas">Telas</h2>
+        <div class="caso-prints">
+          <figure>
+            <a href="../../images/proj_op_devolucoes.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_op_devolucoes.webp" alt="Devoluções de marketplaces em quadro" width="1600" height="1000" loading="lazy" decoding="async" /></a>
+            <figcaption>Devoluções de marketplaces em quadro</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_op_chamados-sac.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_op_chamados-sac.webp" alt="Chamados de SAC com fornecedores" width="1600" height="1000" loading="lazy" decoding="async" /></a>
+            <figcaption>Chamados de SAC com fornecedores</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_op_sync-estoque.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_op_sync-estoque.webp" alt="Sincronização de estoque entre os ERPs" width="1600" height="1000" loading="lazy" decoding="async" /></a>
+            <figcaption>Sincronização de estoque entre os ERPs</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_op_supervisao.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_op_supervisao.webp" alt="Supervisão dos pedidos das lojas" width="1600" height="1000" loading="lazy" decoding="async" /></a>
+            <figcaption>Supervisão dos pedidos das lojas</figcaption>
+          </figure>
+          <figure>
+            <a href="../../images/proj_op_brindes.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_op_brindes.webp" alt="Brindes e provadores" width="1600" height="1000" loading="lazy" decoding="async" /></a>
+            <figcaption>Brindes e provadores</figcaption>
+          </figure>
+          <figure class="caso-prints__celular">
+            <a href="../../images/proj_op_celular.webp" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="../../images/proj_op_celular.webp" alt="Operação B.stories no celular" width="780" height="1688" loading="lazy" decoding="async" /></a>
+            <figcaption>Operação B.stories no celular</figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+
+    <nav class="caso-fim" aria-labelledby="s-fim">
+      <h2 id="s-fim">Continuar lendo</h2>
+      <a class="caso-fim__proximo" href="../agente-financeiro/">
+        <span class="caso-fim__rotulo">Próximo estudo de caso</span>
+        <strong>Agente Financeiro B.stories</strong>
+        <span class="caso-seta" aria-hidden="true">→</span>
+      </a>
+      <div class="caso-fim__dupla">
+        <a href="../../#projetos">
+          <strong>Voltar ao portfólio</strong>
+          <span>Todos os projetos, experiência e contato</span>
+        </a>
+        <a href="../../#contato">
+          <strong>Falar comigo</strong>
+          <span>Se você tem um problema parecido, me chame</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="caso-rodape">
+    <p>Italo Sousa, CTO e engenheiro de software em Brasília</p>
+  </footer>
+
+  <script src="../../i18n.js"></script>
+</body>
+
+</html>
