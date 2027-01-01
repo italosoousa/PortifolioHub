@@ -18,27 +18,74 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://italomadeira.com.br/" />
   <meta property="og:title" content="Italo Sousa — CTO & Engenheiro de Software" />
-  <meta property="og:description" content="Sistemas em produção, automações e produtos digitais." />
-  <meta property="og:image" content="https://italomadeira.com.br/images/foto_italo_g4.jpg" />
-  <meta property="og:image:width" content="1086" />
-  <meta property="og:image:height" content="1448" />
-  <meta property="og:image:alt" content="Foto de Italo Sousa" />
+  <meta property="og:description" content="Sistemas em produção, automações, integrações com ERP e sites no ar para testar." />
+  <meta property="og:image" content="https://italomadeira.com.br/images/og_italo.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Italo Sousa — CTO & Engenheiro de Software" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Italo Sousa — CTO & Engenheiro de Software" />
-  <meta name="twitter:description" content="Sistemas em produção, automações e produtos digitais." />
-  <meta name="twitter:image" content="https://italomadeira.com.br/images/foto_italo_g4.jpg" />
+  <meta name="twitter:description" content="Sistemas em produção, automações, integrações com ERP e sites no ar para testar." />
+  <meta name="twitter:image" content="https://italomadeira.com.br/images/og_italo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <!-- ícones: carregam sem segurar a primeira pintura (o pré-carregamento cobre a página até lá) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="images/mascote.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="images/foto_italo_g4.webp" type="image/webp" fetchpriority="high" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://italomadeira.com.br/#site",
+          "url": "https://italomadeira.com.br/",
+          "name": "Italo Sousa",
+          "inLanguage": ["pt-BR", "en"],
+          "author": { "@id": "https://italomadeira.com.br/#italo" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://italomadeira.com.br/#pagina",
+          "url": "https://italomadeira.com.br/",
+          "isPartOf": { "@id": "https://italomadeira.com.br/#site" },
+          "mainEntity": { "@id": "https://italomadeira.com.br/#italo" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://italomadeira.com.br/#italo",
+          "name": "Italo Sousa",
+          "alternateName": "Italo Madeira Fernandes Sousa",
+          "url": "https://italomadeira.com.br/",
+          "image": "https://italomadeira.com.br/images/foto_italo_g4.jpg",
+          "jobTitle": "CTO",
+          "description": "CTO da B.stories, engenheiro de software e empreendedor. Sistemas em produção, automações, integrações com ERP e produtos digitais.",
+          "email": "mailto:italomadeira21@gmail.com",
+          "worksFor": { "@type": "Organization", "name": "B.stories" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "UniCEUB — Centro Universitário de Brasília" },
+          "address": { "@type": "PostalAddress", "addressLocality": "Brasília", "addressRegion": "DF", "addressCountry": "BR" },
+          "knowsLanguage": ["pt-BR", "en"],
+          "knowsAbout": ["Engenharia de software", "Automação de processos", "Integrações com ERP", "Python", "TypeScript", "React", "Next.js", "PostgreSQL", "Claude Code"],
+          "sameAs": [
+            "https://www.linkedin.com/in/italo-sousa-ab5510275/",
+            "https://github.com/italosoousa",
+            "https://www.instagram.com/italossousa/"
+          ]
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body class="is-loading">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <!-- ============ PRELOADER ============ -->
   <div class="preloader" aria-hidden="true">
     <div class="preloader__inner">
@@ -110,7 +157,7 @@
 
   <main id="top">
     <!-- ============ HERO ============ -->
-    <section class="hero" data-shape="0">
+    <section class="hero" id="conteudo" tabindex="-1" data-shape="0">
       <div class="hero__modelo" data-modelo="foguete" aria-hidden="true"></div>
       <div class="hero__status reveal-up">
         <span class="pulse"></span> Construindo uma startup de tecnologia
@@ -272,6 +319,7 @@
     <section class="about section" id="sobre" data-shape="1">
       <div class="section__head">
         <span class="eyebrow">01 — Sobre</span>
+        <h2 class="sr-only">Sobre</h2>
       </div>
 
       <div class="about__grid">
@@ -279,7 +327,7 @@
           <div class="about__photo-frame">
             <picture>
               <source srcset="images/foto_italo_g4.webp" type="image/webp" />
-              <img src="images/foto_italo_g4.jpg" alt="Italo Sousa no evento G4 Valley" width="900" height="1200" fetchpriority="high" decoding="async" />
+              <img src="images/foto_italo_g4.jpg" alt="Italo Sousa no evento G4 Valley" width="900" height="1200" loading="lazy" decoding="async" />
             </picture>
           </div>
           <figcaption>
@@ -353,14 +401,14 @@
         <span class="tech" data-planet="python" data-uso="Backend da Operação e dos agentes" data-uso-en="Backend of Operação and the agents"><span class="tech__name">Python</span></span>
         <span class="tech" data-planet="fastapi" data-uso="API da Operação B.stories" data-uso-en="Operação B.stories API"><span class="tech__name">FastAPI</span></span>
         <span class="tech" data-planet="typescript" data-uso="Em todo front-end que eu escrevo" data-uso-en="In every front end I write"><span class="tech__name">TypeScript</span></span>
-        <span class="tech" data-planet="nextjs" data-uso="Selo de Autenticidade e Million às Cegas" data-uso-en="Authenticity Seal and Million às Cegas"><span class="tech__name">Next.js</span></span>
+        <span class="tech" data-planet="nextjs" data-uso="Selo de Autenticidade e Million às Cegas" data-uso-en="Authenticity Seal and Million Blind Test"><span class="tech__name">Next.js</span></span>
         <span class="tech" data-planet="react" data-uso="As 45+ telas da Operação" data-uso-en="Operação's 45+ screens"><span class="tech__name">React</span></span>
         <span class="tech" data-planet="postgresql" data-uso="Banco de quase todos os sistemas" data-uso-en="Database of almost every system"><span class="tech__name">PostgreSQL</span></span>
         <span class="tech" data-planet="redis" data-uso="Filas e tempo real da Operação" data-uso-en="Queues and real time in Operação"><span class="tech__name">Redis</span></span>
         <span class="tech" data-planet="docker" data-uso="Deploy na VPS com Coolify" data-uso-en="Deploys on a VPS with Coolify"><span class="tech__name">Docker</span></span>
-        <span class="tech" data-planet="playwright" data-uso="Robôs que operam o ERP" data-uso-en="Robots that operate the ERP"><span class="tech__name">Playwright</span></span>
+        <span class="tech" data-planet="playwright" data-uso="Robôs que operam o ERP" data-uso-en="Bots that operate the ERP"><span class="tech__name">Playwright</span></span>
         <span class="tech" data-planet="supabase" data-uso="Banco e login da BLOQ" data-uso-en="BLOQ's database and login"><span class="tech__name">Supabase</span></span>
-        <span class="tech" data-planet="astro" data-uso="Central de Processos e site da BLOQ" data-uso-en="Process Center and BLOQ site"><span class="tech__name">Astro</span></span>
+        <span class="tech" data-planet="astro" data-uso="Central de Processos e site da BLOQ" data-uso-en="Process Hub and BLOQ site"><span class="tech__name">Astro</span></span>
         <span class="tech" data-planet="mcp" data-uso="O Claude consulta os sistemas" data-uso-en="Claude queries the systems"><span class="tech__name">MCP</span></span>
       </div>
     </div>
@@ -408,7 +456,7 @@
 
         <!-- Infinito Luxo (já pode ser divulgada) -->
         <article class="job">
-          <div class="job__node job__node--light"><img src="images/logo_infinito.png" alt="" width="48" height="48" /></div>
+          <div class="job__node job__node--light"><img src="images/logo_infinito.png" alt="" width="48" height="48" decoding="async" /></div>
           <div class="job__card spotlight">
             <div class="job__top">
               <span class="job__date"><span class="pulse"></span> nov 2026 — atual</span>
@@ -436,7 +484,7 @@
 
         <!-- CTO B.stories -->
         <article class="job">
-          <div class="job__node"><img src="images/logo_bstories.png" alt="" width="48" height="48" /></div>
+          <div class="job__node"><img src="images/logo_bstories.png" alt="" width="48" height="48" decoding="async" /></div>
           <div class="job__card spotlight">
             <div class="job__top">
               <span class="job__date"><span class="pulse"></span> ago 2026 — atual</span>
@@ -489,7 +537,7 @@
 
         <!-- ABR Telecom -->
         <article class="job">
-          <div class="job__node job__node--light"><img src="images/logo_abr.png" alt="" width="48" height="48" /></div>
+          <div class="job__node job__node--light"><img src="images/logo_abr.png" alt="" width="48" height="48" decoding="async" /></div>
           <div class="job__card spotlight">
             <div class="job__top">
               <span class="job__date">nov 2025 — jul 2026 · 9 meses</span>
@@ -511,7 +559,7 @@
 
         <!-- Técnico de TI B.stories -->
         <article class="job">
-          <div class="job__node"><img src="images/logo_bstories.png" alt="" width="48" height="48" /></div>
+          <div class="job__node"><img src="images/logo_bstories.png" alt="" width="48" height="48" decoding="async" /></div>
           <div class="job__card spotlight">
             <div class="job__top">
               <span class="job__date">jun 2022 — jun 2025 · 3 anos 1 mês</span>
@@ -567,10 +615,10 @@
             <article class="pcard spotlight" style="--hue: 345">
               <div class="pcard__visual palco palco--janela">
                 <img src="images/proj_op_inicio.webp" alt="Início da Operação B.stories" width="1600" height="1000" loading="lazy" decoding="async" />
-                <img src="images/proj_op_devolucoes.webp" alt="Devoluções de marketplaces em quadro" width="1600" height="1000" loading="lazy" decoding="async" />
-                <img src="images/proj_op_chamados-sac.webp" alt="Chamados de SAC com fornecedores" width="1600" height="1000" loading="lazy" decoding="async" />
-                <img src="images/proj_op_sync-estoque.webp" alt="Sincronização de estoque entre os ERPs" width="1600" height="1000" loading="lazy" decoding="async" />
-                <img src="images/proj_op_supervisao.webp" alt="Supervisão dos pedidos das lojas" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="images/proj_op_devolucoes.webp" alt="Devoluções de marketplaces em quadro" data-legenda="Devoluções em quadro" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="images/proj_op_chamados-sac.webp" alt="Chamados de SAC com fornecedores" data-legenda="SAC com fornecedores" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="images/proj_op_sync-estoque.webp" alt="Sincronização de estoque entre os ERPs" data-legenda="Sincronização de estoque" width="1600" height="1000" loading="lazy" decoding="async" />
+                <img src="images/proj_op_supervisao.webp" alt="Supervisão dos pedidos das lojas" data-legenda="Supervisão dos pedidos" width="1600" height="1000" loading="lazy" decoding="async" />
                 <img src="images/proj_op_brindes.webp" alt="Brindes e provadores" width="1600" height="1000" loading="lazy" decoding="async" />
                 <img class="palco__celular" src="images/proj_op_celular.webp" alt="Operação B.stories no celular" width="780" height="1688" loading="lazy" decoding="async" />
                 <ul class="palco__selos"><li><i class="fa-solid fa-robot"></i> Robôs operam o ERP</li><li><i class="fa-solid fa-bolt"></i> Avisos em tempo real</li></ul>
@@ -619,7 +667,7 @@
             <!-- 3 -->
             <article class="pcard spotlight" style="--hue: 150">
               <div class="pcard__visual palco palco--janela">
-                <img src="images/proj_fin_visao-geral.webp" alt="Visão geral do Agente Financeiro B.stories" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_fin_visao-geral.webp" alt="Visão geral do Agente Financeiro B.stories" data-legenda="Visão geral" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_fin_mesa-de-pagamentos.webp" alt="Mesa de pagamentos" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_fin_alertas.webp" alt="Alertas antes de pagar" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_fin_boletos-recebidos.webp" alt="Boletos recebidos" width="1400" height="875" loading="lazy" decoding="async" />
@@ -647,7 +695,7 @@
             <!-- 4 -->
             <article class="pcard spotlight" style="--hue: 265">
               <div class="pcard__visual palco palco--janela">
-                <img src="images/proj_vendas_pedidos.webp" alt="Pedidos do Agente de Vendas B.stories" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_vendas_pedidos.webp" alt="Pedidos do Agente de Vendas B.stories" data-legenda="Pedidos do agente" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_vendas_pendencias.webp" alt="Pendências do agente" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_vendas_separacao.webp" alt="Separação" width="1400" height="875" loading="lazy" decoding="async" />
                 <ul class="palco__selos"><li><i class="fa-solid fa-wand-magic-sparkles"></i> Decide de onde sai</li><li><i class="fa-solid fa-store"></i> Avisa a loja</li></ul>
@@ -672,7 +720,7 @@
             <!-- 5 -->
             <article class="pcard spotlight" style="--hue: 350">
               <div class="pcard__visual palco palco--janela">
-                <img src="images/proj_central_inicio.webp" alt="Início da Central de Processos B.stories" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_central_inicio.webp" alt="Início da Central de Processos B.stories" data-legenda="Início da central" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_central_busca.webp" alt="Busca instantânea" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_central_artigo-passos.webp" alt="Fluxo do processo em diagrama" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_central_sistema-operacao.webp" alt="Sistema Operação por público" width="1400" height="875" loading="lazy" decoding="async" />
@@ -697,7 +745,7 @@
             <!-- 6 -->
             <article class="pcard spotlight" style="--hue: 220">
               <div class="pcard__visual palco palco--janela">
-                <img src="images/proj_bloq_site-inicio.webp" alt="Início do site da BLOQ Vôlei de Praia" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_bloq_site-inicio.webp" alt="Início do site da BLOQ Vôlei de Praia" data-legenda="Início do site" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_bloq_site-planos.webp" alt="Monte seu plano" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_bloq_painel-alunos.webp" alt="Painel: alunos" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_bloq_painel-pendencias.webp" alt="Painel: pendências" width="1400" height="875" loading="lazy" decoding="async" />
@@ -724,10 +772,10 @@
             <!-- 7 -->
             <article class="pcard spotlight" style="--hue: 25">
               <div class="pcard__visual palco palco--janela">
-                <img src="images/proj_million_topo.webp" alt="Topo da landing page do Desafio Million às Cegas" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_million_topo.webp" alt="Topo da landing page do Desafio Million às Cegas" data-legenda="Topo da página" width="1400" height="875" loading="lazy" decoding="async" />
                 <img src="images/proj_million_premio.webp" alt="O prêmio e o placar" width="1400" height="1066" loading="lazy" decoding="async" />
-                <img src="images/proj_million_treino.webp" alt="Treino às cegas: memória e quiz" width="1400" height="707" loading="lazy" decoding="async" />
-                <img src="images/proj_million_desafio-aceito.webp" alt="Desafio aceito, com ingresso numerado" width="1400" height="875" loading="lazy" decoding="async" />
+                <img src="images/proj_million_treino.webp" alt="Treino às cegas: memória e quiz" data-legenda="Treino: memória e quiz" width="1400" height="707" loading="lazy" decoding="async" />
+                <img src="images/proj_million_desafio-aceito.webp" alt="Desafio aceito, com ingresso numerado" data-legenda="Desafio aceito" width="1400" height="875" loading="lazy" decoding="async" />
                 <ul class="palco__selos"><li><i class="fa-solid fa-stopwatch"></i> Feito em 4 dias</li><li><i class="fa-solid fa-ticket"></i> Ingresso numerado</li></ul>
                 <span class="pcard__index">07</span>
               </div>
@@ -995,7 +1043,7 @@
 
       <div class="edu-grid">
         <article class="edu spotlight tilt">
-          <img src="images/logo_ceub.jpg" alt="Logo UniCEUB" class="edu__logo" width="64" height="64" />
+          <img src="images/logo_ceub.jpg" alt="Logo UniCEUB" class="edu__logo" width="64" height="64" loading="lazy" decoding="async" />
           <div>
             <span class="edu__date">2024 — atual</span>
             <h3>Engenharia de Software</h3>
@@ -1003,7 +1051,7 @@
           </div>
         </article>
         <article class="edu spotlight tilt">
-          <img src="images/logo_elwood.jpg" alt="Logo Elwood College" class="edu__logo" width="64" height="64" />
+          <img src="images/logo_elwood.jpg" alt="Logo Elwood College" class="edu__logo" width="64" height="64" loading="lazy" decoding="async" />
           <div>
             <span class="edu__date">jan 2021 — dez 2021</span>
             <h3>Ensino Médio</h3>
@@ -1025,7 +1073,7 @@
 
       <div class="cert-list">
         <article class="cert spotlight tilt">
-          <img src="images/alura.png" alt="Logo Alura" class="cert__logo" width="54" height="54" />
+          <img src="images/alura.png" alt="Logo Alura" class="cert__logo" width="54" height="54" loading="lazy" decoding="async" />
           <div class="cert__body">
             <h3>Java: criando a sua primeira aplicação</h3>
             <p>Alura · 27 abr 2025 · 8 horas</p>
@@ -1034,7 +1082,7 @@
           <a class="cert__link magnetic" href="https://cursos.alura.com.br/certificate/4759c301-f526-47d5-a221-1fa17144af9c?lang" target="_blank" rel="noopener noreferrer" aria-label="Ver credencial"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </article>
         <article class="cert spotlight tilt">
-          <img src="images/alura.png" alt="Logo Alura" class="cert__logo" width="54" height="54" />
+          <img src="images/alura.png" alt="Logo Alura" class="cert__logo" width="54" height="54" loading="lazy" decoding="async" />
           <div class="cert__body">
             <h3>Git e GitHub: compartilhando e colaborando em projetos</h3>
             <p>Alura · 12 out 2024 · 8 horas</p>
@@ -1043,7 +1091,7 @@
           <a class="cert__link magnetic" href="https://cursos.alura.com.br/certificate/25726856-5f65-44ca-9cc5-1c40cb93f826?lang" target="_blank" rel="noopener noreferrer" aria-label="Ver credencial"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </article>
         <article class="cert spotlight tilt">
-          <img src="images/alura.png" alt="Logo Alura" class="cert__logo" width="54" height="54" />
+          <img src="images/alura.png" alt="Logo Alura" class="cert__logo" width="54" height="54" loading="lazy" decoding="async" />
           <div class="cert__body">
             <h3>Lógica de programação: mergulhe em programação com JavaScript</h3>
             <p>Alura · ago 2024</p>
@@ -1060,7 +1108,7 @@
           </div>
         </article>
         <article class="cert spotlight tilt">
-          <img src="images/AknowEducation.png" alt="Logo Acknowledge Education" class="cert__logo" width="54" height="54" />
+          <img src="images/AknowEducation.png" alt="Logo Acknowledge Education" class="cert__logo" width="54" height="54" loading="lazy" decoding="async" />
           <div class="cert__body">
             <h3>Acknowledge Education</h3>
             <p>Acknowledge Education · 10 dez 2020 · Matutino por 1 ano</p>

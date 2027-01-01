@@ -70,7 +70,8 @@
         if (n === atual) b.setAttribute("aria-current", "true");
         else b.removeAttribute("aria-current");
       });
-      if (legenda) legenda.textContent = telas[atual].alt;
+      // legenda curta (data-legenda) onde o texto alternativo não cabe na barra da janela
+      if (legenda) legenda.textContent = telas[atual].dataset.legenda || telas[atual].alt;
       if (conta) conta.textContent = atual + 1 + "/" + telas.length;
     }
 
@@ -81,7 +82,7 @@
     }
 
     // a tradução troca o alt das imagens: a legenda acompanha
-    new MutationObserver(() => mostrar(atual)).observe(area, { subtree: true, attributes: true, attributeFilter: ["alt"] });
+    new MutationObserver(() => mostrar(atual)).observe(area, { subtree: true, attributes: true, attributeFilter: ["alt", "data-legenda"] });
 
     new IntersectionObserver(
       ([e]) => {
@@ -186,9 +187,20 @@
 (() => {
   const corpo = document.querySelector("[data-term]");
   if (!corpo) return;
-  const linhas = [...corpo.querySelectorAll("p")];
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduz) return; // sem movimento: o terminal fica com todas as linhas à mostra
+  // O texto original vai para um trecho escondido, que a tradução continua atualizando;
+  // o que aparece é digitado em outro. Antes a digitação trocava o nó de texto e a linha
+  // ficava presa no idioma em que a página abriu.
+  const linhas = [...corpo.querySelectorAll("p")].map((p) => {
+    const fonte = document.createElement("span");
+    fonte.hidden = true;
+    while (p.firstChild) fonte.append(p.firstChild);
+    const tela = document.createElement("span");
+    tela.textContent = fonte.textContent;
+    p.append(fonte, tela);
+    return { p, fonte, tela };
+  });
   corpo.classList.add("is-vivo");
   let vez = 0;
   let visivel = false;
@@ -199,28 +211,25 @@
     rodando = true;
     while (visivel) {
       const minha = ++vez;
-      linhas.forEach((l) => {
-        l.dataset.texto = l.textContent; // lido a cada volta: a tradução pode ter mudado
-        l.classList.remove("is-on", "is-digitando");
-      });
+      linhas.forEach((l) => l.p.classList.remove("is-on", "is-digitando"));
       for (const l of linhas) {
         if (!visivel || minha !== vez) break;
-        const texto = l.dataset.texto;
-        l.classList.add("is-on");
-        if (l.classList.contains("term__cmd")) {
-          l.classList.add("is-digitando");
+        const texto = l.fonte.textContent; // lido na hora: a tradução pode ter mudado
+        l.p.classList.add("is-on");
+        if (l.p.classList.contains("term__cmd")) {
+          l.p.classList.add("is-digitando");
           for (let i = 0; i <= texto.length && visivel; i++) {
-            l.textContent = texto.slice(0, i);
+            l.tela.textContent = texto.slice(0, i);
             await espera(26);
           }
-          l.classList.remove("is-digitando");
+          l.p.classList.remove("is-digitando");
           await espera(420);
         } else {
           await espera(900);
         }
-        l.textContent = texto;
+        l.tela.textContent = texto;
       }
-      linhas.forEach((l) => (l.textContent = l.dataset.texto));
+      linhas.forEach((l) => (l.tela.textContent = l.fonte.textContent));
       await espera(2600);
     }
     rodando = false;

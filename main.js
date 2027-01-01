@@ -1518,6 +1518,32 @@
       sync();
     }
 
+    // carrossel sem fixar (movimento reduzido ou sem GSAP): com o mouse dá para arrastar de lado
+    if (view && document.documentElement.classList.contains("sem-pin")) {
+      let inicio = null;
+      let arrastou = false;
+      view.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        inicio = { x: e.clientX, left: view.scrollLeft };
+        arrastou = false;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!inicio) return;
+        const dx = e.clientX - inicio.x;
+        if (Math.abs(dx) > 6) arrastou = true;
+        if (arrastou) view.scrollLeft = inicio.left - dx;
+      });
+      window.addEventListener("pointerup", () => (inicio = null));
+      view.addEventListener("dragstart", (e) => e.preventDefault());
+      // o clique que encerra um arrasto não abre o cartão
+      view.addEventListener("click", (e) => {
+        if (!arrastou) return;
+        arrastou = false;
+        e.stopPropagation();
+        e.preventDefault();
+      }, true);
+    }
+
     // o cartão inteiro abre os detalhes (links e o próprio botão seguem funcionando)
     $$(".pcard").forEach((card) => {
       const btn = $("[data-open-project]", card);
@@ -1580,6 +1606,11 @@
       if (lenisInstance) lenisInstance.scrollTo(target, { offset: href === "#top" ? 0 : -20, duration: 1.6 });
       else if (target === 0) window.scrollTo({ top: 0, behavior: "smooth" });
       else target.scrollIntoView({ behavior: "smooth" });
+      // teclado (Enter no link): o foco vai junto para a seção, e o Tab seguinte continua dali
+      if (e.detail === 0 && target && target.focus) {
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
     };
     $$('a[href^="#"]').forEach((a) => a.addEventListener("click", go));
 

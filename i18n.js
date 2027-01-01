@@ -30,15 +30,17 @@
     "Empreendedor": "an Entrepreneur",
     "Arquiteto de automações": "an Automation Architect",
     "Construo sistemas que rodam empresas de verdade: plataformas operacionais, integrações com ERP, robôs de automação e produtos digitais — do banco de dados ao deploy.":
-      "I build systems that run real businesses: operations platforms, ERP integrations, automation bots and digital products — from the database to the deploy.",
+      "I build systems that run real businesses: operations platforms, ERP integrations, automation bots and digital products — from database to deploy.",
     "Ver projetos": "See projects",
+    "Pular para o conteúdo": "Skip to content",
+    "Brasília, DF": "Brasília, Brazil",
     "15°47′S · 47°52′O": "15°47′S · 47°52′W",
 
     // sobre
     "01 — Sobre": "01 — About",
     "Italo Sousa no evento G4 Valley": "Italo Sousa at the G4 Valley event",
     "Comecei aos 18 anos no negócio da família, cuidando do sistema de gestão e do estoque. Em menos de um ano a tecnologia da empresa inteira estava comigo. Hoje sou empresário, CTO da B.stories e estou criando uma startup de tecnologia — sempre com o mesmo princípio: software bom é o que resolve o problema de quem usa.":
-      "I started at 18 in the family business, looking after the management system and the inventory. In less than a year, the whole company's technology was in my hands. Today I'm a business owner, CTO at B.stories and I'm building a tech startup — always with the same principle: good software is software that solves the user's problem.",
+      "I started at 18 in the family business, looking after the management system and the inventory. In less than a year, the whole company's technology was in my hands. Today I'm a business owner and CTO at B.stories, and I'm building a tech startup — always with the same principle: good software is software that solves the user's problem.",
     "Inglês fluente": "Fluent English",
     "Morei cerca de dois anos na Austrália": "Lived in Australia for about two years",
     "Desenvolvimento com IA": "AI-assisted development",
@@ -85,7 +87,7 @@
     "Marketing": "Marketing",
 
     "ago 2026 — atual": "Aug 2026 — present",
-    "De volta": "Back",
+    "De volta": "Back again",
     "B.stories — Alta Perfumaria · Brasília, DF": "B.stories — Fine Fragrances · Brasília, Brazil",
     "Voltei para a B.stories para liderar toda a tecnologia da empresa. Hoje respondo pela arquitetura, pela infraestrutura e pelos produtos internos que sustentam a operação das lojas, do e-commerce e do escritório.":
       "I came back to B.stories to lead all of the company's technology. Today I'm responsible for the architecture, the infrastructure and the internal products behind the stores, the e-commerce and the back office.",
@@ -124,7 +126,7 @@
     "Vários projetos em equipe com outros desenvolvedores, seguindo metodologias ágeis.":
       "Several team projects with other developers, following agile methodologies.",
     "Um projeto do zero: junto com outro desenvolvedor, levantei requisitos e documentos e alinhei tudo com o time de infraestrutura; o desenvolvimento ficou inteiro comigo.":
-      "One project from scratch: together with another developer, I gathered requirements and documentation and aligned everything with the infrastructure team; the entire development was mine.",
+      "One project from scratch: together with another developer, I gathered requirements and documentation and aligned everything with the infrastructure team; I handled all of the development myself.",
     "Metodologias ágeis": "Agile methodologies",
     "Levantamento de requisitos": "Requirements gathering",
 
@@ -183,7 +185,7 @@
     "Página inicial do site Alba, lançamento imobiliário": "Home page of the Alba site, a real estate launch",
     "Página inicial do site Solvia, simulador de energia solar": "Home page of the Solvia site, a solar energy simulator",
     "Página inicial do site Ampera, loja de materiais elétricos": "Home page of the Ampera site, an electrical supplies store",
-    "Para construtoras e imobiliárias": "For developers and real estate agencies",
+    "Para construtoras e imobiliárias": "For property developers and real estate agencies",
     "Para instaladoras de energia solar": "For solar installers",
     "Para lojas e distribuidoras": "For stores and distributors",
     "Site de lançamento imobiliário em que o cliente escolhe o apartamento direto na maquete 3D do prédio.":
@@ -217,7 +219,7 @@
     "O ERP complementar da rede: logística, estoque, marketplaces, SAC e financeiro numa só aplicação.":
       "The group's complementary ERP: logistics, inventory, marketplaces, customer service and finance in a single app.",
     "O cliente escaneia o QR da etiqueta, confirma a compra e entra numa jornada de cupons que leva de volta ao site.":
-      "The customer scans the QR code on the tag, confirms the purchase and starts a coupon journey that leads back to the site.",
+      "The customer scans the QR code on the label, confirms the purchase and starts a coupon journey that leads back to the site.",
     "Junta dois ERPs, banco e boletos de quatro empresas, confere sozinho e aponta o risco antes de pagar.":
       "Brings together two ERPs, the bank and the bills of four companies, reconciles on its own and flags the risk before paying.",
     "Lê os pedidos dos marketplaces, decide de qual estoque sai cada item e avisa a loja.":
@@ -249,13 +251,13 @@
     "Início da Operação B.stories": "Operação B.stories home",
     "Início da Operação B.stories: o que pede atenção em cada processo": "Operação B.stories home: what needs attention in each process",
     "Devoluções de marketplaces em quadro": "Marketplace returns on a board",
-    "Chamados de SAC com fornecedores": "Support tickets with suppliers",
+    "Chamados de SAC com fornecedores": "Supplier claim tickets",
     "Sincronização de estoque entre os ERPs": "Stock sync between the ERPs",
-    "Supervisão dos pedidos das lojas": "Supervision of store orders",
+    "Supervisão dos pedidos das lojas": "Store order supervision",
     "Operação B.stories no celular": "Operação B.stories on a phone",
-    "Robôs operam o ERP": "Robots operate the ERP",
+    "Robôs operam o ERP": "Bots operate the ERP",
     "Avisos em tempo real": "Real-time alerts",
-    "QR na etiqueta": "QR on the tag",
+    "QR na etiqueta": "QR on the label",
     "Cupons de recompra": "Repurchase coupons",
     "Alerta antes de pagar": "Alert before paying",
     "Banco conciliado": "Bank reconciled",
@@ -263,17 +265,25 @@
     "Avisa a loja": "Notifies the store",
     "Vídeo narrado": "Narrated video",
     "Busca em tudo": "Search everything",
-    "Site no ar": "Site live",
+    "Site no ar": "Live site",
     "RLS no banco": "RLS in the database",
     "Feito em 4 dias": "Built in 4 days",
     "Ingresso numerado": "Numbered ticket",
     "ERP e operação de loja": "ERP and store operations",
-    "Robôs que operam outros sistemas": "Robots that operate other systems",
+    "Robôs que operam outros sistemas": "Bots that operate other systems",
     "Agentes com IA": "AI agents",
     "Conciliação bancária": "Bank reconciliation",
     "Central de ajuda": "Help center",
     "Sites e landing pages": "Sites and landing pages",
     "Fluxo do processo em diagrama": "Process flow as a diagram",
+    // legendas curtas do palco (data-legenda), para caberem na barra da janela no celular
+    "Devoluções em quadro": "Returns on a board",
+    "Sincronização de estoque": "Stock sync",
+    "Supervisão dos pedidos": "Order supervision",
+    "Início da central": "Hub home",
+    "Topo da página": "Top of the page",
+    "Treino: memória e quiz": "Training: memory and quiz",
+    "Desafio aceito": "Challenge accepted",
     "Ferramenta principal": "Main tool",
     "É onde eu passo o dia, do plano ao deploy. Escrevo a especificação antes do código, reviso cada PR e faço os testes e a documentação saírem junto.": "It's where I spend the day, from plan to deploy. I write the spec before the code, review every PR and ship tests and docs together.",
     "Especificação antes do código": "Spec before code",
@@ -359,7 +369,7 @@
     "Sincronização de estoque entre os dois ERPs (Linx → Bling).":
       "Inventory sync between the two ERPs (Linx → Bling).",
     "Fechamento de vendas por fornecedor, extraído por robô.":
-      "Sales closing per supplier, extracted by a bot.",
+      "Sales closing by supplier, extracted by a bot.",
     "Conferência de inventário com tratamento das divergências e acompanhamento das observações.":
       "Inventory counts with discrepancy handling and follow-up on notes.",
     "Cadastro único de produto e upload de leitura RFID.":
@@ -1335,7 +1345,7 @@
       "Next phases: projected cash flow, income statement and chart of accounts, and direct integration with the bank's API (today it's file-based).",
     "BLOQ Vôlei de Praia": "BLOQ Beach Volleyball",
     "Plataforma dos torneios juniores: cadastro por CPF, formação de duplas, inscrição no torneio, pagamento por Pix com comprovante e painel administrativo completo. Feita com Spec-Driven Development.":
-      "Platform for junior tournaments: sign-up by national ID, team pairing, tournament registration, Pix payment with receipt and a full admin panel. Built with Spec-Driven Development.",
+      "Platform for junior tournaments: sign-up by tax ID (CPF), team pairing, tournament registration, Pix payment with receipt and a full admin panel. Built with Spec-Driven Development.",
     "Painel Pessoal com IA": "AI Personal Dashboard",
     "Assistente pessoal alimentado pelo Claude: briefing do dia, tarefas, agenda, e-mails e finanças. Tem um servidor MCP próprio, então a IA lê e atualiza o painel sozinha todas as manhãs.":
       "Personal assistant powered by Claude: daily briefing, tasks, calendar, emails and finances. It has its own MCP server, so the AI reads and updates the dashboard on its own every morning.",
@@ -1347,7 +1357,7 @@
     "Outros projetos": "Other projects",
     "Central de Processos": "Process Hub",
     "Central de ajuda interna (ajuda.bstories.com.br) com busca, organograma e responsáveis calculados a partir das pessoas.":
-      "Internal help center (ajuda.bstories.com.br) with search, an org chart and owners derived from the people directory.",
+      "Internal help center (ajuda.bstories.com.br) with search, an org chart and owners derived from the people registry.",
     "Memória de Processos": "Process Memory",
     "Base de conhecimento versionada em git, usada como vault do Obsidian e pensada para alimentar uma IA interna.":
       "Git-versioned knowledge base, used as an Obsidian vault and designed to feed an internal AI.",
@@ -1380,6 +1390,8 @@
     "Uso IA para planejar, especificar, revisar e documentar, não só para gerar código.":
       "I use AI to plan, specify, review and document, not just to generate code.",
     "Servidores MCP": "MCP servers",
+    "VPS Linux": "Linux VPS",
+    "API Bling v3": "Bling API v3",
     "Automação & integrações": "Automation & integrations",
     "Gestão & negócio": "Management & business",
     "Gestão de pessoas": "People management",
@@ -1437,7 +1449,7 @@
     "Italo Sousa — CTO & Engenheiro de Software": "Italo Sousa — CTO & Software Engineer",
     "Italo Sousa — CTO da B.stories, engenheiro de software e empreendedor. Sistemas em produção, automações, integrações com ERP e produtos digitais.":
       "Italo Sousa — CTO at B.stories, software engineer and entrepreneur. Production systems, automations, ERP integrations and digital products.",
-    "Sistemas em produção, automações e produtos digitais.": "Production systems, automations and digital products.",
+    "Sistemas em produção, automações, integrações com ERP e sites no ar para testar.": "Production systems, automations, ERP integrations and live sites you can try.",
   };
 
   // textos que o main.js monta via código
@@ -1452,7 +1464,7 @@
     },
   };
 
-  const ATTRS = ["aria-label", "alt", "content"];
+  const ATTRS = ["aria-label", "alt", "content", "data-legenda"];
   const SKIP = "script, style, .marquee, .hero__title, [data-i18n-skip]";
   const norm = (s) => s.replace(/\s+/g, " ").trim();
 
@@ -1486,7 +1498,7 @@
       });
     }
 
-    document.querySelectorAll("[aria-label], [alt], meta[content]").forEach((el) => {
+    document.querySelectorAll("[aria-label], [alt], meta[content], [data-legenda]").forEach((el) => {
       ATTRS.forEach((attr) => {
         const v = el.getAttribute(attr);
         if (v && EN[norm(v)]) attrNodes.push({ el, attr, pt: norm(v) });
@@ -1511,8 +1523,24 @@
       b.setAttribute("aria-pressed", String(b.dataset.langBtn === lang));
     });
 
+    cabecalho();
     try { localStorage.setItem("lang", lang); } catch (_) { /* sem storage */ }
     if (!silent) listeners.forEach((fn) => fn(lang));
+  }
+
+  // No endereço em inglês (?lang=en) o canônico, o og:url e o og:locale apontam para a própria
+  // versão em inglês, para baterem com o hreflang e com o sitemap.
+  function cabecalho() {
+    const en = lang === "en" && new URLSearchParams(location.search).get("lang") === "en";
+    const url = "https://italomadeira.com.br/" + (en ? "?lang=en" : "");
+    const poe = (seletor, attr, valor) => {
+      const el = document.querySelector(seletor);
+      if (el) el.setAttribute(attr, valor);
+    };
+    poe('link[rel="canonical"]', "href", url);
+    poe('meta[property="og:url"]', "content", url);
+    poe('meta[property="og:locale"]', "content", en ? "en_US" : "pt_BR");
+    poe('meta[property="og:locale:alternate"]', "content", en ? "pt_BR" : "en_US");
   }
 
   function initial() {
@@ -1537,6 +1565,7 @@
       const url = new URL(location.href);
       url.searchParams.set("lang", lang);
       history.replaceState(null, "", url);
+      cabecalho();
     });
   });
 
