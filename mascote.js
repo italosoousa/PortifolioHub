@@ -624,6 +624,15 @@
   );
   secoes.forEach((s) => io.observe(s));
 
+  // carrossel de projetos ocupando a tela: em janela baixa o guia ficaria em cima do
+  // "Ver detalhes" dos cartões, então ele sai (o CSS decide a partir de que altura)
+  const carrossel = document.querySelector(".hscroll");
+  if (carrossel) {
+    new IntersectionObserver(([e]) => guia.classList.toggle("no-carrossel", e.intersectionRatio >= 0.8), {
+      threshold: [0.8],
+    }).observe(carrossel);
+  }
+
   // clique: volta ao topo pelo mesmo "warp" do rodapé
   guia.addEventListener("click", () => {
     const warp = document.querySelector("a[data-warp]");

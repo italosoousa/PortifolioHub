@@ -130,7 +130,7 @@
 
     "jun 2022 — jun 2025 · 3 anos 1 mês": "Jun 2022 — Jun 2025 · 3 yrs 1 mo",
     "Técnico de TI": "IT Technician",
-    "B.stories — Alta Perfumaria · Tempo integral · Híbrida": "B.stories — Fine Fragrances · Full-time · Hybrid",
+    "B.stories — Alta Perfumaria · Tempo integral · Híbrido": "B.stories — Fine Fragrances · Full-time · Hybrid",
     "Liderei as iniciativas de tecnologia voltadas à melhoria de processos internos e à estruturação digital da empresa.":
       "I led the technology initiatives aimed at improving internal processes and building the company's digital foundation.",
     "Sistema de Processos Interno": "Internal Process System",
@@ -246,6 +246,7 @@
       "screens",
     "specs":
       "specs",
+    "Início da Operação B.stories": "Operação B.stories home",
     "Início da Operação B.stories: o que pede atenção em cada processo": "Operação B.stories home: what needs attention in each process",
     "Devoluções de marketplaces em quadro": "Marketplace returns on a board",
     "Chamados de SAC com fornecedores": "Support tickets with suppliers",
@@ -748,14 +749,14 @@
       "Store dashboard",
     "Resultado: inscrições por dia":
       "Results: sign-ups per day",
-    "Ter 14/10":
-      "Tue 10/14",
+    "Qua 14/10":
+      "Wed 10/14",
     "1 — página no ar e vídeo da campanha publicado no mesmo dia":
       "1 — page live and campaign video published the same day",
-    "Qua 15/10":
-      "Wed 10/15",
-    "Qui 16/10":
-      "Thu 10/16",
+    "Qui 15/10":
+      "Thu 10/15",
+    "Sex 16/10":
+      "Fri 10/16",
     "6 — das 5h10 às 19h38; e-mail de confirmação no ar desde esse dia":
       "6 — from 5:10am to 7:38pm; confirmation email live from that day",
     "Sáb 17/10":

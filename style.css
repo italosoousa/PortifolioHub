@@ -3794,6 +3794,13 @@ a.prow__link:focus-visible {
   transform: translateY(140%);
   transition: transform 0.9s var(--ease), opacity 0.5s var(--ease);
   -webkit-tap-highlight-color: transparent;
+  /* só o mascote recebe o clique: a caixa do botão inclui o balão (invisível quase o tempo todo),
+     e um toque ali, em cima de um botão ou link da página, levava de volta ao topo */
+  pointer-events: none;
+}
+
+.guia__bicho {
+  pointer-events: auto;
 }
 
 .guia.is-visivel { transform: none; }
@@ -3801,6 +3808,9 @@ a.prow__link:focus-visible {
 .guia.is-visivel.is-escondido {
   transform: translateY(140%);
   opacity: 0;
+}
+
+.guia.is-escondido .guia__bicho {
   pointer-events: none;
 }
 
@@ -5053,3 +5063,81 @@ html[lang="en"] .tech::after {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   Pente fino (jan/2027)
+   ========================================================= */
+
+/* Stack: o título em português passava por baixo do modelo 3D; agora ele quebra antes */
+@media (min-width: 761px) {
+  .skills .section__head .section__title {
+    padding-right: clamp(170px, 23vw, 300px);
+  }
+}
+
+/* "dia a dia" não se separa na quebra de linha */
+.skills .section__title .serif {
+  white-space: nowrap;
+}
+
+/* janela bem baixa (notebook pequeno com a barra do navegador): o cartão do carrossel
+   fixado encolhe mais um pouco para caber inteiro, junto com o contador */
+@media (min-width: 641px) and (max-height: 680px) {
+  .hscroll {
+    gap: 14px;
+    padding-top: 18px;
+  }
+
+  .pcard__visual.palco {
+    height: 212px;
+  }
+
+  .palco__janela {
+    top: 34px;
+  }
+
+  .palco--celular .palco__janela {
+    top: 12px;
+  }
+}
+
+/* carrossel fixado em janela baixa: o guia sai da frente do "Ver detalhes" dos cartões */
+@media (min-width: 641px) and (max-height: 800px) {
+  .guia.is-visivel.no-carrossel {
+    transform: translateY(140%);
+    opacity: 0;
+  }
+
+  .guia.no-carrossel .guia__bicho {
+    pointer-events: none;
+  }
+}
+
+/* toque: os botões PT · EN ganham altura de dedo */
+@media (pointer: coarse) {
+  .lang-switch button {
+    min-height: 36px;
+  }
+}
+
+
+/* contraste: textos informativos que usavam o cinza mais escuro (3,3:1 no fundo preto)
+   sobem para 4,5:1 ou mais */
+.hero__meta,
+.footer,
+.pmodal__gallery--locked figcaption {
+  color: #7d7c89;
+}
+
+/* sem animação (movimento reduzido ou GSAP fora do ar) o carrossel de projetos não é fixado.
+   No computador ele ficava cortado no segundo cartão, sem como chegar aos outros: agora rola de lado. */
+@media (min-width: 641px) {
+  .sem-pin .hscroll__view {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-2) transparent;
+  }
+}
+

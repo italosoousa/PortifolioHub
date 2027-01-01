@@ -46,7 +46,6 @@
     const botoes = telas.map((_, i) => {
       const b = cria("button", "palco__ponto");
       b.type = "button";
-      b.setAttribute("aria-label", String(i + 1) + " / " + telas.length);
       b.addEventListener("click", (e) => {
         e.stopPropagation(); // o clique no cartão abre os detalhes; aqui só troca a tela
         mostrar(i);
@@ -64,7 +63,13 @@
     function mostrar(i) {
       atual = (i + telas.length) % telas.length;
       telas.forEach((t, n) => t.classList.toggle("is-on", n === atual));
-      botoes.forEach((b, n) => b.classList.toggle("is-on", n === atual));
+      botoes.forEach((b, n) => {
+        b.classList.toggle("is-on", n === atual);
+        // nome do botão para leitor de tela: o que a tela mostra e a posição dela
+        b.setAttribute("aria-label", (telas[n].alt ? telas[n].alt + " · " : "") + (n + 1) + " / " + telas.length);
+        if (n === atual) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
       if (legenda) legenda.textContent = telas[atual].alt;
       if (conta) conta.textContent = atual + 1 + "/" + telas.length;
     }
@@ -123,7 +128,6 @@
   if (!linha || cargos.length < 2) return;
   const trilho = document.createElement("nav");
   trilho.className = "trilho";
-  trilho.setAttribute("aria-label", "Trajetória");
   const botoes = cargos.map((cargo) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -136,12 +140,14 @@
     return b;
   });
   document.body.append(trilho);
-  const rotular = () =>
+  const rotular = () => {
+    trilho.setAttribute("aria-label", document.documentElement.lang === "en" ? "Career path" : "Trajetória");
     cargos.forEach((cargo, i) => {
       const texto = (cargo.querySelector(".job__role")?.textContent || "").trim();
       botoes[i]._rotulo.textContent = texto;
       botoes[i].setAttribute("aria-label", texto);
     });
+  };
   rotular();
   new MutationObserver(rotular).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 

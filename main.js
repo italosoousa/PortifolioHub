@@ -749,6 +749,7 @@
   if (!hasGsap || reduced) {
     if (preloader) preloader.remove();
     document.body.classList.remove("is-loading");
+    document.documentElement.classList.add("sem-pin"); // o carrossel de projetos rola de lado (style.css)
     $$(".about__photo-frame").forEach((el) => (el.style.clipPath = "none"));
     $$(".scrub-text").forEach((el) => (el.style.opacity = 1));
     $$("[data-to]").forEach((el) => (el.textContent = el.dataset.to + (el.dataset.suffix || "")));
@@ -1078,6 +1079,29 @@
       onUpdate: () => projectsHud(-gsap.getProperty(hTrack, "x"), dist()),
     });
 
+    // teclado: o foco num cartão fora da tela fazia o navegador rolar o .hscroll de lado e o
+    // trilho ficava deslocado dali em diante. A rolagem lateral é desfeita e a página vai até
+    // o ponto em que o cartão focado fica no meio da tela.
+    const hWrap = $(".hscroll");
+    const semRolagem = () => {
+      if (hWrap.scrollLeft) hWrap.scrollLeft = 0;
+      if (hWrap.scrollTop) hWrap.scrollTop = 0;
+    };
+    const aoFocar = (e) => {
+      semRolagem();
+      const card = e.target.closest(".pcard, .hscroll__end");
+      const st = tween.scrollTrigger;
+      if (!card || !st) return;
+      const r = card.getBoundingClientRect();
+      if (r.left >= 0 && r.right <= window.innerWidth) return;
+      const noTrilho = r.left - hTrack.getBoundingClientRect().left;
+      const alvo = st.start + Math.min(dist(), Math.max(0, noTrilho - (window.innerWidth - r.width) / 2));
+      if (lenis) lenis.scrollTo(alvo, { duration: 0.6 });
+      else window.scrollTo(0, alvo);
+    };
+    hWrap.addEventListener("scroll", semRolagem);
+    hWrap.addEventListener("focusin", aoFocar);
+
     $$(".pcard").forEach((card) => {
       gsap.fromTo(
         card,
@@ -1112,6 +1136,12 @@
       // os números do cartão contam até o valor quando ele entra
       countStats(card, { trigger: card, containerAnimation: tween, start: "left 85%", once: true });
     });
+
+    // tela que encolhe para o layout de celular: lá o carrossel rola de lado por conta própria
+    return () => {
+      hWrap.removeEventListener("scroll", semRolagem);
+      hWrap.removeEventListener("focusin", aoFocar);
+    };
   });
 
   mm.add("(max-width: 640px)", () => {
@@ -1622,6 +1652,7 @@
     };
 
     const sections = links.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+    const contato = $("#contato");
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
@@ -1637,6 +1668,8 @@
       sections.forEach((s, i) => {
         if (s.getBoundingClientRect().top < window.innerHeight * 0.4) current = links[i];
       });
+      // no contato nenhum item fica marcado (ele não está na lista; é o botão ao lado)
+      if (contato && contato.getBoundingClientRect().top < window.innerHeight * 0.4) current = null;
       links.forEach((l) => l.classList.toggle("is-active", l === current));
       movePill(current);
     };
