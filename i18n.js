@@ -312,8 +312,8 @@
       "database migrations",
     "arquivos de teste automatizado":
       "automated test files",
-    "telas, com permissão por tela e por setor":
-      "screens, with per-screen and per-department permissions",
+    "telas, com permissão por tela e por loja":
+      "screens, with per-screen and per-store permissions",
     "Banco de dados":
       "Database",
     "Fila, cache e tempo real":
@@ -330,8 +330,8 @@
       "Tests",
     "Autenticação":
       "Authentication",
-    "JWT (access token em memória, refresh token em cookie httpOnly), permissões por tela, setor e grupo":
-      "JWT (access token in memory, refresh token in an httpOnly cookie), permissions by screen, department and group",
+    "JWT (access token em memória, refresh token em cookie httpOnly), permissões por tela e por loja":
+      "JWT (access token in memory, refresh token in an httpOnly cookie), permissions by screen and by store",
     "Integrações":
       "Integrations",
     "Bling API v3 (OAuth2), Linx Microvix (web service e robôs), Mercado Livre, Mercado Pago, Gmail, extratos OFX e XLSX, arquivos de pagamento bancário":
