@@ -13,7 +13,7 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 | Seção | Conteúdo |
 |---|---|
 | **Início** | Nome, frases que se alternam (CTO, engenheiro, empreendedor…) e um planeta com anéis feito de partículas, com um foguete 3D em órbita |
-| **Sites no ar** | Duna, Alba, Solvia e Ampera em evidência: print de cada site, um modelo 3D, o que ele resolve e o botão para abrir |
+| **Sites no ar** | B.stories, Duna, Alba, Solvia e Ampera em evidência: print de cada site, um modelo 3D, o que ele resolve e o botão para abrir |
 | **Sobre** | Foto, trajetória e números da carreira |
 | **Tecnologias** | Faixa de planetas, um por tecnologia: o planeta em foco cresce e mostra onde eu uso |
 | **Experiência** | Linha do tempo com trilho lateral: a startup em andamento, sócio da Infinito Luxo, CTO da B.stories, consultoria em automação e IA, estágio na ABR Telecom e técnico de TI |
@@ -31,7 +31,7 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 - Estrelas que viram riscos quando o scroll acelera.
 - Cometa que desce pela linha do tempo, projetos em scroll horizontal (com contador, print que desliza na moldura e números que contam), texto que acende palavra por palavra, contadores, cursor magnético e cards com inclinação 3D.
 - **Mascote** desenhado em vetor com luz de boneco 3D (luz principal, contraluz, sombra no chão): segue o cursor girando o rosto, pula, acena, se mexe sozinho quando fica parado e reage à velocidade do scroll.
-- **Modelos 3D** (Three.js), em tom escuro: foguete que dá voltas no planeta do início e acelera com o scroll, pilha de caixas (Duna), prédio com janelas que acendem (Alba), casa com painéis e sol passando (Solvia), lâmpada que acende com elétrons em volta (Ampera), núcleo com órbitas na Stack e medalha nos certificados. Todos viram com o cursor.
+- **Modelos 3D** (Three.js), em tom escuro: foguete que dá voltas no planeta do início e acelera com o scroll, frasco de perfume lapidado (B.stories), pilha de caixas (Duna), prédio com janelas que acendem (Alba), casa com painéis e sol passando (Solvia), lâmpada que acende com elétrons em volta (Ampera), núcleo com órbitas na Stack e medalha nos certificados. Todos viram com o cursor.
 - **Mascote em 3D** no guia e no contato: corpo felpudo, topete, braços e rosto com as mesmas expressões, movido pela mesma física do desenho vetorial. Nos tamanhos pequenos (menu, rodapé) e sem WebGL fica o vetor.
 - Faixa com os nomes dos sites que anda com o scroll, print que se abre de cima para baixo, letras do nome que pulam sob o cursor, faíscas no clique, traço dos rótulos que se desenha e brilho nos botões.
 - Quem usa "reduzir movimento" no sistema vê a página sem animações.
@@ -60,7 +60,7 @@ style.css    visual e layout
 main.js      céu, astros, animações e navegação
 i18n.js      versão em inglês e o botão PT · EN
 mascote.js   desenho e física do mascote, e o guia que comenta cada seção
-cena3d.js    modelos 3D (foguete, caixas, prédio, casa solar, lâmpada, núcleo, medalha) e o mascote 3D
+cena3d.js    modelos 3D (foguete, frasco, caixas, prédio, casa solar, lâmpada, núcleo, medalha) e o mascote 3D
 planets.js   planetas do carrossel de tecnologias (um por tecnologia)
 vitrine.js   palco dos cartões de projeto (várias telas), foco dos planetas, trilho lateral da trajetória e terminal do Claude Code
 images/      foto, logos, prints dos sites e dos projetos (proj_*: sistemas internos, com os dados escondidos)

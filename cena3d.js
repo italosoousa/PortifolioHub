@@ -607,6 +607,65 @@ function iniciar() {
   }
 
   /* =========================================================
+     FRASCO (B.stories): perfume lapidado, com a argola no gargalo e brilhos em volta
+     ========================================================= */
+  function frasco(vista) {
+    const { cena, camera } = vista;
+    camera.position.set(0, 0.5, 8.4);
+    camera.lookAt(0, 0, 0);
+    const g = new THREE.Group();
+    // o tom escuro do site tira a cor dos materiais; o dourado e o âmbar vêm da luz própria (emissive)
+    const ouro = mat(0x9a7020, 0.4, 0.25, { emissive: 0x7a4c08, emissiveIntensity: 0.3 });
+    // corpo de vidro: perfil torneado com poucos lados, para as faces ficarem retas como num lapidado
+    const perfil = [[0.02, -1.45], [0.5, -1.4], [1.18, -0.35], [1.3, 0.05], [0.95, 0.75], [0.36, 1.05], [0.34, 1.2]].map(([x, y]) => new THREE.Vector2(x, y));
+    const vidro = new THREE.MeshPhysicalMaterial({ color: 0xffd9a0, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.14, depthWrite: false, flatShading: true });
+    g.add(malha(new THREE.LatheGeometry(perfil, 8), vidro));
+    // o perfume, um pouco menor que o vidro e sem chegar ao gargalo
+    const liquido = [[0.02, -1.32], [0.44, -1.28], [1.04, -0.32], [1.14, 0.02], [0.9, 0.5], [0.02, 0.5]].map(([x, y]) => new THREE.Vector2(x, y));
+    g.add(malha(new THREE.LatheGeometry(liquido, 8), mat(0x4a2203, 0.45, 0, { emissive: 0xa04a04, emissiveIntensity: 0.42, flatShading: true })));
+    // gargalo, colar e tampa dourados
+    g.add(malha(new THREE.CylinderGeometry(0.4, 0.4, 0.14, 32), ouro, 0, 1.24, 0));
+    g.add(malha(new THREE.CylinderGeometry(0.46, 0.46, 0.95, 40), ouro, 0, 1.8, 0));
+    // argola pendurada no gargalo
+    const argola = new THREE.Group();
+    argola.add(malha(new THREE.TorusGeometry(0.3, 0.045, 12, 40), ouro, 0, -0.62, 0));
+    argola.add(malha(new THREE.CylinderGeometry(0.012, 0.012, 0.36, 6), ouro, 0, -0.16, 0));
+    argola.children[0].scale.set(0.72, 1, 1);
+    argola.position.set(0, 1.18, 0.5);
+    g.add(argola);
+    // pedestal
+    g.add(malha(new THREE.CylinderGeometry(1.35, 1.45, 0.12, 48), mat(0x5a1f2a, 0.5), 0, -1.56, 0));
+    // luz quente atrás do frasco (fora do grupo, para não passar na frente ao girar) e brilhos em volta
+    const clarao = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(255,190,110,0.55)"), blending: THREE.AdditiveBlending, depthWrite: false }));
+    clarao.scale.setScalar(4.2);
+    clarao.position.set(0, 0, -1.6);
+    cena.add(clarao);
+    const brilhos = [];
+    for (let i = 0; i < 9; i++) {
+      const b = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(255,225,170,0.9)"), blending: THREE.AdditiveBlending, depthWrite: false }));
+      const tam = 0.12 + (i % 3) * 0.07;
+      b.scale.setScalar(tam);
+      brilhos.push({ b, raio: 1.7 + (i % 4) * 0.22, fase: (i / 9) * Math.PI * 2, altura: -1.1 + (i * 0.37) % 2.6, vel: 0.35 + (i % 3) * 0.12 });
+      g.add(b);
+    }
+    g.scale.setScalar(0.86);
+    cena.add(g);
+
+    return (t) => {
+      g.rotation.y = t * (vista.dentro ? 0.9 : 0.45) + vista.px * 0.8;
+      g.rotation.x = 0.05 + vista.py * 0.2;
+      g.position.y = 0.05 + Math.sin(t * 0.9) * 0.06;
+      argola.rotation.z = Math.sin(t * 1.4) * 0.16;
+      clarao.material.opacity = 0.34 + Math.sin(t * 1.3) * 0.08;
+      for (const { b, raio, fase, altura, vel } of brilhos) {
+        const a = fase + t * vel;
+        b.position.set(Math.cos(a) * raio, altura + Math.sin(t * 0.8 + fase) * 0.15, Math.sin(a) * raio);
+        b.material.opacity = 0.45 + Math.sin(t * 2.2 + fase * 3) * 0.35;
+      }
+    };
+  }
+
+  /* =========================================================
      MEDALHA (certificados)
      ========================================================= */
   function medalha(vista) {
@@ -1033,7 +1092,7 @@ function iniciar() {
   }
 
   /* ---------- monta as vistas ---------- */
-  const MODELOS = { foguete, satelite, nucleo, predio, "casa-solar": casaSolar, lampada, caixas, medalha };
+  const MODELOS = { foguete, satelite, nucleo, predio, "casa-solar": casaSolar, lampada, caixas, frasco, medalha };
 
   document.querySelectorAll("[data-modelo]").forEach((lugar) => {
     const montar = MODELOS[lugar.dataset.modelo];

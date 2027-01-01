@@ -166,8 +166,20 @@
     "Sites no ar": "Live sites",
     "Sites que eu crio para": "Sites I build to",
     "vender": "sell",
-    "Quatro sites completos, publicados e abertos para qualquer pessoa testar. Cada um resolve a venda de um tipo de negócio e pode ser adaptado para o seu.":
-      "Four complete sites, published and open for anyone to try. Each one handles sales for a kind of business and can be adapted to yours.",
+    "Cinco sites completos, publicados e abertos para qualquer pessoa testar. Cada um resolve a venda de um tipo de negócio e pode ser adaptado para o seu.":
+      "Five complete sites, published and open for anyone to try. Each one handles sales for a kind of business and can be adapted to yours.",
+    "Abrir a vitrine da B.stories": "Open the B.stories storefront",
+    "Página inicial da vitrine da B.stories, loja de perfumes": "Home page of the B.stories storefront, a fragrance store",
+    "Para lojas virtuais": "For online stores",
+    "Estudo de redesenho da loja de uma perfumaria de verdade: capa com um frasco que gira, categorias com filtros e página de produto com a pirâmide de notas do perfume.":
+      "A redesign study of a real fragrance retailer's store: a cover with a bottle that spins, categories with filters and a product page with the perfume's note pyramid.",
+    "Frasco da capa renderizado no Blender, que gira ao arrastar": "Cover bottle rendered in Blender, spins as you drag",
+    "Início, categoria e produto, com 81 produtos reais da loja": "Home, category and product pages, with 81 real products from the store",
+    "No celular, filtros em painel e compra rápida sem sair da lista": "On mobile, filters in a sheet and quick buy without leaving the list",
+    "Abrir a vitrine": "Open the storefront",
+    "B.stories, vitrine": "B.stories, storefront",
+    "Estudo de redesenho da loja virtual de uma perfumaria de verdade, com 81 produtos reais: frasco 3D renderizado no Blender, filtros, busca e página de produto. A sacola é só de demonstração.":
+      "A redesign study of a real fragrance retailer's online store, with 81 real products: a 3D bottle rendered in Blender, filters, search and product page. The cart is a demo only.",
     "Abrir o site Duna": "Open the Duna site",
     "Página inicial do site Duna, sistema de estoque para lojas": "Home page of the Duna site, an inventory system for stores",
     "Para empresas de software": "For software companies",
