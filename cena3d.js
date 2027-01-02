@@ -567,7 +567,8 @@ function iniciar() {
     g.position.y = -0.45;
     cena.add(g);
     return (t) => {
-      g.rotation.y = t * 0.9 + vista.px * 0.8;
+      // com movimento reduzido o quadro é um só: a medalha fica quase de frente, não de perfil
+      g.rotation.y = (reduzido ? 0.4 : t * 0.9) + vista.px * 0.8;
       g.rotation.z = Math.sin(t * 1.1) * 0.08;
       g.position.y = -0.45 + Math.sin(t * 1.3) * 0.06;
     };
