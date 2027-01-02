@@ -14,6 +14,9 @@
    chamas, janelas que acendem. As peças animadas são achadas pelo nome do nó
    (ex.: "medalhao", "chegando") e os materiais que acendem, pelo nome do material.
 
+   Se um GLB não carregar, aquele modelo é montado em código pelo
+   cena3d-reserva.js, que só é baixado nesse caso.
+
    O mascote 3D não tem física própria: ele lê as molas do mascote.js
    (olhar, pulo, aceno, topete, vento do scroll) e posa de acordo. Se o
    Three.js não carregar, o desenho vetorial continua no lugar.
@@ -128,6 +131,12 @@ function iniciar() {
   /* ---------- arquivos do Blender ---------- */
   const carregador = new GLTFLoader();
   const carregar = (nome) => carregador.loadAsync(new URL(`modelos/${nome}.glb`, import.meta.url).href).then((arquivo) => arquivo.scene);
+  /** Acha um nó pelo nome. Se o arquivo veio sem ele, a montagem para e entra o modelo de reserva. */
+  function peca(raiz, nome) {
+    const no = raiz.getObjectByName(nome);
+    if (!no) throw new Error(`modelo sem a peça "${nome}"`);
+    return no;
+  }
   /** Põe outro material em todas as malhas que usam o material com esse nome. */
   function trocar(raiz, nome, material) {
     // a sombra de contato vem na cor dos vértices: as malhas que a têm usam uma cópia que sabe disso.
@@ -135,6 +144,7 @@ function iniciar() {
     let comCor = null;
     const alvos = [];
     raiz.traverse((o) => o.material?.name === nome && alvos.push(o));
+    if (!alvos.length) throw new Error(`modelo sem o material "${nome}"`);
     const todasComCor = alvos.every((o) => o.geometry.attributes.color);
     for (const o of alvos) {
       if (!o.geometry.attributes.color) o.material = material;
@@ -156,6 +166,7 @@ function iniciar() {
     const { cena, camera } = vista;
     camera.position.set(0, 0, 12);
     const nave = new THREE.Group();
+    peca(glb, "nave");
     nave.add(glb); // casco, ponta, frisos, bocal, aro da vigia e aletas
 
     // janela com o mascote olhando para fora
@@ -273,7 +284,7 @@ function iniciar() {
     camera.position.set(0, 0, 12);
     const g = new THREE.Group();
     g.add(glb); // corpo, antena, mastro e as duas asas de painéis
-    const asas = [glb.getObjectByName("asa_esq"), glb.getObjectByName("asa_dir")];
+    const asas = [peca(glb, "asa_esq"), peca(glb, "asa_dir")];
     const luz = trocar(glb, "luz", brilho(AGUA, 2));
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(94,234,212,0.9)"), blending: THREE.AdditiveBlending, depthWrite: false }));
     halo.position.set(0.25, 1.17, -0.3);
@@ -311,6 +322,7 @@ function iniciar() {
       o.material = new THREE.MeshStandardMaterial({ color: 0x1b2836, emissive: 0xf2a93b, emissiveIntensity: 0, roughness: 0.2, metalness: 0.3 });
       janelas.push({ m: o.material, alvo: 0, agora: 0 });
     });
+    if (!janelas.length) throw new Error("modelo sem as janelas");
     g.scale.setScalar(0.92);
     cena.add(g);
     let proxima = 0;
@@ -376,7 +388,7 @@ function iniciar() {
     g.add(glb); // bulbo, soquete com rosca, pé de vidro, fios e filamento
     trocar(glb, "vidro", new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1 }));
     trocar(glb, "haste", new THREE.MeshStandardMaterial({ color: 0xdde6f0, roughness: 0.1, transparent: true, opacity: 0.4, depthWrite: false }));
-    glb.getObjectByName("bulbo").renderOrder = 2;
+    peca(glb, "bulbo").renderOrder = 2;
     const filamento = trocar(glb, "filamento", brilho(0xffc21c, 2));
     const clarao = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(255,205,70,0.95)"), blending: THREE.AdditiveBlending, depthWrite: false }));
     clarao.position.y = 0.3;
@@ -433,7 +445,7 @@ function iniciar() {
     camera.lookAt(0, 0.1, 0);
     const g = new THREE.Group();
     g.add(glb); // a pilha no palete e a caixa que chega
-    const chegando = glb.getObjectByName("chegando");
+    const chegando = peca(glb, "chegando");
     chegando.rotation.y = 0.25;
     // feixe do leitor
     const feixe = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.018, 0.018), brilho(0xff5a3c, 2.6));
@@ -505,14 +517,14 @@ function iniciar() {
     });
     // perfume: lapidado como o vidro, um pouco translúcido, com o miolo liso e escuro aparecendo no centro
     const perfume = trocar(glb, "liquido", new THREE.MeshPhysicalMaterial({ color: 0x9a4204, roughness: 0.1, metalness: 0.4, emissive: 0x8a3e03, emissiveIntensity: 0.5, envMapIntensity: 1.8, transparent: true, opacity: 0.9, ...viva }));
-    glb.getObjectByName("perfume").renderOrder = 2;
+    peca(glb, "perfume").renderOrder = 2;
     perfume.depthWrite = false;
     // a pedra da tampa tem a cor do perfume, mas é opaca
-    const pedra = glb.getObjectByName("pedra");
+    const pedra = peca(glb, "pedra");
     pedra.traverse((o) => o.isMesh && (o.material = new THREE.MeshPhysicalMaterial({ color: 0x8a3a06, roughness: 0.08, metalness: 0.3, emissive: 0x6a2402, emissiveIntensity: 0.5, envMapIntensity: 2, ...viva })));
     trocar(glb, "miolo", mat(0x3a1403, 0.4, 0, { emissive: 0x2a0c01, emissiveIntensity: 0.4, ...viva }));
     trocar(glb, "ouro", mat(0xd9a84e, 0.24, 1, { emissive: 0x7a4c08, emissiveIntensity: 0.18, envMapIntensity: 2.2, ...viva }));
-    const medalhao = glb.getObjectByName("medalhao");
+    const medalhao = peca(glb, "medalhao");
     // luz quente atrás do frasco (fora do grupo, para não passar na frente ao girar) e brilhos em volta
     const clarao = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(255,190,110,0.55)"), blending: THREE.AdditiveBlending, depthWrite: false }));
     clarao.scale.setScalar(4.2);
@@ -550,6 +562,7 @@ function iniciar() {
     const { cena, camera } = vista;
     camera.position.set(0, 0, 8);
     const g = new THREE.Group();
+    peca(glb, "disco");
     g.add(glb); // disco com aro e pontinhos, estrela lapidada e a fita em V
     g.position.y = -0.45;
     cena.add(g);
@@ -901,12 +914,12 @@ function iniciar() {
     camera.position.set(0, 0, 9);
     const g = new THREE.Group();
     g.add(glb); // pedra facetada com filetes de luz nas quinas e três anéis, cada um com o seu ponto
-    const pedra = glb.getObjectByName("pedra");
+    const pedra = peca(glb, "pedra");
     const brasa = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(150,120,255,0.55)"), transparent: true, depthWrite: false }));
     brasa.scale.setScalar(4.2);
     g.add(brasa);
     const aneis = [0, 1, 2].map((i) => {
-      const anel = glb.getObjectByName(`anel_${i}`);
+      const anel = peca(glb, `anel_${i}`);
       anel.rotation.set(1.2 + i * 0.5, i * 0.9, 0);
       return anel;
     });
@@ -944,13 +957,14 @@ function iniciar() {
   /* ---------- monta as vistas ---------- */
   const MODELOS = { foguete, satelite, nucleo, predio, "casa-solar": casaSolar, lampada, caixas, frasco, medalha };
 
-  function montarLugar(lugar, montar, glb) {
+  function montarLugar(lugar, montar, semTomEscuro) {
     const canvas = document.createElement("canvas");
     canvas.className = "modelo3d";
     canvas.setAttribute("aria-hidden", "true");
+    // se a montagem quebrar no meio, nada fica para trás: a vista só entra na lista depois de pronta
+    const vista = criarVista(canvas, montar);
+    if (!semTomEscuro) escurecer(vista.cena);
     lugar.appendChild(canvas);
-    const vista = criarVista(canvas, (v) => montar(v, glb));
-    if (montar !== nucleo) escurecer(vista.cena);
     // quem reage ao passar do mouse é o cartão em volta, quando houver
     const area = lugar.closest("[data-modelo-area]") || lugar;
     area.addEventListener("pointerenter", () => (vista.dentro = true));
@@ -958,16 +972,23 @@ function iniciar() {
     if (area.matches(":hover")) vista.dentro = true;
     lugar.classList.add("is-pronto");
   }
-  // cada arquivo só é pedido quando o lugar dele chega perto da tela; se não vier, o lugar fica vazio
+  // Reserva: se o GLB de um modelo não vier ou vier quebrado, entra o modelo feito em código
+  // (cena3d-reserva.js), só para aquele lugar. O arquivo é pedido uma vez, e só nesse caso.
+  let reserva;
+  const modelosDeReserva = () =>
+    (reserva ||= import("./cena3d-reserva.js").then((m) => m.default({ mat, brilho, malha, mancha, vento: () => vento, AGUA, VIOLETA })));
+  // cada arquivo só é pedido quando o lugar dele chega perto da tela
   const espera = new IntersectionObserver(
     (entradas) =>
       entradas.forEach((e) => {
         if (!e.isIntersecting) return;
         espera.unobserve(e.target);
-        const nome = e.target.dataset.modelo;
+        const lugar = e.target;
+        const nome = lugar.dataset.modelo;
         carregar(nome)
-          .then((glb) => montarLugar(e.target, MODELOS[nome], glb))
-          .catch(() => {});
+          .then((glb) => montarLugar(lugar, (v) => MODELOS[nome](v, glb), nome === "nucleo"))
+          .catch(() => modelosDeReserva().then((feitos) => montarLugar(lugar, feitos[nome], nome === "nucleo")))
+          .catch(() => {}); // sem GLB e sem reserva: o lugar fica vazio, como acontece sem WebGL
       }),
     { rootMargin: "900px" },
   );
