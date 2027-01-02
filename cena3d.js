@@ -8,13 +8,19 @@
    página, ficam atrás ou na frente do que for preciso e o navegador só
    precisa de um contexto WebGL.
 
+   As formas vêm prontas do Blender: um arquivo GLB por modelo, na pasta
+   modelos/, gerado por scripts/modelos3d.py. Cada arquivo só é baixado quando
+   o lugar dele chega perto da tela. Aqui fica o que se mexe: luzes, clarões,
+   chamas, janelas que acendem. As peças animadas são achadas pelo nome do nó
+   (ex.: "medalhao", "chegando") e os materiais que acendem, pelo nome do material.
+
    O mascote 3D não tem física própria: ele lê as molas do mascote.js
    (olhar, pulo, aceno, topete, vento do scroll) e posa de acordo. Se o
    Three.js não carregar, o desenho vetorial continua no lugar.
    ========================================================= */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const AREA = 1024; // lado, em pixels, da área de trabalho do motor
@@ -118,31 +124,39 @@ function iniciar() {
     textura.colorSpace = THREE.SRGBColorSpace;
     return textura;
   }
-  const torno = (pontos, segmentos = 40) =>
-    new THREE.LatheGeometry(new THREE.SplineCurve(pontos.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(36), segmentos);
+
+  /* ---------- arquivos do Blender ---------- */
+  const carregador = new GLTFLoader();
+  const carregar = (nome) => carregador.loadAsync(new URL(`modelos/${nome}.glb`, import.meta.url).href).then((arquivo) => arquivo.scene);
+  /** Põe outro material em todas as malhas que usam o material com esse nome. */
+  function trocar(raiz, nome, material) {
+    // a sombra de contato vem na cor dos vértices: as malhas que a têm usam uma cópia que sabe disso.
+    // (quem anima o material devolvido deve usá-lo num modelo em que todas as malhas são do mesmo tipo)
+    let comCor = null;
+    const alvos = [];
+    raiz.traverse((o) => o.material?.name === nome && alvos.push(o));
+    const todasComCor = alvos.every((o) => o.geometry.attributes.color);
+    for (const o of alvos) {
+      if (!o.geometry.attributes.color) o.material = material;
+      else if (todasComCor) {
+        material.vertexColors = true;
+        o.material = material;
+      } else {
+        comCor ||= Object.assign(material.clone(), { vertexColors: true, userData: material.userData });
+        o.material = comCor;
+      }
+    }
+    return material;
+  }
 
   /* =========================================================
      FOGUETE: dá voltas em torno do planeta do início, com o mascote na janela
      ========================================================= */
-  function foguete(vista) {
+  function foguete(vista, glb) {
     const { cena, camera } = vista;
     camera.position.set(0, 0, 12);
     const nave = new THREE.Group();
-    const esmalte = mat(0xf4f1ea, 0.3, 0.1);
-    const agua = mat(AGUA, 0.35, 0.2);
-    const escuro = mat(0x16161d, 0.4, 0.7);
-
-    const casco = [
-      [0.001, 1.6], [0.1, 1.5], [0.24, 1.25], [0.36, 0.9], [0.43, 0.45], [0.45, 0], [0.43, -0.45], [0.36, -0.85], [0.3, -1],
-    ];
-    const corpo = new THREE.Mesh(torno(casco), esmalte);
-    // a ponta tem a cor do site: a mesma curva, só do alto
-    const ponta = new THREE.Mesh(torno([[0.001, 1.605], [0.102, 1.505], [0.244, 1.255], [0.3, 1.1], [0.325, 1.02]]), agua);
-    const faixa = malha(new THREE.TorusGeometry(0.452, 0.028, 10, 48), agua, 0, -0.05, 0);
-    faixa.rotation.x = Math.PI / 2;
-    const bocal = malha(new THREE.CylinderGeometry(0.2, 0.3, 0.26, 28, 1, true), escuro, 0, -1.12, 0);
-    bocal.material.side = THREE.DoubleSide;
-    nave.add(corpo, ponta, faixa, bocal);
+    nave.add(glb); // casco, ponta, frisos, bocal, aro da vigia e aletas
 
     // janela com o mascote olhando para fora
     const tela = document.createElement("canvas");
@@ -166,25 +180,9 @@ function iniciar() {
     c.fill(new Path2D("M100 106 Q116 111 131 103 Q128 119 114 119 Q103 118 100 106 Z"));
     const rosto = new THREE.CanvasTexture(tela);
     rosto.colorSpace = THREE.SRGBColorSpace;
-    const vidro = malha(new THREE.CircleGeometry(0.2, 32), new THREE.MeshStandardMaterial({ map: rosto, roughness: 0.15, metalness: 0.1 }), 0, 0.55, 0.415);
+    const vidro = malha(new THREE.CircleGeometry(0.2, 32), new THREE.MeshStandardMaterial({ map: rosto, roughness: 0.15, metalness: 0.1 }), 0, 0.55, 0.417);
     vidro.rotation.x = -0.12;
-    const aro = malha(new THREE.TorusGeometry(0.21, 0.04, 12, 40), escuro, 0, 0.55, 0.42);
-    aro.rotation.x = -0.12;
-    nave.add(vidro, aro);
-
-    // três aletas
-    const perfil = new THREE.Shape();
-    perfil.moveTo(0, 0.5);
-    perfil.quadraticCurveTo(0.5, 0.1, 0.56, -0.62);
-    perfil.lineTo(0.2, -0.42);
-    perfil.lineTo(0, -0.42);
-    const aleta = new THREE.ExtrudeGeometry(perfil, { depth: 0.06, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3 });
-    aleta.translate(0.34, -0.55, -0.03);
-    for (let i = 0; i < 3; i++) {
-      const a = new THREE.Mesh(aleta, agua);
-      a.rotation.y = (i / 3) * Math.PI * 2 + Math.PI / 2;
-      nave.add(a);
-    }
+    nave.add(vidro);
 
     // chama: dois cones de luz e um clarão
     const fogo = new THREE.Group();
@@ -270,53 +268,13 @@ function iniciar() {
   /* =========================================================
      SATÉLITE: painéis solares, antena e uma luz que pisca
      ========================================================= */
-  function satelite(vista) {
+  function satelite(vista, glb) {
     const { cena, camera } = vista;
     camera.position.set(0, 0, 12);
     const g = new THREE.Group();
-    const ouro = mat(0xd9b872, 0.32, 0.9);
-    const cinza = mat(0x2a2a35, 0.45, 0.8);
-    g.add(new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.9, 1.2, 4, 0.08), ouro));
-    g.add(malha(new RoundedBoxGeometry(0.96, 0.2, 1.26, 3, 0.04), cinza, 0, 0, 0));
-
-    const tela = document.createElement("canvas");
-    tela.width = 256;
-    tela.height = 128;
-    const c = tela.getContext("2d");
-    c.fillStyle = "#0b1730";
-    c.fillRect(0, 0, 256, 128);
-    for (let x = 0; x < 8; x++)
-      for (let y = 0; y < 4; y++) {
-        c.fillStyle = (x + y) % 2 ? "#12305c" : "#0f2850";
-        c.fillRect(x * 32 + 2, y * 32 + 2, 28, 28);
-      }
-    c.strokeStyle = "rgba(94,234,212,0.55)";
-    c.lineWidth = 1.5;
-    for (let x = 0; x <= 8; x++) c.strokeRect(x * 32, 0, 0.01, 128);
-    for (let y = 0; y <= 4; y++) c.strokeRect(0, y * 32, 256, 0.01);
-    const celulas = new THREE.CanvasTexture(tela);
-    celulas.colorSpace = THREE.SRGBColorSpace;
-    const painelMat = new THREE.MeshStandardMaterial({ map: celulas, roughness: 0.25, metalness: 0.6, emissive: 0x0b2a4a, emissiveIntensity: 0.6 });
-    const asas = [];
-    for (const lado of [-1, 1]) {
-      const asa = new THREE.Group();
-      asa.position.x = lado * 0.5;
-      asa.add(malha(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 10).rotateZ(Math.PI / 2), cinza, lado * 0.25, 0, 0));
-      asa.add(malha(new THREE.BoxGeometry(1.9, 0.03, 0.85), painelMat, lado * 1.45, 0, 0));
-      asa.add(malha(new THREE.BoxGeometry(1.94, 0.02, 0.89), cinza, lado * 1.45, -0.02, 0));
-      asas.push(asa);
-      g.add(asa);
-    }
-    // antena parabólica na frente
-    const prato = new THREE.Mesh(torno([[0.001, 0], [0.2, 0.03], [0.4, 0.12], [0.55, 0.28]]), mat(0xf4f1ea, 0.35, 0.2, { side: THREE.DoubleSide }));
-    prato.rotation.x = Math.PI / 2;
-    prato.position.z = 0.62;
-    g.add(prato, malha(new THREE.CylinderGeometry(0.015, 0.015, 0.4, 8).rotateX(Math.PI / 2), cinza, 0, 0, 0.84));
-    g.add(malha(new THREE.SphereGeometry(0.05, 12, 10), ouro, 0, 0, 1.04));
-    // mastro com a luz
-    g.add(malha(new THREE.CylinderGeometry(0.012, 0.012, 0.7, 8), cinza, 0.25, 0.8, -0.3));
-    const luz = brilho(AGUA, 2);
-    g.add(malha(new THREE.SphereGeometry(0.05, 12, 10), luz, 0.25, 1.17, -0.3));
+    g.add(glb); // corpo, antena, mastro e as duas asas de painéis
+    const asas = [glb.getObjectByName("asa_esq"), glb.getObjectByName("asa_dir")];
+    const luz = trocar(glb, "luz", brilho(AGUA, 2));
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(94,234,212,0.9)"), blending: THREE.AdditiveBlending, depthWrite: false }));
     halo.position.set(0.25, 1.17, -0.3);
     g.add(halo);
@@ -340,42 +298,19 @@ function iniciar() {
   /* =========================================================
      PRÉDIO (Alba): as janelas vão acendendo
      ========================================================= */
-  function predio(vista) {
+  function predio(vista, glb) {
     const { cena, camera } = vista;
     camera.position.set(0, 0.7, 8.3);
     camera.lookAt(0, 0.4, 0);
     const g = new THREE.Group();
-    const reboco = mat(0xf4f3ee, 0.75);
-    const zinco = mat(0x2a323b, 0.5, 0.3);
-    g.add(malha(new RoundedBoxGeometry(1.7, 2.6, 1.15, 3, 0.04), reboco, 0, 0.35, 0));
-    g.add(malha(new THREE.BoxGeometry(1.8, 0.07, 1.25), zinco, 0, 1.68, 0));
-    g.add(malha(new THREE.BoxGeometry(0.6, 0.22, 0.5), reboco, 0.3, 1.82, -0.1));
+    g.add(glb); // prédio, sacadas, cobertura, portaria e jardim
+    // cada vidro é um nó (janela_00, janela_01...) e ganha o seu material, para acender sozinho
     const janelas = [];
-    const vidroApagado = 0x1b2836;
-    for (let andar = 0; andar < 6; andar++) {
-      const y = -0.72 + andar * 0.41;
-      // sacada do lado direito, com guarda-corpo
-      g.add(malha(new THREE.BoxGeometry(0.86, 0.035, 0.26), reboco, 0.38, y - 0.14, 0.68));
-      g.add(malha(new THREE.BoxGeometry(0.86, 0.11, 0.015), mat(0xbfd3dc, 0.1, 0.2, { transparent: true, opacity: 0.45 }), 0.38, y - 0.07, 0.8));
-      for (const [x, largura] of [[-0.55, 0.3], [0.2, 0.36], [0.6, 0.28]]) {
-        const m = new THREE.MeshStandardMaterial({ color: vidroApagado, emissive: 0xf2a93b, emissiveIntensity: 0, roughness: 0.2, metalness: 0.3 });
-        g.add(malha(new THREE.BoxGeometry(largura, 0.26, 0.02), m, x, y, 0.58));
-        janelas.push({ m, alvo: 0, agora: 0 });
-      }
-      for (const z of [-0.25, 0.25]) {
-        const m = new THREE.MeshStandardMaterial({ color: vidroApagado, emissive: 0xf2a93b, emissiveIntensity: 0, roughness: 0.2, metalness: 0.3 });
-        g.add(malha(new THREE.BoxGeometry(0.02, 0.26, 0.26), m, -0.855, y, z));
-        janelas.push({ m, alvo: 0, agora: 0 });
-      }
-    }
-    // térreo, jardim e árvores
-    g.add(malha(new THREE.BoxGeometry(0.5, 0.3, 0.3), zinco, -0.1, -0.83, 0.62));
-    g.add(malha(new THREE.CylinderGeometry(1.75, 1.75, 0.1, 48), mat(0x1d3a29, 0.9), 0, -1.0, 0));
-    const folha = mat(0x2b5a3c, 0.85);
-    for (const [x, z, porte] of [[-1.25, 0.6, 1], [1.2, 0.85, 0.8], [1.3, -0.5, 1.1]]) {
-      g.add(malha(new THREE.CylinderGeometry(0.03, 0.045, 0.4 * porte, 8), mat(0x5b4636, 0.9), x, -0.95 + 0.2 * porte, z));
-      g.add(malha(new THREE.IcosahedronGeometry(0.26 * porte, 1), folha, x, -0.95 + 0.5 * porte, z));
-    }
+    glb.traverse((o) => {
+      if (!o.isMesh || !o.name.startsWith("janela_")) return;
+      o.material = new THREE.MeshStandardMaterial({ color: 0x1b2836, emissive: 0xf2a93b, emissiveIntensity: 0, roughness: 0.2, metalness: 0.3 });
+      janelas.push({ m: o.material, alvo: 0, agora: 0 });
+    });
     g.scale.setScalar(0.92);
     cena.add(g);
     let proxima = 0;
@@ -402,39 +337,14 @@ function iniciar() {
   /* =========================================================
      CASA SOLAR (Solvia): o sol passa e os painéis brilham
      ========================================================= */
-  function casaSolar(vista) {
+  function casaSolar(vista, glb) {
     const { cena, camera } = vista;
     camera.position.set(0, 1.0, 8);
     camera.lookAt(0, 0.15, 0);
     const g = new THREE.Group();
-    const parede = mat(0xf2efe8, 0.8);
-    g.add(malha(new THREE.BoxGeometry(2.1, 0.95, 1.4), parede, 0, -0.25, 0));
-    // telhado de duas águas
-    const empena = new THREE.Shape();
-    empena.moveTo(-0.85, 0);
-    empena.lineTo(0, 0.62);
-    empena.lineTo(0.85, 0);
-    const telhado = new THREE.ExtrudeGeometry(empena, { depth: 2.3, bevelEnabled: false });
-    telhado.rotateY(Math.PI / 2);
-    telhado.translate(-1.15, 0.22, 0);
-    g.add(new THREE.Mesh(telhado, mat(0x2b2a3f, 0.6, 0.1)));
-    // placas na água da frente
-    const inclinacao = Math.atan2(0.62, 0.85);
-    const placaMat = new THREE.MeshStandardMaterial({ color: 0x1f3a8a, roughness: 0.18, metalness: 0.7, emissive: 0x3b6cff, emissiveIntensity: 0.2 });
-    const placas = new THREE.Group();
-    for (let i = 0; i < 4; i++)
-      for (let j = 0; j < 2; j++) placas.add(malha(new THREE.BoxGeometry(0.4, 0.025, 0.36), placaMat, -0.66 + i * 0.44, 0, -0.2 + j * 0.4));
-    placas.rotation.x = inclinacao;
-    placas.position.set(0, 0.56, 0.43);
-    g.add(placas);
-    g.add(malha(new THREE.BoxGeometry(0.3, 0.55, 0.03), mat(0xc96a2b, 0.6), 0.25, -0.45, 0.71));
-    const vidro = mat(0x9fd4f2, 0.15, 0.3, { emissive: 0xffd27a, emissiveIntensity: 0.35 });
-    g.add(malha(new THREE.BoxGeometry(0.5, 0.36, 0.03), vidro, -0.5, -0.2, 0.71), malha(new THREE.BoxGeometry(0.34, 0.3, 0.03), vidro, 0.75, -0.2, 0.71));
-    g.add(malha(new THREE.CylinderGeometry(1.9, 1.9, 0.1, 48), mat(0x2f6b3c, 0.9), 0, -0.77, 0));
-    for (const [x, z] of [[-1.35, 0.7], [1.4, 0.5], [-1.2, -0.7]]) {
-      g.add(malha(new THREE.CylinderGeometry(0.035, 0.05, 0.36, 8), mat(0x5b4636, 0.9), x, -0.55, z));
-      g.add(malha(new THREE.IcosahedronGeometry(0.28, 1), mat(0x3f8a4d, 0.85), x, -0.2, z));
-    }
+    g.add(glb); // casa, telhado, placas, porta, janelas e jardim
+    // as células das placas brilham mais quando o sol está alto
+    const placaMat = trocar(glb, "placa", new THREE.MeshStandardMaterial({ color: 0x1f3a8a, roughness: 0.18, metalness: 0.7, emissive: 0x3b6cff, emissiveIntensity: 0.2 }));
     g.scale.setScalar(0.9);
     cena.add(g);
     // o sol descreve um arco por cima da casa
@@ -459,34 +369,20 @@ function iniciar() {
   /* =========================================================
      LÂMPADA (Ampera): acende, com a corrente correndo em volta
      ========================================================= */
-  function lampada(vista) {
+  function lampada(vista, glb) {
     const { cena, camera } = vista;
     camera.position.set(0, 0.1, 7.2);
     const g = new THREE.Group();
-    const bulbo = new THREE.Mesh(
-      torno([[0.001, 1.25], [0.45, 1.16], [0.8, 0.85], [0.92, 0.42], [0.82, -0.02], [0.55, -0.4], [0.38, -0.66], [0.36, -0.8]]),
-      new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1 }),
-    );
-    bulbo.renderOrder = 2;
-    const rosca = mat(0xb9bcc6, 0.3, 0.95);
-    g.add(malha(new THREE.CylinderGeometry(0.37, 0.33, 0.5, 28), rosca, 0, -1.04, 0));
-    for (let i = 0; i < 4; i++) {
-      const fio = malha(new THREE.TorusGeometry(0.365 - i * 0.008, 0.035, 8, 32), rosca, 0, -0.87 - i * 0.115, 0);
-      fio.rotation.x = Math.PI / 2 + 0.08;
-      g.add(fio);
-    }
-    g.add(malha(new THREE.SphereGeometry(0.16, 16, 12), mat(0x16161d, 0.5, 0.6), 0, -1.32, 0));
-    // filamento
-    const curva = new THREE.CatmullRomCurve3(
-      [[-0.16, -0.7], [-0.2, -0.05], [-0.3, 0.35], [-0.15, 0.25], [0, 0.45], [0.15, 0.25], [0.3, 0.35], [0.2, -0.05], [0.16, -0.7]].map(([x, y]) => new THREE.Vector3(x, y, 0)),
-    );
-    const filamento = brilho(0xffc21c, 2);
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 80, 0.025, 8), filamento));
+    g.add(glb); // bulbo, soquete com rosca, pé de vidro, fios e filamento
+    trocar(glb, "vidro", new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1 }));
+    trocar(glb, "haste", new THREE.MeshStandardMaterial({ color: 0xdde6f0, roughness: 0.1, transparent: true, opacity: 0.4, depthWrite: false }));
+    glb.getObjectByName("bulbo").renderOrder = 2;
+    const filamento = trocar(glb, "filamento", brilho(0xffc21c, 2));
     const clarao = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(255,205,70,0.95)"), blending: THREE.AdditiveBlending, depthWrite: false }));
     clarao.position.y = 0.3;
     const luz = new THREE.PointLight(0xffc21c, 0, 6);
     luz.position.y = 0.3;
-    g.add(bulbo, clarao, luz);
+    g.add(clarao, luz);
     // elétrons em duas órbitas
     const eletrons = [];
     const azul = brilho(0x4f7cff, 2.4);
@@ -531,49 +427,21 @@ function iniciar() {
   /* =========================================================
      CAIXAS (Duna): a pilha do estoque, com uma caixa chegando e o leitor passando
      ========================================================= */
-  function caixas(vista) {
+  function caixas(vista, glb) {
     const { cena, camera } = vista;
     camera.position.set(0, 0.9, 8.4);
     camera.lookAt(0, 0.1, 0);
     const g = new THREE.Group();
-    const papelao = mat(0xc99a62, 0.85);
-    const papelaoClaro = mat(0xd9b07c, 0.85);
-    const fita = mat(0xf1e6d2, 0.6);
-    const tinta = mat(0x2a2118, 0.7);
-    const caixa = (l, a, p, material = papelao) => {
-      const c = new THREE.Group();
-      c.add(malha(new RoundedBoxGeometry(l, a, p, 2, 0.03), material));
-      c.add(malha(new THREE.BoxGeometry(l * 0.2, 0.012, p + 0.012), fita, 0, a / 2, 0)); // fita por cima
-      c.add(malha(new THREE.BoxGeometry(l * 0.2, a * 0.3, 0.012), fita, 0, a * 0.35, p / 2)); // e descendo na frente
-      // etiqueta com código de barras
-      c.add(malha(new THREE.BoxGeometry(l * 0.34, a * 0.3, 0.012), fita, l * 0.24, -a * 0.18, p / 2));
-      for (let i = 0; i < 6; i++) {
-        c.add(malha(new THREE.BoxGeometry(i % 2 ? 0.012 : 0.022, a * 0.2, 0.014), tinta, l * 0.24 - l * 0.12 + i * l * 0.048, -a * 0.18, p / 2 + 0.004));
-      }
-      return c;
-    };
-    const baseA = caixa(1.25, 0.95, 1.05);
-    baseA.position.set(-0.7, -0.75, 0);
-    baseA.rotation.y = 0.12;
-    const baseB = caixa(1.1, 0.8, 1, papelaoClaro);
-    baseB.position.set(0.62, -0.825, 0.1);
-    baseB.rotation.y = -0.2;
-    const meio = caixa(1, 0.7, 0.9, papelaoClaro);
-    meio.position.set(-0.45, 0.08, 0.02);
-    meio.rotation.y = -0.1;
-    const chegando = caixa(0.8, 0.6, 0.75);
+    g.add(glb); // a pilha no palete e a caixa que chega
+    const chegando = glb.getObjectByName("chegando");
     chegando.rotation.y = 0.25;
-    // palete
-    const madeira = mat(0x8a6238, 0.9);
-    for (const x of [-1.1, 0, 1.1]) g.add(malha(new THREE.BoxGeometry(0.22, 0.12, 1.5), madeira, x, -1.35, 0));
-    for (const z of [-0.6, 0, 0.6]) g.add(malha(new THREE.BoxGeometry(2.7, 0.06, 0.3), madeira, 0, -1.26, z));
     // feixe do leitor
     const feixe = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.018, 0.018), brilho(0xff5a3c, 2.6));
     feixe.position.z = 0.62;
     const clarao = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(255,110,70,0.8)"), blending: THREE.AdditiveBlending, depthWrite: false }));
     clarao.scale.set(3.4, 0.5, 1);
     clarao.position.z = 0.7;
-    g.add(baseA, baseB, meio, chegando, feixe, clarao);
+    g.add(feixe, clarao);
     g.scale.setScalar(0.92);
     cena.add(g);
 
@@ -607,34 +475,44 @@ function iniciar() {
   }
 
   /* =========================================================
-     FRASCO (B.stories): perfume lapidado, com a argola no gargalo e brilhos em volta
+     FRASCO (B.stories): perfume lapidado, com a correntinha e o medalhão, e brilhos em volta
      ========================================================= */
-  function frasco(vista) {
+  function frasco(vista, glb) {
     const { cena, camera } = vista;
     camera.position.set(0, 0.5, 8.4);
     camera.lookAt(0, 0, 0);
     const g = new THREE.Group();
-    // o tom escuro do site tira a cor dos materiais; o dourado e o âmbar vêm da luz própria (emissive)
-    const ouro = mat(0x9a7020, 0.4, 0.25, { emissive: 0x7a4c08, emissiveIntensity: 0.3 });
-    // corpo de vidro: perfil torneado com poucos lados, para as faces ficarem retas como num lapidado
-    const perfil = [[0.02, -1.45], [0.5, -1.4], [1.18, -0.35], [1.3, 0.05], [0.95, 0.75], [0.36, 1.05], [0.34, 1.2]].map(([x, y]) => new THREE.Vector2(x, y));
-    const vidro = new THREE.MeshPhysicalMaterial({ color: 0xffd9a0, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.14, depthWrite: false, flatShading: true });
-    g.add(malha(new THREE.LatheGeometry(perfil, 8), vidro));
-    // o perfume, um pouco menor que o vidro e sem chegar ao gargalo
-    const liquido = [[0.02, -1.32], [0.44, -1.28], [1.04, -0.32], [1.14, 0.02], [0.9, 0.5], [0.02, 0.5]].map(([x, y]) => new THREE.Vector2(x, y));
-    g.add(malha(new THREE.LatheGeometry(liquido, 8), mat(0x4a2203, 0.45, 0, { emissive: 0xa04a04, emissiveIntensity: 0.42, flatShading: true })));
-    // gargalo, colar e tampa dourados
-    g.add(malha(new THREE.CylinderGeometry(0.4, 0.4, 0.14, 32), ouro, 0, 1.24, 0));
-    g.add(malha(new THREE.CylinderGeometry(0.46, 0.46, 0.95, 40), ouro, 0, 1.8, 0));
-    // argola pendurada no gargalo
-    const argola = new THREE.Group();
-    argola.add(malha(new THREE.TorusGeometry(0.3, 0.045, 12, 40), ouro, 0, -0.62, 0));
-    argola.add(malha(new THREE.CylinderGeometry(0.012, 0.012, 0.36, 6), ouro, 0, -0.16, 0));
-    argola.children[0].scale.set(0.72, 1, 1);
-    argola.position.set(0, 1.18, 0.5);
-    g.add(argola);
-    // pedestal
-    g.add(malha(new THREE.CylinderGeometry(1.35, 1.45, 0.12, 48), mat(0x5a1f2a, 0.5), 0, -1.56, 0));
+    g.add(glb); // vidro lapidado, perfume, miolo, tampa canelada, corrente, medalhão com o B e pedestal
+    // Estes materiais ficam fora do tom escuro do site (corViva): o âmbar e o dourado são a cor do frasco.
+    const viva = { userData: { corViva: true } };
+    // Vidro em duas passadas, porque a transparência apaga junto o brilho:
+    // 1) a parede clara, quase invisível, desenhada por dentro e por fora;
+    const parede = trocar(glb, "vidro", new THREE.MeshPhysicalMaterial({ color: 0xfff1e0, roughness: 0.05, transparent: true, opacity: 0.045, side: THREE.DoubleSide, depthWrite: false, ...viva }));
+    // 2) só os reflexos, somados por cima: cada faceta espelha um pedaço diferente do ambiente e as quinas acendem.
+    const reflexo = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.04, envMapIntensity: 2.4, transparent: true, opacity: 0.36, blending: THREE.AdditiveBlending, depthWrite: false, ...viva });
+    const fundo = reflexo.clone(); // as facetas de trás, vistas através do frasco, mais fracas
+    fundo.side = THREE.BackSide;
+    fundo.opacity = 0.1;
+    fundo.userData = viva.userData;
+    glb.traverse((o) => {
+      if (o.material !== parede) return;
+      o.renderOrder = 3;
+      for (const [material, ordem] of [[fundo, 1], [reflexo, 4]]) {
+        const casca = new THREE.Mesh(o.geometry, material);
+        casca.renderOrder = ordem;
+        o.add(casca);
+      }
+    });
+    // perfume: lapidado como o vidro, um pouco translúcido, com o miolo liso e escuro aparecendo no centro
+    const perfume = trocar(glb, "liquido", new THREE.MeshPhysicalMaterial({ color: 0x9a4204, roughness: 0.1, metalness: 0.4, emissive: 0x8a3e03, emissiveIntensity: 0.5, envMapIntensity: 1.8, transparent: true, opacity: 0.9, ...viva }));
+    glb.getObjectByName("perfume").renderOrder = 2;
+    perfume.depthWrite = false;
+    // a pedra da tampa tem a cor do perfume, mas é opaca
+    const pedra = glb.getObjectByName("pedra");
+    pedra.traverse((o) => o.isMesh && (o.material = new THREE.MeshPhysicalMaterial({ color: 0x8a3a06, roughness: 0.08, metalness: 0.3, emissive: 0x6a2402, emissiveIntensity: 0.5, envMapIntensity: 2, ...viva })));
+    trocar(glb, "miolo", mat(0x3a1403, 0.4, 0, { emissive: 0x2a0c01, emissiveIntensity: 0.4, ...viva }));
+    trocar(glb, "ouro", mat(0xd9a84e, 0.24, 1, { emissive: 0x7a4c08, emissiveIntensity: 0.18, envMapIntensity: 2.2, ...viva }));
+    const medalhao = glb.getObjectByName("medalhao");
     // luz quente atrás do frasco (fora do grupo, para não passar na frente ao girar) e brilhos em volta
     const clarao = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(255,190,110,0.55)"), blending: THREE.AdditiveBlending, depthWrite: false }));
     clarao.scale.setScalar(4.2);
@@ -648,14 +526,14 @@ function iniciar() {
       brilhos.push({ b, raio: 1.7 + (i % 4) * 0.22, fase: (i / 9) * Math.PI * 2, altura: -1.1 + (i * 0.37) % 2.6, vel: 0.35 + (i % 3) * 0.12 });
       g.add(b);
     }
-    g.scale.setScalar(0.86);
+    g.scale.setScalar(0.8);
     cena.add(g);
 
     return (t) => {
       g.rotation.y = t * (vista.dentro ? 0.9 : 0.45) + vista.px * 0.8;
       g.rotation.x = 0.05 + vista.py * 0.2;
-      g.position.y = 0.05 + Math.sin(t * 0.9) * 0.06;
-      argola.rotation.z = Math.sin(t * 1.4) * 0.16;
+      g.position.y = -0.18 + Math.sin(t * 0.9) * 0.06;
+      medalhao.rotation.z = Math.sin(t * 1.4) * 0.16;
       clarao.material.opacity = 0.34 + Math.sin(t * 1.3) * 0.08;
       for (const { b, raio, fase, altura, vel } of brilhos) {
         const a = fase + t * vel;
@@ -668,28 +546,11 @@ function iniciar() {
   /* =========================================================
      MEDALHA (certificados)
      ========================================================= */
-  function medalha(vista) {
+  function medalha(vista, glb) {
     const { cena, camera } = vista;
     camera.position.set(0, 0, 8);
     const g = new THREE.Group();
-    const ouro = mat(0xe3bf6a, 0.25, 1);
-    const disco = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.12, 64).rotateX(Math.PI / 2), ouro);
-    const borda = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.07, 14, 64), ouro);
-    const estrela = new THREE.Shape();
-    for (let i = 0; i < 10; i++) {
-      const r = i % 2 ? 0.26 : 0.6;
-      const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
-      estrela[i ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r);
-    }
-    const relevo = new THREE.ExtrudeGeometry(estrela, { depth: 0.2, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 });
-    relevo.translate(0, 0, -0.1);
-    g.add(disco, borda, new THREE.Mesh(relevo, mat(0xfff0c2, 0.2, 1)));
-    // fita em V
-    for (const [lado, cor] of [[-1, AGUA], [1, VIOLETA]]) {
-      const fita = malha(new THREE.BoxGeometry(0.42, 1.5, 0.04), mat(cor, 0.6), lado * 0.34, 1.55, -0.02);
-      fita.rotation.z = lado * 0.42;
-      g.add(fita);
-    }
+    g.add(glb); // disco com aro e pontinhos, estrela lapidada e a fita em V
     g.position.y = -0.45;
     cena.add(g);
     return (t) => {
@@ -1035,35 +896,24 @@ function iniciar() {
   /* =========================================================
      NÚCLEO (stack): pedra escura facetada com anéis finos e pontos de luz em órbita
      ========================================================= */
-  function nucleo(vista) {
+  function nucleo(vista, glb) {
     const { cena, camera } = vista;
     camera.position.set(0, 0, 9);
     const g = new THREE.Group();
-    const pedra = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.15, 1),
-      new THREE.MeshStandardMaterial({ color: 0x15151e, roughness: 0.28, metalness: 0.9, flatShading: true }),
-    );
-    const arestas = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.19, 1)),
-      new THREE.LineBasicMaterial({ color: VIOLETA, transparent: true, opacity: 0.35 }),
-    );
-    g.add(pedra, arestas);
+    g.add(glb); // pedra facetada com filetes de luz nas quinas e três anéis, cada um com o seu ponto
+    const pedra = glb.getObjectByName("pedra");
     const brasa = new THREE.Sprite(new THREE.SpriteMaterial({ map: mancha("rgba(150,120,255,0.55)"), transparent: true, depthWrite: false }));
     brasa.scale.setScalar(4.2);
     g.add(brasa);
-    const aneis = [1.75, 2.15, 2.6].map((raio, i) => {
-      const anel = new THREE.Group();
-      anel.add(new THREE.Mesh(new THREE.TorusGeometry(raio, 0.012, 8, 120), mat(0x8f93b8, 0.4, 0.9)));
-      const ponto = malha(new THREE.SphereGeometry(0.075, 16, 12), brilho(i === 1 ? AGUA : VIOLETA, 2.4), raio, 0, 0);
-      anel.add(ponto);
+    const aneis = [0, 1, 2].map((i) => {
+      const anel = glb.getObjectByName(`anel_${i}`);
       anel.rotation.set(1.2 + i * 0.5, i * 0.9, 0);
-      g.add(anel);
       return anel;
     });
     cena.add(g);
     return (t) => {
-      pedra.rotation.y = arestas.rotation.y = t * 0.25;
-      pedra.rotation.x = arestas.rotation.x = Math.sin(t * 0.3) * 0.3;
+      pedra.rotation.y = t * 0.25;
+      pedra.rotation.x = Math.sin(t * 0.3) * 0.3;
       aneis.forEach((anel, i) => (anel.rotation.z = t * (0.5 + i * 0.22) * (i % 2 ? -1 : 1)));
       g.rotation.x = vista.py * 0.3;
       g.rotation.y = vista.px * 0.4;
@@ -1078,7 +928,7 @@ function iniciar() {
     const vistos = new Set();
     cena.traverse((o) => {
       const m = o.material;
-      if (!m || !m.isMeshStandardMaterial || vistos.has(m)) return;
+      if (!m || !m.isMeshStandardMaterial || vistos.has(m) || m.userData.corViva) return;
       vistos.add(m);
       m.color.getHSL(hsl);
       m.color.setHSL(hsl.h, hsl.s * 0.42, Math.min(hsl.l * 0.62, 0.5));
@@ -1094,20 +944,35 @@ function iniciar() {
   /* ---------- monta as vistas ---------- */
   const MODELOS = { foguete, satelite, nucleo, predio, "casa-solar": casaSolar, lampada, caixas, frasco, medalha };
 
-  document.querySelectorAll("[data-modelo]").forEach((lugar) => {
-    const montar = MODELOS[lugar.dataset.modelo];
-    if (!montar) return;
+  function montarLugar(lugar, montar, glb) {
     const canvas = document.createElement("canvas");
     canvas.className = "modelo3d";
     canvas.setAttribute("aria-hidden", "true");
     lugar.appendChild(canvas);
-    const vista = criarVista(canvas, montar);
+    const vista = criarVista(canvas, (v) => montar(v, glb));
     if (montar !== nucleo) escurecer(vista.cena);
     // quem reage ao passar do mouse é o cartão em volta, quando houver
     const area = lugar.closest("[data-modelo-area]") || lugar;
     area.addEventListener("pointerenter", () => (vista.dentro = true));
     area.addEventListener("pointerleave", () => (vista.dentro = false));
+    if (area.matches(":hover")) vista.dentro = true;
     lugar.classList.add("is-pronto");
+  }
+  // cada arquivo só é pedido quando o lugar dele chega perto da tela; se não vier, o lugar fica vazio
+  const espera = new IntersectionObserver(
+    (entradas) =>
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        espera.unobserve(e.target);
+        const nome = e.target.dataset.modelo;
+        carregar(nome)
+          .then((glb) => montarLugar(e.target, MODELOS[nome], glb))
+          .catch(() => {});
+      }),
+    { rootMargin: "900px" },
+  );
+  document.querySelectorAll("[data-modelo]").forEach((lugar) => {
+    if (MODELOS[lugar.dataset.modelo]) espera.observe(lugar);
   });
 
   // o mascote 3D cobre o desenho vetorial onde ele é grande o bastante para valer a pena

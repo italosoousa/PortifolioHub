@@ -44,6 +44,7 @@ O projeto nasceu em 2025 na disciplina **Bootcamp I**, como uma página simples 
 - **HTML, CSS e JavaScript** puros, sem etapa de build
 - **Canvas 2D** para o céu e os astros (projeção 3D feita à mão)
 - **[Three.js](https://threejs.org)** para os modelos 3D (um só contexto WebGL desenha todos)
+- **[Blender](https://www.blender.org)** para modelar os objetos 3D, por script, com chanfros e sombra de contato (o mascote 3D continua feito em código)
 - **[GSAP](https://gsap.com) + ScrollTrigger** para as animações ligadas ao scroll
 - **[Lenis](https://github.com/darkroomengineering/lenis)** para o scroll suave
 - **GitHub Pages** com domínio próprio e HTTPS
@@ -61,6 +62,8 @@ main.js      céu, astros, animações e navegação
 i18n.js      versão em inglês e o botão PT · EN
 mascote.js   desenho e física do mascote, e o guia que comenta cada seção
 cena3d.js    modelos 3D (foguete, frasco, caixas, prédio, casa solar, lâmpada, núcleo, medalha) e o mascote 3D
+modelos/     as formas dos modelos 3D, em GLB (um arquivo por modelo, baixado só quando chega perto da tela)
+scripts/     modelos3d.py: gera os GLB no Blender (`blender -b -P scripts/modelos3d.py`)
 planets.js   planetas do carrossel de tecnologias (um por tecnologia)
 vitrine.js   palco dos cartões de projeto (várias telas), foco dos planetas, trilho lateral da trajetória e terminal do Claude Code
 images/      foto, logos, prints dos sites e dos projetos (proj_*: sistemas internos, com os dados escondidos)
